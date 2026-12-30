@@ -56,11 +56,11 @@ export const ActivityChart = memo(function ActivityChart({ summary, isDark }: Ac
     }));
   }, [summary, granularity, metric]);
 
-  const accentColor = isDark ? '#7A86C8' : '#5965A8';
-  const gridColor = isDark ? '#262B36' : '#ECEEF3';
-  const axisTextColor = isDark ? '#8890A0' : '#737985';
-  const tooltipBg = isDark ? '#222630' : '#FFFFFF';
-  const tooltipBorder = isDark ? '#323846' : '#E2E5EC';
+  const accentColor = isDark ? '#FF2E7E' : '#E61F6F';
+  const gridColor = isDark ? '#1E2540' : '#E5E8F2';
+  const axisTextColor = isDark ? '#8C96B8' : '#5E6680';
+  const tooltipBg = isDark ? '#141930' : '#FFFFFF';
+  const tooltipBorder = isDark ? '#2D3760' : '#D9DFEE';
 
   const hasData = chartData.some((d) => d.value > 0);
 
@@ -140,7 +140,7 @@ export const ActivityChart = memo(function ActivityChart({ summary, isDark }: Ac
             <AreaChart data={chartData} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
               <defs>
                 <linearGradient id="meritxAreaFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor={accentColor} stopOpacity={isDark ? 0.2 : 0.12} />
+                  <stop offset="5%" stopColor={accentColor} stopOpacity={isDark ? 0.3 : 0.16} />
                   <stop offset="95%" stopColor={accentColor} stopOpacity={0} />
                 </linearGradient>
               </defs>

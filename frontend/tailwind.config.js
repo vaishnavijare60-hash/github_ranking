@@ -5,8 +5,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'Geist', 'Manrope', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        display: ['"Barlow Condensed"', 'Impact', 'Inter', 'sans-serif'],
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       colors: {
         merit: {
@@ -22,6 +23,8 @@ export default {
           accent: 'var(--accent)',
           'accent-soft': 'var(--accent-soft)',
           'accent-hover': 'var(--accent-hover)',
+          yellow: 'var(--accent-yellow)',
+          'yellow-soft': 'var(--accent-yellow-soft)',
           slate: 'var(--slate-tone)',
           gold: 'var(--rank-gold)',
           'gold-bg': 'var(--rank-gold-bg)',
@@ -35,9 +38,9 @@ export default {
         },
       },
       boxShadow: {
-        soft: '0 1px 2px rgba(23, 25, 31, 0.04), 0 1px 3px rgba(23, 25, 31, 0.03)',
-        panel: '0 4px 16px rgba(23, 25, 31, 0.06)',
-        drawer: '-8px 0 32px rgba(23, 25, 31, 0.12)',
+        soft: '0 4px 20px rgba(4, 6, 16, 0.25)',
+        panel: '0 10px 36px rgba(4, 6, 16, 0.42)',
+        pink: '0 0 28px rgba(255, 46, 126, 0.28)',
       },
     },
   },

@@ -3,15 +3,14 @@ import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { fetchLeaderboard, syncLeaderboard } from './api';
 import type { DeveloperRecord, LeaderboardPayload, NavTab, TimeWindow } from './types';
 import { Header } from './components/Header';
-import { KpiCards } from './components/KpiCards';
-import { OverviewHighlights } from './components/OverviewHighlights';
+import { HeroSection } from './components/HeroSection';
+import { PodiumLeaderboard } from './components/PodiumLeaderboard';
 import { LeaderboardTable } from './components/LeaderboardTable';
-import { ActivityTimeline } from './components/ActivityTimeline';
 import { DashboardSkeleton } from './components/Skeletons';
 import { exportCohortPdfReport } from './pdfReport';
 import { formatTimestamp } from './utils';
 
-// Lazy-load charts & secondary views so initial overview paints immediately
+// Lazy-load below-the-fold charts & secondary views for fast initial load
 const ActivityChart = lazy(() =>
   import('./components/ActivityChart').then((m) => ({ default: m.ActivityChart })),
 );
@@ -41,13 +40,13 @@ function ViewFallback() {
   return (
     <div className="animate-pulse space-y-4">
       <div className="h-7 w-48 rounded bg-merit-elevated" />
-      <div className="h-64 rounded-lg border border-merit-border bg-merit-surface" />
+      <div className="h-64 rounded-xl border border-merit-border bg-merit-surface" />
     </div>
   );
 }
 
 function ChartFallback({ height = 'h-[260px]' }: { height?: string }) {
-  return <div className={`${height} animate-pulse rounded-lg border border-merit-border bg-merit-surface`} />;
+  return <div className={`${height} animate-pulse rounded-xl border border-merit-border bg-merit-surface`} />;
 }
 
 function parseHash(): { tab: NavTab; profileUsername: string | null } {
@@ -75,11 +74,12 @@ export function App() {
   const [profileUsername, setProfileUsername] = useState<string | null>(initialRoute.profileUsername);
   const [windowDays, setWindowDays] = useState<TimeWindow>(90);
 
+  // Default to bold dark navy theme matching the reference streetwear aesthetic
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     try {
-      return localStorage.getItem('meritx-theme') === 'dark' ? 'dark' : 'light';
+      return localStorage.getItem('meritx-theme') === 'light' ? 'light' : 'dark';
     } catch {
-      return 'light';
+      return 'dark';
     }
   });
 
@@ -202,6 +202,15 @@ export function App() {
     [navigate],
   );
 
+  const scrollToLeaderboard = useCallback(() => {
+    const el = document.getElementById('meritx-leaderboard');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      navigate('leaderboard', null);
+    }
+  }, [navigate]);
+
   const activeDeveloper = profileUsername
     ? payload?.developers.find((d) => d.username.toLowerCase() === profileUsername.toLowerCase()) || null
     : null;
@@ -216,16 +225,18 @@ export function App() {
         lastSynced={payload?.lastSynced || null}
         isSyncing={isSyncing}
         onSync={handleSync}
+        developers={payload?.developers}
+        onSelectDeveloper={handleOpenByUsername}
       />
 
-      <main className="mx-auto max-w-[1220px] px-4 py-6 sm:px-6 sm:py-7">
+      <main className="mx-auto max-w-[1260px] px-4 py-6 sm:px-6 sm:py-7">
         {syncNotice && (
-          <div className="animate-fade-in mb-5 flex items-center justify-between gap-3 rounded-lg border border-merit-border bg-merit-surface px-4 py-2.5 text-[12.5px] text-merit-muted shadow-soft">
+          <div className="animate-fade-in mb-5 flex items-center justify-between gap-3 rounded-lg border border-merit-accent/35 bg-merit-surface px-4 py-2.5 text-[12.5px] text-merit-muted shadow-soft">
             <span>{syncNotice}</span>
             <button
               type="button"
               onClick={() => setSyncNotice(null)}
-              className="text-[11.5px] font-medium text-merit-subtle hover:text-merit-text"
+              className="text-[11.5px] font-semibold text-merit-accent hover:underline"
             >
               Dismiss
             </button>
@@ -235,16 +246,16 @@ export function App() {
         {loading && !payload && <DashboardSkeleton />}
 
         {!loading && error && !payload && (
-          <div className="mx-auto max-w-lg rounded-lg border border-merit-border bg-merit-surface p-8 text-center shadow-soft">
-            <AlertTriangle className="mx-auto h-6 w-6 text-merit-slate" />
-            <h1 className="mt-3 text-[16px] font-semibold text-merit-text">
-              Could not load developer rankings
+          <div className="mx-auto max-w-lg rounded-xl border border-merit-border bg-merit-surface p-8 text-center shadow-soft">
+            <AlertTriangle className="mx-auto h-6 w-6 text-merit-yellow" />
+            <h1 className="mt-3 font-display text-[24px] font-bold uppercase tracking-wide text-merit-text">
+              Could not load rankings
             </h1>
             <p className="mt-1.5 text-[13px] text-merit-subtle">{error}</p>
             <button
               type="button"
               onClick={() => loadData(windowDays, true)}
-              className="mt-5 inline-flex h-9 items-center gap-2 rounded-md bg-merit-accent px-4 text-[13px] font-medium text-white transition-colors hover:bg-merit-accent-hover"
+              className="mt-5 inline-flex h-10 items-center gap-2 rounded-md bg-merit-accent px-5 text-[13px] font-bold uppercase tracking-wide text-white shadow-pink hover:bg-merit-accent-hover"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Try again
@@ -255,8 +266,8 @@ export function App() {
         {payload && (
           <div className="animate-fade-in space-y-6">
             {error && (
-              <div className="flex items-center gap-2.5 rounded-lg border border-merit-border bg-merit-surface px-4 py-2.5 text-[12.5px] text-merit-muted">
-                <AlertTriangle className="h-4 w-4 shrink-0 text-merit-bronze" />
+              <div className="flex items-center gap-2.5 rounded-lg border border-merit-yellow/40 bg-merit-surface px-4 py-2.5 text-[12.5px] text-merit-muted">
+                <AlertTriangle className="h-4 w-4 shrink-0 text-merit-yellow" />
                 <span>{error}</span>
               </div>
             )}
@@ -274,41 +285,27 @@ export function App() {
               </Suspense>
             ) : activeTab === 'overview' ? (
               <>
-                <section className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-                  <div>
-                    <h1 className="text-[21px] font-semibold tracking-[-0.02em] text-merit-text">
-                      Developer analytics
-                    </h1>
-                    <p className="mt-1 max-w-2xl text-[13.5px] text-merit-subtle">
-                      Live GitHub ranking across six registered developers using the weighted MERITX
-                      formula — transparent, reproducible, and backed by cached real activity.
-                    </p>
-                  </div>
-                  <p className="shrink-0 text-[12px] text-merit-subtle tabular-nums">
-                    {payload.dataModeLabel}
-                  </p>
-                </section>
-
-                <KpiCards
+                {/* Full-impact editorial hero matching reference */}
+                <HeroSection
                   summary={payload.summary}
-                  onSelectTopDeveloper={handleOpenByUsername}
-                />
-
-                <OverviewHighlights
-                  summary={payload.summary}
+                  developers={payload.developers}
+                  onExploreLeaderboard={scrollToLeaderboard}
+                  onViewInsights={() => handleTabChange('methodology')}
                   onSelectDeveloper={handleOpenByUsername}
                 />
 
-                <LeaderboardTable
+                {/* 4-stat ribbon + Podium Leaderboard + Top Contributors & Recent Activity */}
+                <PodiumLeaderboard
+                  summary={payload.summary}
                   developers={payload.developers}
-                  onSelectDeveloper={handleOpenDeveloper}
                   windowDays={windowDays}
                   onWindowChange={setWindowDays}
                   isFilteringWindow={isFilteringWindow}
-                  compact
-                  onViewAll={() => handleTabChange('leaderboard')}
+                  onSelectDeveloper={handleOpenByUsername}
+                  onViewAllLeaderboard={() => handleTabChange('leaderboard')}
                 />
 
+                {/* Preserved Analytics & Charts below the fold */}
                 <Suspense fallback={<ChartFallback height="h-[310px]" />}>
                   <ActivityChart summary={payload.summary} isDark={theme === 'dark'} />
                 </Suspense>
@@ -331,23 +328,14 @@ export function App() {
                     onSelectDeveloper={handleOpenByUsername}
                   />
                 </Suspense>
-
-                <ActivityTimeline
-                  events={payload.summary.recentActivity || []}
-                  title="Recent cohort activity"
-                  subtitle="Latest public GitHub events across all six registered developers."
-                  showDeveloper
-                  onSelectDeveloper={handleOpenByUsername}
-                  maxItems={8}
-                />
               </>
             ) : activeTab === 'leaderboard' ? (
               <div className="space-y-5">
                 <div>
-                  <h1 className="text-[21px] font-semibold tracking-[-0.02em] text-merit-text">
-                    Leaderboard
+                  <h1 className="font-display text-[38px] font-black uppercase leading-none tracking-[0.01em] text-merit-text">
+                    Full <span className="text-merit-accent">Leaderboard</span>
                   </h1>
-                  <p className="mt-1 text-[13.5px] text-merit-subtle">
+                  <p className="mt-1.5 text-[13.5px] text-merit-subtle">
                     Compare Overall MERITX Score and Total Commits across 7d, 30d, 90d, and 12m windows, or export PDF/CSV reports.
                   </p>
                 </div>
@@ -388,9 +376,14 @@ export function App() {
         )}
       </main>
 
-      <footer className="mt-10 border-t border-merit-border bg-merit-surface/50">
-        <div className="mx-auto flex max-w-[1220px] flex-col items-start justify-between gap-2 px-4 py-4 text-[12px] text-merit-subtle sm:flex-row sm:items-center sm:px-6">
-          <p>MERITX · Developer analytics for 6 registered GitHub profiles.</p>
+      <footer className="mt-12 border-t border-merit-border bg-merit-surface/50">
+        <div className="mx-auto flex max-w-[1260px] flex-col items-start justify-between gap-2 px-4 py-5 text-[12px] text-merit-subtle sm:flex-row sm:items-center sm:px-6">
+          <p>
+            <strong className="font-display text-[15px] font-black uppercase tracking-wide text-merit-text">
+              MERIT<span className="text-merit-accent">X</span>
+            </strong>{' '}
+            · Real GitHub analytics for 6 registered developers.
+          </p>
           <p className="tabular-nums">
             {payload
               ? `Updated ${formatTimestamp(payload.lastSynced)} · ${windowDays === 365 ? '12-month' : `${windowDays}-day`} window`

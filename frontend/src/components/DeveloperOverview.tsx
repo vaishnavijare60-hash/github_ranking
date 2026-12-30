@@ -24,8 +24,8 @@ interface DeveloperOverviewProps {
 }
 
 // Restrained, non-neon chart palette for up to 6 developer series
-const SERIES_COLORS_LIGHT = ['#5965A8', '#64748B', '#9A7010', '#5E7F6D', '#8E5634', '#8B93A3'];
-const SERIES_COLORS_DARK = ['#7A86C8', '#8FA0B8', '#D4AB48', '#7FA18E', '#CC8F68', '#6C7585'];
+const SERIES_COLORS_LIGHT = ['#E61F6F', '#C79400', '#3E52A8', '#158A7E', '#8E5634', '#64748B'];
+const SERIES_COLORS_DARK = ['#FF2E7E', '#FFD13B', '#58B4FF', '#4BE2C2', '#FF8A4C', '#98A4C7'];
 
 export function DeveloperOverview({
   developers,
@@ -53,12 +53,12 @@ export function DeveloperOverview({
 
   const activePeriod = historyMeta?.periods?.[historyWindow];
 
-  const accentColor = isDark ? '#7A86C8' : '#5965A8';
-  const slateColor = isDark ? '#64748B' : '#94A3B8';
-  const gridColor = isDark ? '#242934' : '#ECEEF3';
-  const axisTextColor = isDark ? '#858E9F' : '#737985';
-  const tooltipBg = isDark ? '#1B1F28' : '#FFFFFF';
-  const tooltipBorder = isDark ? '#2E3442' : '#E2E5EC';
+  const accentColor = isDark ? '#FF2E7E' : '#E61F6F';
+  const slateColor = isDark ? '#FFD13B' : '#C79400';
+  const gridColor = isDark ? '#1E2540' : '#E5E8F2';
+  const axisTextColor = isDark ? '#8C96B8' : '#5E6680';
+  const tooltipBg = isDark ? '#141930' : '#FFFFFF';
+  const tooltipBorder = isDark ? '#2D3760' : '#D9DFEE';
 
   const scoreComparison = developers.map((d) => ({
     name: d.displayName,

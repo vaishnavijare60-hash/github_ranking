@@ -26,11 +26,11 @@ export const AnalyticsCharts = memo(function AnalyticsCharts({
   isDark,
   onSelectDeveloper,
 }: AnalyticsChartsProps) {
-  const accentColor = isDark ? '#7A86C8' : '#5965A8';
-  const gridColor = isDark ? '#262B36' : '#ECEEF3';
-  const axisTextColor = isDark ? '#8890A0' : '#737985';
-  const tooltipBg = isDark ? '#222630' : '#FFFFFF';
-  const tooltipBorder = isDark ? '#323846' : '#E2E5EC';
+  const accentColor = isDark ? '#FF2E7E' : '#E61F6F';
+  const gridColor = isDark ? '#1E2540' : '#E5E8F2';
+  const axisTextColor = isDark ? '#8C96B8' : '#5E6680';
+  const tooltipBg = isDark ? '#141930' : '#FFFFFF';
+  const tooltipBorder = isDark ? '#2D3760' : '#E2E5EC';
 
   const consistencyData = [...developers]
     .sort((a, b) => b.metrics.consistency - a.metrics.consistency)

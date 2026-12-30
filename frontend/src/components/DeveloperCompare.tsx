@@ -31,12 +31,12 @@ export function DeveloperCompare({
   const devA = developers.find((d) => d.username === userA) || developers[0];
   const devB = developers.find((d) => d.username === userB) || developers[1] || developers[0];
 
-  const colorA = isDark ? '#7A86C8' : '#5965A8';
-  const colorB = isDark ? '#9AA6B8' : '#64748B';
-  const gridColor = isDark ? '#262B36' : '#ECEEF3';
-  const axisTextColor = isDark ? '#8890A0' : '#737985';
-  const tooltipBg = isDark ? '#222630' : '#FFFFFF';
-  const tooltipBorder = isDark ? '#323846' : '#E2E5EC';
+  const colorA = isDark ? '#FF2E7E' : '#E61F6F';
+  const colorB = isDark ? '#FFD13B' : '#C79400';
+  const gridColor = isDark ? '#1E2540' : '#E5E8F2';
+  const axisTextColor = isDark ? '#8C96B8' : '#5E6680';
+  const tooltipBg = isDark ? '#141930' : '#FFFFFF';
+  const tooltipBorder = isDark ? '#2D3760' : '#D9DFEE';
 
   const categoryData = useMemo(() => {
     if (!devA || !devB) return [];
