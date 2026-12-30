@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Github, Moon, RefreshCw, Search, Sun } from 'lucide-react';
+import { Moon, RefreshCw, Search, Sun } from 'lucide-react';
 import { Logo } from './Logo';
 import type { DeveloperRecord, NavTab } from '../types';
 import type { VisitorIdentity } from '../visitor';
@@ -179,17 +179,6 @@ export function Header({
           >
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
-
-          <a
-            href="https://github.com/vaishnavijare60-hash/github_ranking"
-            target="_blank"
-            rel="noreferrer"
-            className="hidden h-9 w-9 items-center justify-center rounded-md border border-merit-border bg-merit-surface text-merit-text transition-colors hover:border-merit-accent/60 hover:text-merit-accent sm:inline-flex"
-            aria-label="MERITX GitHub repository"
-            title="View repository on GitHub"
-          >
-            <Github className="h-4 w-4" />
-          </a>
         </div>
       </div>
 

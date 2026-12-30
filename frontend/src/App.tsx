@@ -411,6 +411,7 @@ export function App() {
               MERIT<span className="text-merit-accent">X</span>
             </strong>{' '}
             · Real GitHub analytics for 6 registered developers.
+            <span className="ml-2 text-[11px] text-merit-subtle">Made by Vaishnavi</span>
           </p>
           <p className="tabular-nums">
             {payload
