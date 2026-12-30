@@ -200,3 +200,33 @@
 .animate-float-delay {
   animation: meritx-float 7.5s ease-in-out 1.2s infinite;
 }
+
+@keyframes meritx-snow-fall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 18px), 52vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 106vh, 0);
+  }
+}
+
+.snow-flake {
+  background-color: rgba(100, 116, 139, 0.55);
+  animation-name: meritx-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.dark .snow-flake {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-overlay {
+    display: none;
+  }
+}

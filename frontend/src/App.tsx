@@ -9,6 +9,7 @@ import { LeaderboardTable } from './components/LeaderboardTable';
 import { DashboardSkeleton } from './components/Skeletons';
 import { NaviCursor } from './components/NaviCursor';
 import { VisitorPrompt } from './components/VisitorPrompt';
+import { SnowOverlay } from './components/SnowOverlay';
 import { loadVisitorIdentity, saveVisitorIdentity, type VisitorIdentity } from './visitor';
 import { exportCohortPdfReport } from './pdfReport';
 import { formatTimestamp } from './utils';
@@ -238,6 +239,7 @@ export function App() {
 
   return (
     <div className="min-h-screen overflow-x-clip bg-merit-bg text-merit-text transition-colors duration-150">
+      <SnowOverlay />
       <NaviCursor
         label={visitor.name}
         color={visitor.color}
