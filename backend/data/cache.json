@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2026-12-30T11:19:07.867Z",
+  "lastSynced": "2026-12-30T12:05:33.912Z",
   "dataMode": "rest",
   "dataModeLabel": "GitHub Contribution Calendar + REST API",
   "windowDays": 90,
@@ -8,9 +8,9 @@
   "partialFailure": false,
   "errors": [],
   "rateLimit": {
-    "remaining": 0,
+    "remaining": 42,
     "limit": 60,
-    "resetAt": "2026-12-30T12:04:40.000Z"
+    "resetAt": "2026-12-30T13:04:50.000Z"
   },
   "summary": {
     "windowDays": 90,
@@ -29,6 +29,20 @@
       "username": "FreakyAdy",
       "commits": 1067,
       "yearlyContributions": 2464
+    },
+    "mostConsistentDeveloper": {
+      "displayName": "Aditya",
+      "username": "FreakyAdy",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/214808749?v=4",
+      "consistency": 92.5,
+      "longestStreak": 40
+    },
+    "mostActiveDeveloper": {
+      "displayName": "Aditya",
+      "username": "FreakyAdy",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/214808749?v=4",
+      "activeDays": 75,
+      "commits": 1067
     },
     "totalCommits": 1786,
     "totalContributions": 1802,
@@ -566,8 +580,8 @@
       {
         "date": "2026-12-06",
         "total": 16,
-        "commits": 16,
-        "pullRequests": 0,
+        "commits": 15,
+        "pullRequests": 1,
         "issues": 0,
         "activeDevelopers": 2
       },
@@ -718,16 +732,16 @@
       {
         "date": "2026-12-25",
         "total": 56,
-        "commits": 56,
-        "pullRequests": 0,
+        "commits": 55,
+        "pullRequests": 1,
         "issues": 0,
         "activeDevelopers": 2
       },
       {
         "date": "2026-12-26",
         "total": 96,
-        "commits": 96,
-        "pullRequests": 0,
+        "commits": 92,
+        "pullRequests": 4,
         "issues": 0,
         "activeDevelopers": 4
       },
@@ -850,8 +864,8 @@
         "weekStart": "2026-12-04",
         "weekEnd": "2026-12-10",
         "total": 69,
-        "commits": 69,
-        "pullRequests": 0,
+        "commits": 68,
+        "pullRequests": 1,
         "issues": 0,
         "activeDays": 7
       },
@@ -877,8 +891,8 @@
         "weekStart": "2026-12-25",
         "weekEnd": "2026-12-30",
         "total": 200,
-        "commits": 200,
-        "pullRequests": 0,
+        "commits": 195,
+        "pullRequests": 5,
         "issues": 0,
         "activeDays": 6
       }
@@ -983,8 +997,8 @@
       {
         "month": "2026-12",
         "total": 484,
-        "commits": 481,
-        "pullRequests": 1,
+        "commits": 475,
+        "pullRequests": 7,
         "issues": 2,
         "activeDays": 47
       }
@@ -1135,6 +1149,203 @@
         "ownerName": "Aditya",
         "ownerUsername": "FreakyAdy",
         "ownerAvatar": "https://avatars.githubusercontent.com/u/214808749?v=4"
+      }
+    ],
+    "recentActivity": [
+      {
+        "id": "31744376523",
+        "type": "commit",
+        "eventType": "PushEvent",
+        "title": "Pushed changes to main (commit count omitted by GitHub API)",
+        "repoName": "SwanandD1929/EXOScan",
+        "repoUrl": "https://github.com/SwanandD1929/EXOScan",
+        "createdAt": "2026-12-28T19:07:52Z",
+        "date": "2026-12-28",
+        "developerName": "Swanand",
+        "developerUsername": "SwanandD1929",
+        "developerAvatar": "https://avatars.githubusercontent.com/u/197257959?v=4"
+      },
+      {
+        "id": "31743081750",
+        "type": "commit",
+        "eventType": "PushEvent",
+        "title": "Pushed changes to main (commit count omitted by GitHub API)",
+        "repoName": "SwanandD1929/KARDASHEV",
+        "repoUrl": "https://github.com/SwanandD1929/KARDASHEV",
+        "createdAt": "2026-12-28T18:59:27Z",
+        "date": "2026-12-28",
+        "developerName": "Swanand",
+        "developerUsername": "SwanandD1929",
+        "developerAvatar": "https://avatars.githubusercontent.com/u/197257959?v=4"
+      },
+      {
+        "id": "31600012770",
+        "type": "commit",
+        "eventType": "PushEvent",
+        "title": "Pushed changes to main (commit count omitted by GitHub API)",
+        "repoName": "SwanandD1929/KARDASHEV",
+        "repoUrl": "https://github.com/SwanandD1929/KARDASHEV",
+        "createdAt": "2026-12-28T18:30:28Z",
+        "date": "2026-12-28",
+        "developerName": "Swanand",
+        "developerUsername": "SwanandD1929",
+        "developerAvatar": "https://avatars.githubusercontent.com/u/197257959?v=4"
+      },
+      {
+        "id": "31564875864",
+        "type": "repo",
+        "eventType": "CreateEvent",
+        "title": "Created branch main",
+        "repoName": "krushnasaruk/EvenTor",
+        "repoUrl": "https://github.com/krushnasaruk/EvenTor",
+        "createdAt": "2026-12-27T09:10:14Z",
+        "date": "2026-12-27",
+        "developerName": "Krushna",
+        "developerUsername": "krushnasaruk",
+        "developerAvatar": "https://avatars.githubusercontent.com/u/233989855?v=4"
+      },
+      {
+        "id": "31536675076",
+        "type": "commit",
+        "eventType": "PushEvent",
+        "title": "Pushed changes to gh-pages (commit count omitted by GitHub API)",
+        "repoName": "FreakyAdy/magtar-app",
+        "repoUrl": "https://github.com/FreakyAdy/magtar-app",
+        "createdAt": "2026-12-27T04:31:47Z",
+        "date": "2026-12-27",
+        "developerName": "Aditya",
+        "developerUsername": "FreakyAdy",
+        "developerAvatar": "https://avatars.githubusercontent.com/u/214808749?v=4"
+      },
+      {
+        "id": "31546861974",
+        "type": "commit",
+        "eventType": "PushEvent",
+        "title": "Pushed changes to main (commit count omitted by GitHub API)",
+        "repoName": "FreakyAdy/magtar-app",
+        "repoUrl": "https://github.com/FreakyAdy/magtar-app",
+        "createdAt": "2026-12-26T20:00:44Z",
+        "date": "2026-12-26",
+        "developerName": "Aditya",
+        "developerUsername": "FreakyAdy",
+        "developerAvatar": "https://avatars.githubusercontent.com/u/214808749?v=4"
+      },
+      {
+        "id": "24984397679",
+        "type": "pr",
+        "eventType": "PullRequestEvent",
+        "title": "Opened pull request",
+        "repoName": "ShreeshantXD/NatterLM",
+        "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+        "createdAt": "2026-12-26T19:47:36Z",
+        "date": "2026-12-26",
+        "developerName": "Shreeshant",
+        "developerUsername": "ShreeshantXD",
+        "developerAvatar": "https://avatars.githubusercontent.com/u/232546384?v=4"
+      },
+      {
+        "id": "31474562760",
+        "type": "commit",
+        "eventType": "PushEvent",
+        "title": "Pushed changes to gh-pages (commit count omitted by GitHub API)",
+        "repoName": "FreakyAdy/magtar-app",
+        "repoUrl": "https://github.com/FreakyAdy/magtar-app",
+        "createdAt": "2026-12-26T19:44:06Z",
+        "date": "2026-12-26",
+        "developerName": "Aditya",
+        "developerUsername": "FreakyAdy",
+        "developerAvatar": "https://avatars.githubusercontent.com/u/214808749?v=4"
+      },
+      {
+        "id": "31558755577",
+        "type": "repo",
+        "eventType": "CreateEvent",
+        "title": "Created branch gh-pages",
+        "repoName": "FreakyAdy/magtar-app",
+        "repoUrl": "https://github.com/FreakyAdy/magtar-app",
+        "createdAt": "2026-12-26T19:43:11Z",
+        "date": "2026-12-26",
+        "developerName": "Aditya",
+        "developerUsername": "FreakyAdy",
+        "developerAvatar": "https://avatars.githubusercontent.com/u/214808749?v=4"
+      },
+      {
+        "id": "31543079707",
+        "type": "commit",
+        "eventType": "PushEvent",
+        "title": "Pushed changes to main (commit count omitted by GitHub API)",
+        "repoName": "FreakyAdy/magtar-app",
+        "repoUrl": "https://github.com/FreakyAdy/magtar-app",
+        "createdAt": "2026-12-26T19:33:25Z",
+        "date": "2026-12-26",
+        "developerName": "Aditya",
+        "developerUsername": "FreakyAdy",
+        "developerAvatar": "https://avatars.githubusercontent.com/u/214808749?v=4"
+      },
+      {
+        "id": "31492614920",
+        "type": "commit",
+        "eventType": "PushEvent",
+        "title": "Pushed changes to main (commit count omitted by GitHub API)",
+        "repoName": "FreakyAdy/magtar-app",
+        "repoUrl": "https://github.com/FreakyAdy/magtar-app",
+        "createdAt": "2026-12-26T19:26:49Z",
+        "date": "2026-12-26",
+        "developerName": "Aditya",
+        "developerUsername": "FreakyAdy",
+        "developerAvatar": "https://avatars.githubusercontent.com/u/214808749?v=4"
+      },
+      {
+        "id": "24981906903",
+        "type": "pr",
+        "eventType": "PullRequestEvent",
+        "title": "Opened pull request",
+        "repoName": "ShreeshantXD/NatterLM",
+        "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+        "createdAt": "2026-12-26T19:13:19Z",
+        "date": "2026-12-26",
+        "developerName": "Shreeshant",
+        "developerUsername": "ShreeshantXD",
+        "developerAvatar": "https://avatars.githubusercontent.com/u/232546384?v=4"
+      },
+      {
+        "id": "31567220990",
+        "type": "commit",
+        "eventType": "PushEvent",
+        "title": "Pushed changes to main (commit count omitted by GitHub API)",
+        "repoName": "ShreeshantXD/NatterLM",
+        "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+        "createdAt": "2026-12-26T18:11:17Z",
+        "date": "2026-12-26",
+        "developerName": "Shreeshant",
+        "developerUsername": "ShreeshantXD",
+        "developerAvatar": "https://avatars.githubusercontent.com/u/232546384?v=4"
+      },
+      {
+        "id": "24977209238",
+        "type": "repo",
+        "eventType": "ReleaseEvent",
+        "title": "Published release v1.0.0-beta.1",
+        "repoName": "FreakyAdy/magtar-app",
+        "repoUrl": "https://github.com/FreakyAdy/magtar-app",
+        "createdAt": "2026-12-26T18:10:12Z",
+        "date": "2026-12-26",
+        "developerName": "Aditya",
+        "developerUsername": "FreakyAdy",
+        "developerAvatar": "https://avatars.githubusercontent.com/u/214808749?v=4"
+      },
+      {
+        "id": "24975767586",
+        "type": "pr",
+        "eventType": "PullRequestEvent",
+        "title": "Opened pull request",
+        "repoName": "ShreeshantXD/NatterLM",
+        "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+        "createdAt": "2026-12-26T17:51:07Z",
+        "date": "2026-12-26",
+        "developerName": "Shreeshant",
+        "developerUsername": "ShreeshantXD",
+        "developerAvatar": "https://avatars.githubusercontent.com/u/232546384?v=4"
       }
     ],
     "weights": {
@@ -4682,10 +4893,312 @@
         }
       },
       "baseWindowDays": 90,
+      "recentActivity": [
+        {
+          "id": "31558755577",
+          "type": "repo",
+          "eventType": "CreateEvent",
+          "title": "Created branch gh-pages",
+          "repoName": "FreakyAdy/magtar-app",
+          "repoUrl": "https://github.com/FreakyAdy/magtar-app",
+          "createdAt": "2026-12-26T19:43:11Z",
+          "date": "2026-12-26"
+        },
+        {
+          "id": "31546861974",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to main (commit count omitted by GitHub API)",
+          "repoName": "FreakyAdy/magtar-app",
+          "repoUrl": "https://github.com/FreakyAdy/magtar-app",
+          "createdAt": "2026-12-26T20:00:44Z",
+          "date": "2026-12-26"
+        },
+        {
+          "id": "31543079707",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to main (commit count omitted by GitHub API)",
+          "repoName": "FreakyAdy/magtar-app",
+          "repoUrl": "https://github.com/FreakyAdy/magtar-app",
+          "createdAt": "2026-12-26T19:33:25Z",
+          "date": "2026-12-26"
+        },
+        {
+          "id": "31536675076",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to gh-pages (commit count omitted by GitHub API)",
+          "repoName": "FreakyAdy/magtar-app",
+          "repoUrl": "https://github.com/FreakyAdy/magtar-app",
+          "createdAt": "2026-12-27T04:31:47Z",
+          "date": "2026-12-27"
+        },
+        {
+          "id": "31492614920",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to main (commit count omitted by GitHub API)",
+          "repoName": "FreakyAdy/magtar-app",
+          "repoUrl": "https://github.com/FreakyAdy/magtar-app",
+          "createdAt": "2026-12-26T19:26:49Z",
+          "date": "2026-12-26"
+        },
+        {
+          "id": "31474562760",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to gh-pages (commit count omitted by GitHub API)",
+          "repoName": "FreakyAdy/magtar-app",
+          "repoUrl": "https://github.com/FreakyAdy/magtar-app",
+          "createdAt": "2026-12-26T19:44:06Z",
+          "date": "2026-12-26"
+        },
+        {
+          "id": "24977209238",
+          "type": "repo",
+          "eventType": "ReleaseEvent",
+          "title": "Published release v1.0.0-beta.1",
+          "repoName": "FreakyAdy/magtar-app",
+          "repoUrl": "https://github.com/FreakyAdy/magtar-app",
+          "createdAt": "2026-12-26T18:10:12Z",
+          "date": "2026-12-26"
+        },
+        {
+          "id": "30971635464",
+          "type": "repo",
+          "eventType": "CreateEvent",
+          "title": "Created branch bot-kit",
+          "repoName": "FreakyAdy/d3-array",
+          "repoUrl": "https://github.com/FreakyAdy/d3-array",
+          "createdAt": "2026-12-21T10:03:33Z",
+          "date": "2026-12-21"
+        },
+        {
+          "id": "30866368243",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to bot-kit (commit count omitted by GitHub API)",
+          "repoName": "FreakyAdy/d3-array",
+          "repoUrl": "https://github.com/FreakyAdy/d3-array",
+          "createdAt": "2026-12-21T11:01:20Z",
+          "date": "2026-12-21"
+        },
+        {
+          "id": "30865054296",
+          "type": "repo",
+          "eventType": "CreateEvent",
+          "title": "Created branch fix-329-compute-the-mean-without-overflo",
+          "repoName": "FreakyAdy/d3-array",
+          "repoUrl": "https://github.com/FreakyAdy/d3-array",
+          "createdAt": "2026-12-21T11:09:22Z",
+          "date": "2026-12-21"
+        },
+        {
+          "id": "30860962444",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to bot-kit (commit count omitted by GitHub API)",
+          "repoName": "FreakyAdy/d3-array",
+          "repoUrl": "https://github.com/FreakyAdy/d3-array",
+          "createdAt": "2026-12-21T10:21:44Z",
+          "date": "2026-12-21"
+        },
+        {
+          "id": "24242867056",
+          "type": "issue",
+          "eventType": "IssuesEvent",
+          "title": "Closed issue: fix(mean): return the exact mean when the running sum overflows",
+          "repoName": "FreakyAdy/d3-array",
+          "repoUrl": "https://github.com/FreakyAdy/d3-array/issues/1",
+          "createdAt": "2026-12-21T11:16:50Z",
+          "date": "2026-12-21"
+        },
+        {
+          "id": "24242863893",
+          "type": "issue",
+          "eventType": "IssuesEvent",
+          "title": "Unlabeled issue: fix(mean): return the exact mean when the running sum overflows",
+          "repoName": "FreakyAdy/d3-array",
+          "repoUrl": "https://github.com/FreakyAdy/d3-array/issues/1",
+          "createdAt": "2026-12-21T11:16:48Z",
+          "date": "2026-12-21"
+        },
+        {
+          "id": "24242861538",
+          "type": "repo",
+          "eventType": "IssueCommentEvent",
+          "title": "Commented on issue/PR",
+          "repoName": "FreakyAdy/d3-array",
+          "repoUrl": "https://github.com/FreakyAdy/d3-array",
+          "createdAt": "2026-12-21T11:16:46Z",
+          "date": "2026-12-21"
+        },
+        {
+          "id": "24242081968",
+          "type": "repo",
+          "eventType": "IssueCommentEvent",
+          "title": "Commented on issue/PR",
+          "repoName": "FreakyAdy/d3-array",
+          "repoUrl": "https://github.com/FreakyAdy/d3-array",
+          "createdAt": "2026-12-21T11:09:29Z",
+          "date": "2026-12-21"
+        },
+        {
+          "id": "24242077276",
+          "type": "pr",
+          "eventType": "PullRequestEvent",
+          "title": "Unlabeled pull request",
+          "repoName": "FreakyAdy/d3-array",
+          "repoUrl": "https://github.com/FreakyAdy/d3-array",
+          "createdAt": "2026-12-21T11:09:09Z",
+          "date": "2026-12-21"
+        },
+        {
+          "id": "24242076871",
+          "type": "pr",
+          "eventType": "PullRequestEvent",
+          "title": "Labeled pull request",
+          "repoName": "FreakyAdy/d3-array",
+          "repoUrl": "https://github.com/FreakyAdy/d3-array",
+          "createdAt": "2026-12-21T11:09:09Z",
+          "date": "2026-12-21"
+        },
+        {
+          "id": "24242070608",
+          "type": "pr",
+          "eventType": "PullRequestEvent",
+          "title": "Opened pull request",
+          "repoName": "d3/d3-array",
+          "repoUrl": "https://github.com/d3/d3-array",
+          "createdAt": "2026-12-21T11:09:24Z",
+          "date": "2026-12-21"
+        },
+        {
+          "id": "24241865225",
+          "type": "repo",
+          "eventType": "IssueCommentEvent",
+          "title": "Commented on issue/PR",
+          "repoName": "FreakyAdy/d3-array",
+          "repoUrl": "https://github.com/FreakyAdy/d3-array",
+          "createdAt": "2026-12-21T11:07:29Z",
+          "date": "2026-12-21"
+        },
+        {
+          "id": "24241860287",
+          "type": "pr",
+          "eventType": "PullRequestEvent",
+          "title": "Labeled pull request",
+          "repoName": "FreakyAdy/d3-array",
+          "repoUrl": "https://github.com/FreakyAdy/d3-array",
+          "createdAt": "2026-12-21T11:07:25Z",
+          "date": "2026-12-21"
+        },
+        {
+          "id": "24240811412",
+          "type": "pr",
+          "eventType": "PullRequestEvent",
+          "title": "Closed pull request",
+          "repoName": "FreakyAdy/d3-array",
+          "repoUrl": "https://github.com/FreakyAdy/d3-array",
+          "createdAt": "2026-12-21T10:41:24Z",
+          "date": "2026-12-21"
+        },
+        {
+          "id": "24240806644",
+          "type": "repo",
+          "eventType": "IssueCommentEvent",
+          "title": "Commented on issue/PR",
+          "repoName": "FreakyAdy/d3-array",
+          "repoUrl": "https://github.com/FreakyAdy/d3-array",
+          "createdAt": "2026-12-21T10:57:08Z",
+          "date": "2026-12-21"
+        },
+        {
+          "id": "24240771308",
+          "type": "issue",
+          "eventType": "IssuesEvent",
+          "title": "Opened issue: mean returns Infinity or NaN when the running sum overflows",
+          "repoName": "d3/d3-array",
+          "repoUrl": "https://github.com/d3/d3-array/issues/329",
+          "createdAt": "2026-12-21T10:56:50Z",
+          "date": "2026-12-21"
+        },
+        {
+          "id": "24238730954",
+          "type": "pr",
+          "eventType": "PullRequestEvent",
+          "title": "Closed pull request",
+          "repoName": "FreakyAdy/d3-array",
+          "repoUrl": "https://github.com/FreakyAdy/d3-array",
+          "createdAt": "2026-12-21T10:32:41Z",
+          "date": "2026-12-21"
+        },
+        {
+          "id": "24238727584",
+          "type": "repo",
+          "eventType": "IssueCommentEvent",
+          "title": "Commented on issue/PR",
+          "repoName": "FreakyAdy/d3-array",
+          "repoUrl": "https://github.com/FreakyAdy/d3-array",
+          "createdAt": "2026-12-21T10:36:42Z",
+          "date": "2026-12-21"
+        },
+        {
+          "id": "24237169315",
+          "type": "issue",
+          "eventType": "IssuesEvent",
+          "title": "Unlabeled issue: fix(mean): return the exact mean when the running sum overflows",
+          "repoName": "FreakyAdy/d3-array",
+          "repoUrl": "https://github.com/FreakyAdy/d3-array/issues/1",
+          "createdAt": "2026-12-21T10:21:45Z",
+          "date": "2026-12-21"
+        },
+        {
+          "id": "24235331914",
+          "type": "issue",
+          "eventType": "IssuesEvent",
+          "title": "Opened issue: fix(mean): return the exact mean when the running sum overflows",
+          "repoName": "FreakyAdy/d3-array",
+          "repoUrl": "https://github.com/FreakyAdy/d3-array/issues/1",
+          "createdAt": "2026-12-21T10:04:34Z",
+          "date": "2026-12-21"
+        },
+        {
+          "id": "24235322391",
+          "type": "issue",
+          "eventType": "IssuesEvent",
+          "title": "Labeled issue: fix(mean): return the exact mean when the running sum overflows",
+          "repoName": "FreakyAdy/d3-array",
+          "repoUrl": "https://github.com/FreakyAdy/d3-array/issues/1",
+          "createdAt": "2026-12-21T10:04:30Z",
+          "date": "2026-12-21"
+        },
+        {
+          "id": "24235321588",
+          "type": "issue",
+          "eventType": "IssuesEvent",
+          "title": "Labeled issue: fix(mean): return the exact mean when the running sum overflows",
+          "repoName": "FreakyAdy/d3-array",
+          "repoUrl": "https://github.com/FreakyAdy/d3-array/issues/1",
+          "createdAt": "2026-12-21T10:04:30Z",
+          "date": "2026-12-21"
+        },
+        {
+          "id": "29809298750",
+          "type": "repo",
+          "eventType": "CreateEvent",
+          "title": "Created branch main",
+          "repoName": "FreakyAdy/Stock-Return-Predictor",
+          "repoUrl": "https://github.com/FreakyAdy/Stock-Return-Predictor",
+          "createdAt": "2026-12-10T22:40:40Z",
+          "date": "2026-12-10"
+        }
+      ],
       "windowStart": "2026-10-02",
       "windowEnd": "2026-12-30",
       "recentEventsCount": 36,
-      "fetchedAt": "2026-12-30T11:18:57.550Z",
+      "fetchedAt": "2026-12-30T12:05:01.805Z",
       "warnings": [
         "GitHub REST Events omitted commit counts on 7 PushEvent(s); using exact profile contribution calendar instead."
       ],
@@ -4841,7 +5354,7 @@
         },
         "timezone": "UTC",
         "dataSource": "GitHub Contribution Calendar + REST API",
-        "lastSynced": "2026-12-30T11:18:57.550Z"
+        "lastSynced": "2026-12-30T12:05:01.805Z"
       },
       "score": 98.1,
       "breakdown": [
@@ -5662,15 +6175,15 @@
         {
           "date": "2026-12-25",
           "count": 40,
-          "commits": 40,
-          "pullRequests": 0,
+          "commits": 39,
+          "pullRequests": 1,
           "issues": 0
         },
         {
           "date": "2026-12-26",
           "count": 17,
-          "commits": 17,
-          "pullRequests": 0,
+          "commits": 13,
+          "pullRequests": 4,
           "issues": 0
         },
         {
@@ -8240,15 +8753,15 @@
         {
           "date": "2026-12-25",
           "count": 40,
-          "commits": 40,
-          "pullRequests": 0,
+          "commits": 39,
+          "pullRequests": 1,
           "issues": 0
         },
         {
           "date": "2026-12-26",
           "count": 17,
-          "commits": 17,
-          "pullRequests": 0,
+          "commits": 13,
+          "pullRequests": 4,
           "issues": 0
         },
         {
@@ -8291,12 +8804,314 @@
         }
       },
       "baseWindowDays": 90,
+      "recentActivity": [
+        {
+          "id": "31567220990",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to main (commit count omitted by GitHub API)",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-26T18:11:17Z",
+          "date": "2026-12-26"
+        },
+        {
+          "id": "31548632557",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to feat/on-device-opencode (commit count omitted by GitHub API)",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-26T15:48:20Z",
+          "date": "2026-12-26"
+        },
+        {
+          "id": "31544501812",
+          "type": "repo",
+          "eventType": "CreateEvent",
+          "title": "Created branch feat/byo-models-and-licences",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-26T17:48:15Z",
+          "date": "2026-12-26"
+        },
+        {
+          "id": "31526063769",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to feat/on-device-opencode (commit count omitted by GitHub API)",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-26T12:48:11Z",
+          "date": "2026-12-26"
+        },
+        {
+          "id": "31524290103",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to feat/on-device-opencode (commit count omitted by GitHub API)",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-26T17:15:31Z",
+          "date": "2026-12-26"
+        },
+        {
+          "id": "31500684617",
+          "type": "repo",
+          "eventType": "CreateEvent",
+          "title": "Created branch claude/project-thread-5099pp",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-26T11:30:05Z",
+          "date": "2026-12-26"
+        },
+        {
+          "id": "31495103703",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to feat/on-device-opencode (commit count omitted by GitHub API)",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-26T15:05:54Z",
+          "date": "2026-12-26"
+        },
+        {
+          "id": "31437539075",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to main (commit count omitted by GitHub API)",
+          "repoName": "ShreeshantXD/ReelBrainSave",
+          "repoUrl": "https://github.com/ShreeshantXD/ReelBrainSave",
+          "createdAt": "2026-12-25T13:04:43Z",
+          "date": "2026-12-25"
+        },
+        {
+          "id": "31425882232",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to feat/on-device-opencode (commit count omitted by GitHub API)",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-26T13:09:15Z",
+          "date": "2026-12-26"
+        },
+        {
+          "id": "31415794599",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to feat/on-device-opencode (commit count omitted by GitHub API)",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-26T16:40:12Z",
+          "date": "2026-12-26"
+        },
+        {
+          "id": "24984397679",
+          "type": "pr",
+          "eventType": "PullRequestEvent",
+          "title": "Opened pull request",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-26T19:47:36Z",
+          "date": "2026-12-26"
+        },
+        {
+          "id": "24981906903",
+          "type": "pr",
+          "eventType": "PullRequestEvent",
+          "title": "Opened pull request",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-26T19:13:19Z",
+          "date": "2026-12-26"
+        },
+        {
+          "id": "31391570165",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to feat/on-device-opencode (commit count omitted by GitHub API)",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-25T03:04:53Z",
+          "date": "2026-12-25"
+        },
+        {
+          "id": "24975767586",
+          "type": "pr",
+          "eventType": "PullRequestEvent",
+          "title": "Opened pull request",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-26T17:51:07Z",
+          "date": "2026-12-26"
+        },
+        {
+          "id": "31383108974",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to feat/on-device-opencode (commit count omitted by GitHub API)",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-25T06:47:47Z",
+          "date": "2026-12-25"
+        },
+        {
+          "id": "31381725576",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to feat/on-device-opencode (commit count omitted by GitHub API)",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-26T11:45:45Z",
+          "date": "2026-12-26"
+        },
+        {
+          "id": "31381711097",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to feat/on-device-opencode (commit count omitted by GitHub API)",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-25T15:13:12Z",
+          "date": "2026-12-25"
+        },
+        {
+          "id": "31378316671",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to feat/on-device-opencode (commit count omitted by GitHub API)",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-25T06:17:22Z",
+          "date": "2026-12-25"
+        },
+        {
+          "id": "24949194634",
+          "type": "pr",
+          "eventType": "PullRequestEvent",
+          "title": "Merged pull request",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-26T11:45:44Z",
+          "date": "2026-12-26"
+        },
+        {
+          "id": "24948170999",
+          "type": "pr",
+          "eventType": "PullRequestEvent",
+          "title": "Opened pull request",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-26T11:30:15Z",
+          "date": "2026-12-26"
+        },
+        {
+          "id": "24948167004",
+          "type": "pr",
+          "eventType": "PullRequestEvent",
+          "title": "Assigned pull request",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-26T11:30:15Z",
+          "date": "2026-12-26"
+        },
+        {
+          "id": "31352666415",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to feat/on-device-opencode (commit count omitted by GitHub API)",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-25T03:10:55Z",
+          "date": "2026-12-25"
+        },
+        {
+          "id": "31329857763",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to feat/on-device-opencode (commit count omitted by GitHub API)",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-25T15:18:00Z",
+          "date": "2026-12-25"
+        },
+        {
+          "id": "31329136428",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to feat/on-device-opencode (commit count omitted by GitHub API)",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-25T15:13:09Z",
+          "date": "2026-12-25"
+        },
+        {
+          "id": "31328201047",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to feat/supabase-sync (commit count omitted by GitHub API)",
+          "repoName": "ShreeshantXD/ReelBrainSave",
+          "repoUrl": "https://github.com/ShreeshantXD/ReelBrainSave",
+          "createdAt": "2026-12-25T15:05:41Z",
+          "date": "2026-12-25"
+        },
+        {
+          "id": "31327951631",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to feat/on-device-opencode (commit count omitted by GitHub API)",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-25T14:38:35Z",
+          "date": "2026-12-25"
+        },
+        {
+          "id": "31315936753",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to feat/on-device-opencode (commit count omitted by GitHub API)",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-25T06:26:01Z",
+          "date": "2026-12-25"
+        },
+        {
+          "id": "31294253962",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to feat/on-device-opencode (commit count omitted by GitHub API)",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-25T13:56:45Z",
+          "date": "2026-12-25"
+        },
+        {
+          "id": "31291670598",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to feat/on-device-opencode (commit count omitted by GitHub API)",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-25T14:57:37Z",
+          "date": "2026-12-25"
+        },
+        {
+          "id": "31281559176",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to feat/on-device-opencode (commit count omitted by GitHub API)",
+          "repoName": "ShreeshantXD/NatterLM",
+          "repoUrl": "https://github.com/ShreeshantXD/NatterLM",
+          "createdAt": "2026-12-25T13:38:29Z",
+          "date": "2026-12-25"
+        }
+      ],
       "windowStart": "2026-10-02",
       "windowEnd": "2026-12-30",
       "recentEventsCount": 73,
-      "fetchedAt": "2026-12-30T11:19:00.159Z",
+      "fetchedAt": "2026-12-30T12:05:14.405Z",
       "warnings": [
-        "GitHub REST API rate limit reached; refreshed contribution calendar with cached profile/repo metadata."
+        "GitHub REST Events omitted commit counts on 58 PushEvent(s); using exact profile contribution calendar instead."
       ],
       "streaks": {
         "longest": 5,
@@ -8402,8 +9217,8 @@
         {
           "month": "2026-12",
           "total": 169,
-          "commits": 169,
-          "pullRequests": 0,
+          "commits": 164,
+          "pullRequests": 5,
           "issues": 0,
           "activeDays": 16
         }
@@ -8435,14 +9250,14 @@
           "endDate": "2026-12-30"
         },
         "last30Days": {
-          "commits": 169,
+          "commits": 164,
           "contributions": 169,
           "activeDays": 16,
           "startDate": "2026-12-01",
           "endDate": "2026-12-30"
         },
         "last7Days": {
-          "commits": 63,
+          "commits": 58,
           "contributions": 63,
           "activeDays": 4,
           "startDate": "2026-12-24",
@@ -8450,7 +9265,7 @@
         },
         "timezone": "UTC",
         "dataSource": "GitHub Contribution Calendar + REST API",
-        "lastSynced": "2026-12-30T11:19:00.159Z"
+        "lastSynced": "2026-12-30T12:05:14.405Z"
       },
       "score": 52.3,
       "breakdown": [
@@ -9439,8 +10254,8 @@
         {
           "date": "2026-12-06",
           "count": 3,
-          "commits": 3,
-          "pullRequests": 0,
+          "commits": 2,
+          "pullRequests": 1,
           "issues": 0
         },
         {
@@ -12017,8 +12832,8 @@
         {
           "date": "2026-12-06",
           "count": 3,
-          "commits": 3,
-          "pullRequests": 0,
+          "commits": 2,
+          "pullRequests": 1,
           "issues": 0
         },
         {
@@ -12201,12 +13016,64 @@
         }
       },
       "baseWindowDays": 90,
+      "recentActivity": [
+        {
+          "id": "31564875864",
+          "type": "repo",
+          "eventType": "CreateEvent",
+          "title": "Created branch main",
+          "repoName": "krushnasaruk/EvenTor",
+          "repoUrl": "https://github.com/krushnasaruk/EvenTor",
+          "createdAt": "2026-12-27T09:10:14Z",
+          "date": "2026-12-27"
+        },
+        {
+          "id": "31122068903",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to opencode-setup (commit count omitted by GitHub API)",
+          "repoName": "krushnasaruk/HackFusion",
+          "repoUrl": "https://github.com/krushnasaruk/HackFusion",
+          "createdAt": "2026-12-23T08:32:12Z",
+          "date": "2026-12-23"
+        },
+        {
+          "id": "22455484498",
+          "type": "pr",
+          "eventType": "PullRequestEvent",
+          "title": "Merged pull request",
+          "repoName": "krushnasaruk/HackFusion",
+          "repoUrl": "https://github.com/krushnasaruk/HackFusion",
+          "createdAt": "2026-12-06T16:28:11Z",
+          "date": "2026-12-06"
+        },
+        {
+          "id": "22455462411",
+          "type": "pr",
+          "eventType": "PullRequestEvent",
+          "title": "Opened pull request",
+          "repoName": "krushnasaruk/HackFusion",
+          "repoUrl": "https://github.com/krushnasaruk/HackFusion",
+          "createdAt": "2026-12-06T16:27:48Z",
+          "date": "2026-12-06"
+        },
+        {
+          "id": "29161895804",
+          "type": "repo",
+          "eventType": "CreateEvent",
+          "title": "Created branch main",
+          "repoName": "krushnasaruk/HackFusion",
+          "repoUrl": "https://github.com/krushnasaruk/HackFusion",
+          "createdAt": "2026-12-03T12:31:34Z",
+          "date": "2026-12-03"
+        }
+      ],
       "windowStart": "2026-10-02",
       "windowEnd": "2026-12-30",
       "recentEventsCount": 5,
-      "fetchedAt": "2026-12-30T11:19:03.074Z",
+      "fetchedAt": "2026-12-30T12:05:24.388Z",
       "warnings": [
-        "GitHub REST API rate limit reached; refreshed contribution calendar with cached profile/repo metadata."
+        "GitHub REST Events omitted commit counts on 1 PushEvent(s); using exact profile contribution calendar instead."
       ],
       "streaks": {
         "longest": 6,
@@ -12312,8 +13179,8 @@
         {
           "month": "2026-12",
           "total": 72,
-          "commits": 72,
-          "pullRequests": 0,
+          "commits": 71,
+          "pullRequests": 1,
           "issues": 0,
           "activeDays": 7
         }
@@ -12345,7 +13212,7 @@
           "endDate": "2026-12-30"
         },
         "last30Days": {
-          "commits": 72,
+          "commits": 71,
           "contributions": 72,
           "activeDays": 7,
           "startDate": "2026-12-01",
@@ -12360,7 +13227,7 @@
         },
         "timezone": "UTC",
         "dataSource": "GitHub Contribution Calendar + REST API",
-        "lastSynced": "2026-12-30T11:19:03.074Z"
+        "lastSynced": "2026-12-30T12:05:24.388Z"
       },
       "score": 36.4,
       "breakdown": [
@@ -15945,10 +16812,11 @@
         }
       },
       "baseWindowDays": 90,
+      "recentActivity": [],
       "windowStart": "2026-10-02",
       "windowEnd": "2026-12-30",
       "recentEventsCount": 0,
-      "fetchedAt": "2026-12-30T11:18:51.844Z",
+      "fetchedAt": "2026-12-30T12:04:57.016Z",
       "warnings": [],
       "streaks": {
         "longest": 2,
@@ -16102,7 +16970,7 @@
         },
         "timezone": "UTC",
         "dataSource": "GitHub Contribution Calendar + REST API",
-        "lastSynced": "2026-12-30T11:18:51.844Z"
+        "lastSynced": "2026-12-30T12:04:57.016Z"
       },
       "score": 21.4,
       "breakdown": [
@@ -19609,12 +20477,44 @@
         }
       },
       "baseWindowDays": 90,
+      "recentActivity": [
+        {
+          "id": "31744376523",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to main (commit count omitted by GitHub API)",
+          "repoName": "SwanandD1929/EXOScan",
+          "repoUrl": "https://github.com/SwanandD1929/EXOScan",
+          "createdAt": "2026-12-28T19:07:52Z",
+          "date": "2026-12-28"
+        },
+        {
+          "id": "31743081750",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to main (commit count omitted by GitHub API)",
+          "repoName": "SwanandD1929/KARDASHEV",
+          "repoUrl": "https://github.com/SwanandD1929/KARDASHEV",
+          "createdAt": "2026-12-28T18:59:27Z",
+          "date": "2026-12-28"
+        },
+        {
+          "id": "31600012770",
+          "type": "commit",
+          "eventType": "PushEvent",
+          "title": "Pushed changes to main (commit count omitted by GitHub API)",
+          "repoName": "SwanandD1929/KARDASHEV",
+          "repoUrl": "https://github.com/SwanandD1929/KARDASHEV",
+          "createdAt": "2026-12-28T18:30:28Z",
+          "date": "2026-12-28"
+        }
+      ],
       "windowStart": "2026-10-02",
       "windowEnd": "2026-12-30",
       "recentEventsCount": 3,
-      "fetchedAt": "2026-12-30T11:19:05.955Z",
+      "fetchedAt": "2026-12-30T12:05:31.471Z",
       "warnings": [
-        "GitHub REST API rate limit reached; refreshed contribution calendar with cached profile/repo metadata."
+        "GitHub REST Events omitted commit counts on 3 PushEvent(s); using exact profile contribution calendar instead."
       ],
       "streaks": {
         "longest": 3,
@@ -19768,7 +20668,7 @@
         },
         "timezone": "UTC",
         "dataSource": "GitHub Contribution Calendar + REST API",
-        "lastSynced": "2026-12-30T11:19:05.955Z"
+        "lastSynced": "2026-12-30T12:05:31.471Z"
       },
       "score": 15.3,
       "breakdown": [
@@ -23250,13 +24150,12 @@
         }
       },
       "baseWindowDays": 90,
+      "recentActivity": [],
       "windowStart": "2026-10-02",
       "windowEnd": "2026-12-30",
       "recentEventsCount": 0,
-      "fetchedAt": "2026-12-30T11:19:07.867Z",
-      "warnings": [
-        "GitHub REST API rate limit reached; refreshed contribution calendar with cached profile/repo metadata."
-      ],
+      "fetchedAt": "2026-12-30T12:05:33.912Z",
+      "warnings": [],
       "streaks": {
         "longest": 0,
         "current": 0
@@ -23408,7 +24307,7 @@
         },
         "timezone": "UTC",
         "dataSource": "GitHub Contribution Calendar + REST API",
-        "lastSynced": "2026-12-30T11:19:07.867Z"
+        "lastSynced": "2026-12-30T12:05:33.912Z"
       },
       "score": 0,
       "breakdown": [
