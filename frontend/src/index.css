@@ -120,6 +120,30 @@
   box-shadow: 0 0 28px rgba(255, 46, 126, 0.34);
 }
 
+/* Hide native cursor only when custom Navi cursor is active on fine-pointer desktops.
+   Keep native I-beam / pointer inside form controls so typing & selecting remain effortless. */
+@media (hover: hover) and (pointer: fine) {
+  html[data-navi-cursor='active'],
+  html[data-navi-cursor='active'] body,
+  html[data-navi-cursor='active'] a,
+  html[data-navi-cursor='active'] button,
+  html[data-navi-cursor='active'] [role='button'],
+  html[data-navi-cursor='active'] tr {
+    cursor: none !important;
+  }
+
+  html[data-navi-cursor='active'] input,
+  html[data-navi-cursor='active'] textarea,
+  html[data-navi-cursor='active'] select,
+  html[data-navi-cursor='active'] [contenteditable='true'] {
+    cursor: text !important;
+  }
+
+  html[data-navi-cursor='active'] select {
+    cursor: pointer !important;
+  }
+}
+
 /* Subtle editorial dot grid pattern for hero */
 .hero-dot-grid {
   background-image: radial-gradient(rgba(255, 46, 126, 0.24) 1px, transparent 1px);

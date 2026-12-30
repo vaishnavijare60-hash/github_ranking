@@ -7,6 +7,7 @@ import { HeroSection } from './components/HeroSection';
 import { PodiumLeaderboard } from './components/PodiumLeaderboard';
 import { LeaderboardTable } from './components/LeaderboardTable';
 import { DashboardSkeleton } from './components/Skeletons';
+import { NaviCursor } from './components/NaviCursor';
 import { exportCohortPdfReport } from './pdfReport';
 import { formatTimestamp } from './utils';
 
@@ -217,6 +218,7 @@ export function App() {
 
   return (
     <div className="min-h-screen overflow-x-clip bg-merit-bg text-merit-text transition-colors duration-150">
+      <NaviCursor label="Navi" color="#FF2E7E" />
       <Header
         activeTab={activeTab}
         onTabChange={handleTabChange}
