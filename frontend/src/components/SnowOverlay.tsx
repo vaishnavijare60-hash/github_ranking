@@ -10,8 +10,8 @@ interface Flake {
   drift: number;
 }
 
-// Deliberately minimal count so it stays subtle and never competes with the custom cursor
-const FLAKE_COUNT = 22;
+// Balanced ambient snowfall — clearly visible without distracting from content or cursor
+const FLAKE_COUNT = 64;
 
 function seeded(index: number, salt: number): number {
   const x = Math.sin(index * 127.1 + salt * 311.7) * 43758.5453123;
@@ -19,19 +19,19 @@ function seeded(index: number, salt: number): number {
 }
 
 /**
- * Ultra-subtle, zero-JS-loop ambient snow overlay.
- * Uses only GPU-composited CSS transforms, pointer-events: none, and low opacity.
+ * Zero-JS-loop ambient snow overlay.
+ * Uses only GPU-composited CSS transforms and pointer-events: none.
  */
 export const SnowOverlay = memo(function SnowOverlay() {
   const flakes = useMemo<Flake[]>(() => {
     return Array.from({ length: FLAKE_COUNT }, (_, i) => ({
       id: i,
       left: `${(seeded(i, 1) * 98 + 1).toFixed(2)}%`,
-      size: Number((seeded(i, 2) * 1.6 + 1.4).toFixed(2)), // 1.4px–3.0px
-      opacity: Number((seeded(i, 3) * 0.16 + 0.1).toFixed(2)), // 0.10–0.26
-      duration: Number((seeded(i, 4) * 14 + 16).toFixed(2)), // 16s–30s slow fall
-      delay: Number((-seeded(i, 5) * 28).toFixed(2)),
-      drift: Number(((seeded(i, 6) - 0.5) * 42).toFixed(1)),
+      size: Number((seeded(i, 2) * 2.8 + 1.8).toFixed(2)), // 1.8px–4.6px
+      opacity: Number((seeded(i, 3) * 0.36 + 0.22).toFixed(2)), // 0.22–0.58
+      duration: Number((seeded(i, 4) * 13 + 11).toFixed(2)), // 11s–24s fall
+      delay: Number((-seeded(i, 5) * 24).toFixed(2)),
+      drift: Number(((seeded(i, 6) - 0.5) * 64).toFixed(1)),
     }));
   }, []);
 
@@ -43,12 +43,13 @@ export const SnowOverlay = memo(function SnowOverlay() {
       {flakes.map((f) => (
         <span
           key={f.id}
-          className="snow-flake absolute -top-2 rounded-full bg-white dark:bg-white/90"
+          className="snow-flake absolute -top-2 rounded-full bg-white dark:bg-white"
           style={{
             left: f.left,
             width: `${f.size}px`,
             height: `${f.size}px`,
             opacity: f.opacity,
+            boxShadow: f.size > 3.2 ? '0 0 6px rgba(255,255,255,0.45)' : undefined,
             animationDuration: `${f.duration}s`,
             animationDelay: `${f.delay}s`,
             ['--snow-drift' as string]: `${f.drift}px`,
