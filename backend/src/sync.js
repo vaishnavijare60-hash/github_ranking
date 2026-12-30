@@ -39,6 +39,7 @@ export async function syncAll({ force = false } = {}) {
     const { mode, results, errors, rateLimit } = await fetchAllDevelopers(REGISTERED_DEVELOPERS, {
       token: CONFIG.githubToken,
       windowDays: CONFIG.windowDays,
+      previousByUsername,
     });
 
     const rawRecords = [];
@@ -79,7 +80,10 @@ export async function syncAll({ force = false } = {}) {
     const cachePayload = {
       lastSynced: freshCount > 0 ? timestamp : existingCache?.lastSynced || timestamp,
       dataMode: mode,
-      dataModeLabel: mode === 'graphql' ? 'GitHub GraphQL API' : 'GitHub Public REST API',
+      dataModeLabel:
+        mode === 'graphql'
+          ? 'GitHub GraphQL API (Exact)'
+          : 'GitHub Contribution Calendar + REST API',
       windowDays: CONFIG.windowDays,
       freshCount,
       totalRegistered: REGISTERED_DEVELOPERS.length,

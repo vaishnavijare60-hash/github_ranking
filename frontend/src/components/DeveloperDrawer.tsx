@@ -63,13 +63,15 @@ export function DeveloperDrawer({ developer, onClose, isDark }: DeveloperDrawerP
       <aside className="animate-drawer-in relative z-10 flex h-full w-full max-w-[520px] flex-col border-l border-merit-border bg-merit-surface shadow-drawer">
         {/* Top bar */}
         <div className="flex items-center justify-between border-b border-merit-border px-6 py-4">
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
             <span
               className={`inline-flex h-6 items-center justify-center rounded-md border px-2 text-[12px] font-semibold tabular-nums ${rankStyle.badgeClass}`}
             >
-              Rank #{developer.rank}
+              Score #{developer.scoreRank ?? developer.rank}
             </span>
-            <span className="text-[12px] text-merit-subtle">{developer.sourceLabel}</span>
+            <span className="inline-flex h-6 items-center justify-center rounded-md border border-merit-border bg-merit-bg px-2 text-[12px] font-medium text-merit-muted tabular-nums">
+              Commits #{developer.commitRank ?? developer.rank}
+            </span>
           </div>
 
           <button
@@ -138,28 +140,57 @@ export function DeveloperDrawer({ developer, onClose, isDark }: DeveloperDrawerP
           </div>
 
           {/* Score banner */}
-          <div className="flex items-center justify-between rounded-lg border border-merit-border bg-merit-bg p-4">
-            <div>
-              <p className="text-[12px] font-medium text-merit-subtle">Composite MERITX score</p>
-              <p className="mt-0.5 text-[28px] font-semibold leading-none tracking-[-0.025em] text-merit-text tabular-nums">
-                {developer.score.toFixed(1)}
-                <span className="ml-1.5 text-[13px] font-normal text-merit-subtle">/ 100</span>
-              </p>
-            </div>
-            <div className="grid grid-cols-2 gap-x-5 gap-y-1 text-right text-[12px]">
+          <div className="space-y-3 rounded-lg border border-merit-border bg-merit-bg p-4">
+            <div className="flex items-center justify-between">
               <div>
-                <p className="text-merit-subtle">Longest streak</p>
+                <p className="text-[12px] font-medium text-merit-subtle">Composite MERITX score</p>
+                <p className="mt-0.5 text-[28px] font-semibold leading-none tracking-[-0.025em] text-merit-text tabular-nums">
+                  {developer.score.toFixed(1)}
+                  <span className="ml-1.5 text-[13px] font-normal text-merit-subtle">/ 100</span>
+                </p>
+              </div>
+              <div className="grid grid-cols-2 gap-x-5 gap-y-1 text-right text-[12px]">
+                <div>
+                  <p className="text-merit-subtle">Longest streak</p>
+                  <p className="font-semibold text-merit-text tabular-nums">
+                    {pluralize(developer.streaks.longest, 'day')}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-merit-subtle">Consistency</p>
+                  <p className="font-semibold text-merit-text tabular-nums">
+                    {developer.metrics.consistency.toFixed(1)}%
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 border-t border-merit-border pt-3 text-[12px]">
+              <div>
+                <p className="text-[11px] text-merit-subtle">Window commits</p>
                 <p className="font-semibold text-merit-text tabular-nums">
-                  {pluralize(developer.streaks.longest, 'day')}
+                  {formatNumber(developer.metrics.commits)}
                 </p>
               </div>
               <div>
-                <p className="text-merit-subtle">Consistency</p>
+                <p className="text-[11px] text-merit-subtle">Window contributions</p>
                 <p className="font-semibold text-merit-text tabular-nums">
-                  {developer.metrics.consistency.toFixed(1)}%
+                  {formatNumber(developer.metrics.totalContributions ?? developer.metrics.commits)}
+                </p>
+              </div>
+              <div>
+                <p className="text-[11px] text-merit-subtle">Last 12 months</p>
+                <p className="font-semibold text-merit-text tabular-nums">
+                  {formatNumber(developer.metrics.yearlyContributions ?? 0)}
                 </p>
               </div>
             </div>
+            <p className="text-[11px] text-merit-subtle">
+              Source: {developer.sourceLabel}
+              {developer.windowStart && developer.windowEnd
+                ? ` · ${developer.windowStart} to ${developer.windowEnd}`
+                : ''}
+            </p>
           </div>
 
           {/* Exact 6-factor score breakdown */}

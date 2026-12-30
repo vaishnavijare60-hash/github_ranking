@@ -104,21 +104,76 @@ test('rankDevelopers applies weighted scoring, ordering, and rank deltas accurat
   assert.equal(ranked[0].username, 'alpha');
   assert.equal(ranked[0].score, 100);
   assert.equal(ranked[0].rank, 1);
+  assert.equal(ranked[0].scoreRank, 1);
+  assert.equal(ranked[0].commitRank, 1);
   assert.equal(ranked[0].rankDelta, 1);
 
   assert.equal(ranked[1].username, 'beta');
   // 0.30*50 + 0.25*60 + 0.15*50 + 0.15*50 + 0.10*50 + 0.05*50 = 15 + 15 + 7.5 + 7.5 + 5 + 2.5 = 52.5
   assert.equal(ranked[1].score, 52.5);
   assert.equal(ranked[1].rank, 2);
+  assert.equal(ranked[1].scoreRank, 2);
+  assert.equal(ranked[1].commitRank, 2);
   assert.equal(ranked[1].rankDelta, -1);
 
   assert.equal(ranked[2].username, 'gamma');
   assert.equal(ranked[2].score, 0);
   assert.equal(ranked[2].rank, 3);
+  assert.equal(ranked[2].scoreRank, 3);
+  assert.equal(ranked[2].commitRank, 3);
   assert.equal(ranked[2].rankDelta, 0);
 
   const summary = buildDashboardAggregates(ranked, 90);
   assert.equal(summary.totalCommits, 150);
   assert.equal(summary.registeredCount, 3);
   assert.equal(summary.topDeveloper.username, 'alpha');
+  assert.equal(summary.topCommitDeveloper.username, 'alpha');
+});
+
+test('rankDevelopers tracks independent scoreRank and commitRank when they diverge', () => {
+  const devs = [
+    {
+      id: 'high-commits',
+      displayName: 'CommitLeader',
+      username: 'commitleader',
+      metrics: {
+        commits: 200,
+        consistency: 10,
+        activeDays: 5,
+        repositoryContributions: 1,
+        pullRequests: 0,
+        issues: 0,
+      },
+      dailyActivity: [],
+    },
+    {
+      id: 'well-rounded',
+      displayName: 'AllRounder',
+      username: 'allrounder',
+      metrics: {
+        commits: 100,
+        consistency: 90,
+        activeDays: 50,
+        repositoryContributions: 10,
+        pullRequests: 15,
+        issues: 8,
+      },
+      dailyActivity: [],
+    },
+  ];
+
+  const ranked = rankDevelopers(devs);
+  // AllRounder wins overall weighted score
+  assert.equal(ranked[0].username, 'allrounder');
+  assert.equal(ranked[0].scoreRank, 1);
+  assert.equal(ranked[0].commitRank, 2);
+
+  // CommitLeader is strictly #1 by total commits
+  assert.equal(ranked[1].username, 'commitleader');
+  assert.equal(ranked[1].scoreRank, 2);
+  assert.equal(ranked[1].commitRank, 1);
+
+  const summary = buildDashboardAggregates(ranked, 90);
+  assert.equal(summary.topDeveloper.username, 'allrounder');
+  assert.equal(summary.topCommitDeveloper.username, 'commitleader');
 });

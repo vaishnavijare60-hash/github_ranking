@@ -2,6 +2,8 @@ import { getWindowDates, computeConsistency } from './scoring.js';
 
 const GITHUB_API_BASE = 'https://api.github.com';
 const GITHUB_GRAPHQL_URL = 'https://api.github.com/graphql';
+const MAX_EVENT_PAGES = 3;
+const MAX_REPO_PAGES = 5;
 
 function buildHeaders(token) {
   const headers = {
@@ -27,6 +29,10 @@ function parseRateLimit(headers) {
   };
 }
 
+function hasNextPage(linkHeader) {
+  return typeof linkHeader === 'string' && linkHeader.includes('rel="next"');
+}
+
 async function fetchJson(url, options = {}) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);
@@ -34,6 +40,7 @@ async function fetchJson(url, options = {}) {
   try {
     const res = await fetch(url, { ...options, signal: controller.signal });
     const rateLimit = parseRateLimit(res.headers);
+    const link = res.headers.get('link');
 
     if (!res.ok) {
       let detail = `${res.status} ${res.statusText}`;
@@ -50,10 +57,135 @@ async function fetchJson(url, options = {}) {
     }
 
     const data = await res.json();
-    return { data, rateLimit };
+    return { data, rateLimit, link };
   } finally {
     clearTimeout(timeout);
   }
+}
+
+/**
+ * Fetches GitHub's actual public profile contribution calendar HTML
+ * (https://github.com/users/<username>/contributions).
+ * This matches the exact green contribution graph shown on every developer's GitHub profile,
+ * uses the exact same trailing UTC date window across all developers, and avoids REST
+ * Events API omissions (missing PushEvent commit counts / private contributions).
+ */
+export async function fetchContributionCalendar(username, windowDays = 90) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+
+  try {
+    const res = await fetch(
+      `https://github.com/users/${encodeURIComponent(username)}/contributions`,
+      {
+        headers: {
+          'User-Agent': 'MERITX-Developer-Analytics/1.0',
+          Accept: 'text/html',
+        },
+        signal: controller.signal,
+      },
+    );
+
+    if (!res.ok) {
+      throw new Error(`Contribution calendar request failed (${res.status} ${res.statusText})`);
+    }
+
+    const html = await res.text();
+    const countsById = new Map();
+    const tooltipRegex = /<tool-tip[^>]*for="([^"]+)"[^>]*>([^<]+)<\/tool-tip>/g;
+    let tm;
+    while ((tm = tooltipRegex.exec(html)) !== null) {
+      const match = tm[2].match(/([\d,]+)\s+contribution/i);
+      countsById.set(tm[1], match ? Number(match[1].replace(/,/g, '')) : 0);
+    }
+
+    const cellRegex = /data-date="(\d{4}-\d{2}-\d{2})"[^>]*id="([^"]+)"[^>]*data-level="(\d+)"/g;
+    const byDate = new Map();
+    let yearlyContributions = 0;
+    let yearlyActiveDays = 0;
+    let parsedCells = 0;
+
+    let cm;
+    while ((cm = cellRegex.exec(html)) !== null) {
+      parsedCells += 1;
+      const date = cm[1];
+      const id = cm[2];
+      const count = countsById.get(id) ?? 0;
+      byDate.set(date, count);
+      yearlyContributions += count;
+      if (count > 0) yearlyActiveDays += 1;
+    }
+
+    if (parsedCells === 0) {
+      throw new Error(`Could not parse contribution calendar for "${username}".`);
+    }
+
+    const windowDates = getWindowDates(windowDays);
+    const daily = windowDates.map((date) => ({
+      date,
+      count: byDate.get(date) || 0,
+    }));
+
+    const windowContributions = daily.reduce((sum, d) => sum + d.count, 0);
+    const windowActiveDays = daily.filter((d) => d.count > 0).length;
+
+    return {
+      daily,
+      windowContributions,
+      windowActiveDays,
+      yearlyContributions,
+      yearlyActiveDays,
+      windowStart: windowDates[0],
+      windowEnd: windowDates[windowDates.length - 1],
+    };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function fetchAllUserRepos(username, headers) {
+  const repos = [];
+  let latestRateLimit = null;
+
+  for (let page = 1; page <= MAX_REPO_PAGES; page += 1) {
+    const res = await fetchJson(
+      `${GITHUB_API_BASE}/users/${encodeURIComponent(username)}/repos?per_page=100&sort=pushed&page=${page}`,
+      { headers },
+    );
+    latestRateLimit = res.rateLimit || latestRateLimit;
+    const chunk = Array.isArray(res.data) ? res.data : [];
+    repos.push(...chunk);
+
+    if (chunk.length < 100 || !hasNextPage(res.link)) {
+      break;
+    }
+  }
+
+  return { repos, rateLimit: latestRateLimit };
+}
+
+async function fetchAllPublicEventsInWindow(username, headers, sinceDate) {
+  const events = [];
+  let latestRateLimit = null;
+
+  for (let page = 1; page <= MAX_EVENT_PAGES; page += 1) {
+    const res = await fetchJson(
+      `${GITHUB_API_BASE}/users/${encodeURIComponent(username)}/events/public?per_page=100&page=${page}`,
+      { headers },
+    );
+    latestRateLimit = res.rateLimit || latestRateLimit;
+    const chunk = Array.isArray(res.data) ? res.data : [];
+    if (chunk.length === 0) break;
+
+    events.push(...chunk);
+
+    const oldest = chunk[chunk.length - 1]?.created_at?.slice(0, 10);
+    if (chunk.length < 100 || !hasNextPage(res.link) || (oldest && oldest < sinceDate)) {
+      break;
+    }
+  }
+
+  return { events, rateLimit: latestRateLimit };
 }
 
 function summarizeRepositories(repos, windowDays) {
@@ -71,9 +203,10 @@ function summarizeRepositories(repos, windowDays) {
     totalStars += stars;
     totalForks += forks;
 
-    const lang = typeof repo.language === 'string'
-      ? repo.language
-      : repo.primaryLanguage?.name || null;
+    const lang =
+      typeof repo.language === 'string'
+        ? repo.language
+        : repo.primaryLanguage?.name || null;
     if (lang) {
       languages[lang] = (languages[lang] || 0) + 1;
     }
@@ -99,7 +232,10 @@ function summarizeRepositories(repos, windowDays) {
       fullName: repo.full_name || repo.nameWithOwner || repo.name,
       description: repo.description || '',
       url: repo.html_url || repo.url,
-      language: typeof repo.language === 'string' ? repo.language : repo.primaryLanguage?.name || null,
+      language:
+        typeof repo.language === 'string'
+          ? repo.language
+          : repo.primaryLanguage?.name || null,
       stars: repo.stargazers_count ?? repo.stargazerCount ?? 0,
       forks: repo.forks_count ?? repo.forkCount ?? 0,
       pushedAt: repo.pushed_at || repo.pushedAt || null,
@@ -124,12 +260,13 @@ function summarizeRepositories(repos, windowDays) {
  * Fetches exact contribution data using GitHub GraphQL API (requires GITHUB_TOKEN).
  */
 async function fetchDeveloperGraphQL(dev, { token, windowDays }) {
-  const fromDate = new Date(Date.now() - (windowDays - 1) * 24 * 60 * 60 * 1000);
-  fromDate.setUTCHours(0, 0, 0, 0);
+  const windowDates = getWindowDates(windowDays);
+  const fromDate = new Date(`${windowDates[0]}T00:00:00.000Z`);
   const toDate = new Date();
+  const yearStart = new Date(Date.now() - 364 * 24 * 60 * 60 * 1000);
 
   const query = `
-    query ($login: String!, $from: DateTime!, $to: DateTime!) {
+    query ($login: String!, $from: DateTime!, $to: DateTime!, $yearFrom: DateTime!) {
       user(login: $login) {
         login
         name
@@ -156,11 +293,22 @@ async function fetchDeveloperGraphQL(dev, { token, windowDays }) {
             primaryLanguage { name }
           }
         }
+        yearlyCollection: contributionsCollection(from: $yearFrom, to: $to) {
+          contributionCalendar {
+            totalContributions
+            weeks {
+              contributionDays {
+                contributionCount
+              }
+            }
+          }
+        }
         contributionsCollection(from: $from, to: $to) {
           totalCommitContributions
           totalPullRequestContributions
           totalIssueContributions
           totalRepositoryContributions
+          restrictedContributionsCount
           commitContributionsByRepository(maxRepositories: 50) {
             repository { nameWithOwner }
           }
@@ -195,6 +343,7 @@ async function fetchDeveloperGraphQL(dev, { token, windowDays }) {
         login: dev.username,
         from: fromDate.toISOString(),
         to: toDate.toISOString(),
+        yearFrom: yearStart.toISOString(),
       },
     }),
   });
@@ -212,7 +361,6 @@ async function fetchDeveloperGraphQL(dev, { token, windowDays }) {
   const calendarDays = (cc.contributionCalendar?.weeks || []).flatMap((w) => w.contributionDays || []);
   const dayMap = new Map(calendarDays.map((d) => [d.date, d.contributionCount]));
 
-  const windowDates = getWindowDates(windowDays, toDate);
   const dailyActivity = windowDates.map((date) => {
     const count = dayMap.get(date) || 0;
     return {
@@ -223,6 +371,12 @@ async function fetchDeveloperGraphQL(dev, { token, windowDays }) {
       issues: 0,
     };
   });
+
+  const yearlyDays = (user.yearlyCollection?.contributionCalendar?.weeks || []).flatMap(
+    (w) => w.contributionDays || [],
+  );
+  const yearlyContributions = user.yearlyCollection?.contributionCalendar?.totalContributions || 0;
+  const yearlyActiveDays = yearlyDays.filter((d) => d.contributionCount > 0).length;
 
   const activeDays = dailyActivity.filter((d) => d.count > 0).length;
   const reposContributedSet = new Set(
@@ -237,6 +391,8 @@ async function fetchDeveloperGraphQL(dev, { token, windowDays }) {
     repoStats.recentlyActiveOwned,
   );
 
+  const totalCommits = (cc.totalCommitContributions || 0) + (cc.restrictedContributionsCount || 0);
+
   return {
     record: {
       id: dev.id,
@@ -244,6 +400,7 @@ async function fetchDeveloperGraphQL(dev, { token, windowDays }) {
       username: user.login,
       source: 'graphql',
       sourceLabel: 'GitHub GraphQL API (Exact)',
+      commitDataSource: 'graphql',
       profile: {
         name: user.name || dev.displayName,
         login: user.login,
@@ -258,7 +415,10 @@ async function fetchDeveloperGraphQL(dev, { token, windowDays }) {
         createdAt: user.createdAt,
       },
       metrics: {
-        commits: cc.totalCommitContributions || 0,
+        commits: totalCommits,
+        totalContributions: cc.contributionCalendar?.totalContributions || totalCommits,
+        yearlyContributions,
+        yearlyActiveDays,
         consistency: computeConsistency(dailyActivity),
         activeDays,
         repositoryContributions,
@@ -267,6 +427,8 @@ async function fetchDeveloperGraphQL(dev, { token, windowDays }) {
       },
       repoStats,
       dailyActivity,
+      windowStart: windowDates[0],
+      windowEnd: windowDates[windowDates.length - 1],
       recentEventsCount: cc.contributionCalendar?.totalContributions || 0,
       fetchedAt: new Date().toISOString(),
       warnings: [],
@@ -276,48 +438,76 @@ async function fetchDeveloperGraphQL(dev, { token, windowDays }) {
 }
 
 /**
- * Fetches public developer statistics via GitHub REST API (no token required).
+ * Fetches accurate developer statistics without requiring a token:
+ * 1. Exact GitHub profile contribution calendar (github.com/users/:username/contributions)
+ *    for exact trailing window contributions, daily activity series, active days, and 1-year total.
+ * 2. GitHub REST API (profile, paginated repositories, paginated public events) for avatars,
+ *    bios, repo contributions, languages, stars, PRs, and issues.
+ * 3. Falls back gracefully to cached profile/repo metadata if REST rate limit is hit while
+ *    still refreshing the exact contribution calendar!
  */
-async function fetchDeveloperREST(dev, { token, windowDays, includeSearch = true }) {
+async function fetchDeveloperREST(dev, { token, windowDays, cachedRecord = null, skipSearch = false }) {
   const headers = buildHeaders(token);
   const warnings = [];
   let latestRateLimit = null;
-
-  const userRes = await fetchJson(`${GITHUB_API_BASE}/users/${encodeURIComponent(dev.username)}`, { headers });
-  latestRateLimit = userRes.rateLimit || latestRateLimit;
-  const user = userRes.data;
-
-  const reposRes = await fetchJson(
-    `${GITHUB_API_BASE}/users/${encodeURIComponent(dev.username)}/repos?per_page=100&sort=pushed`,
-    { headers },
-  );
-  latestRateLimit = reposRes.rateLimit || latestRateLimit;
-  const repos = Array.isArray(reposRes.data) ? reposRes.data : [];
-
-  const eventsRes = await fetchJson(
-    `${GITHUB_API_BASE}/users/${encodeURIComponent(dev.username)}/events/public?per_page=100`,
-    { headers },
-  );
-  latestRateLimit = eventsRes.rateLimit || latestRateLimit;
-  const events = Array.isArray(eventsRes.data) ? eventsRes.data : [];
-
   const windowDates = getWindowDates(windowDays);
   const windowSet = new Set(windowDates);
-  const dailyMap = new Map(
+  const sinceDate = windowDates[0];
+
+  // Step 1: Fetch exact GitHub contribution calendar (ZERO REST API rate-limit cost)
+  let calendar = null;
+  try {
+    calendar = await fetchContributionCalendar(dev.username, windowDays);
+  } catch (err) {
+    warnings.push(`Contribution calendar unavailable (${err.message}).`);
+  }
+
+  // Step 2: Fetch REST profile, paginated repos, and paginated events (with cache fallback on 403/429)
+  let user = null;
+  let repos = null;
+  let events = [];
+  let usedCachedMetadata = false;
+
+  try {
+    const userRes = await fetchJson(`${GITHUB_API_BASE}/users/${encodeURIComponent(dev.username)}`, { headers });
+    latestRateLimit = userRes.rateLimit || latestRateLimit;
+    user = userRes.data;
+
+    const repoRes = await fetchAllUserRepos(dev.username, headers);
+    latestRateLimit = repoRes.rateLimit || latestRateLimit;
+    repos = repoRes.repos;
+
+    const evRes = await fetchAllPublicEventsInWindow(dev.username, headers, sinceDate);
+    latestRateLimit = evRes.rateLimit || latestRateLimit;
+    events = evRes.events;
+  } catch (err) {
+    if (err.rateLimit) latestRateLimit = err.rateLimit;
+    if (cachedRecord && (err.status === 403 || err.status === 429)) {
+      usedCachedMetadata = true;
+      warnings.push('GitHub REST API rate limit reached; refreshed contribution calendar with cached profile/repo metadata.');
+    } else if (!calendar) {
+      throw err;
+    } else {
+      warnings.push(`REST metadata fallback (${err.message}).`);
+    }
+  }
+
+  const touchedRepos = new Set();
+  const eventDailyMap = new Map(
     windowDates.map((date) => [date, { date, count: 0, commits: 0, pullRequests: 0, issues: 0 }]),
   );
 
-  let eventCommits = 0;
   let eventPRs = 0;
   let eventIssues = 0;
-  const touchedRepos = new Set();
+  let verifiedPushCommits = 0;
+  let omittedPushPayloads = 0;
 
   for (const ev of events) {
     if (!ev?.created_at) continue;
     const dateKey = ev.created_at.slice(0, 10);
     if (!windowSet.has(dateKey)) continue;
 
-    const bucket = dailyMap.get(dateKey);
+    const bucket = eventDailyMap.get(dateKey);
     if (ev.repo?.name) {
       touchedRepos.add(ev.repo.name);
     }
@@ -325,10 +515,20 @@ async function fetchDeveloperREST(dev, { token, windowDays, includeSearch = true
     if (ev.type === 'PushEvent') {
       const payloadSize = Number(ev.payload?.size);
       const commitsLen = Array.isArray(ev.payload?.commits) ? ev.payload.commits.length : 0;
-      const pushCount = Math.max(Number.isFinite(payloadSize) ? payloadSize : 0, commitsLen, 1);
-      eventCommits += pushCount;
-      bucket.commits += pushCount;
-      bucket.count += pushCount;
+      const realPushCount = Math.max(
+        Number.isFinite(payloadSize) && payloadSize > 0 ? payloadSize : 0,
+        commitsLen,
+      );
+      if (realPushCount > 0) {
+        verifiedPushCommits += realPushCount;
+        bucket.commits += realPushCount;
+        bucket.count += realPushCount;
+      } else {
+        // GitHub's REST Events API omits payload.commits and payload.size on PushEvents.
+        // Do NOT fake 1 commit per push when the contribution calendar is available!
+        omittedPushPayloads += 1;
+        bucket.count += 1;
+      }
     } else if (ev.type === 'PullRequestEvent') {
       const action = ev.payload?.action;
       if (action === 'opened' || action === 'reopened' || !action) {
@@ -354,20 +554,21 @@ async function fetchDeveloperREST(dev, { token, windowDays, includeSearch = true
     }
   }
 
-  // Add owned repos pushed within the window even when events have aged past the 100-event cap
-  const cutoffMs = Date.now() - windowDays * 24 * 60 * 60 * 1000;
-  for (const repo of repos) {
-    if (!repo.fork && repo.pushed_at && new Date(repo.pushed_at).getTime() >= cutoffMs) {
-      if (repo.full_name) touchedRepos.add(repo.full_name);
+  // Include owned non-fork repos pushed within the exact same trailing window
+  if (Array.isArray(repos)) {
+    const cutoffMs = new Date(`${sinceDate}T00:00:00.000Z`).getTime();
+    for (const repo of repos) {
+      if (!repo.fork && repo.pushed_at && new Date(repo.pushed_at).getTime() >= cutoffMs) {
+        if (repo.full_name) touchedRepos.add(repo.full_name);
+      }
     }
   }
 
-  // Optionally supplement PR and Issue totals using GitHub Search API (strictly rate-limit safe)
-  let totalPRs = eventPRs;
-  let totalIssues = eventIssues;
+  // Use Search API sparingly for PR counts if REST budget allows and not skipped
+  let totalPRs = usedCachedMetadata ? (cachedRecord?.metrics?.pullRequests ?? eventPRs) : eventPRs;
+  let totalIssues = usedCachedMetadata ? (cachedRecord?.metrics?.issues ?? eventIssues) : eventIssues;
 
-  if (includeSearch) {
-    const sinceDate = windowDates[0];
+  if (!usedCachedMetadata && !skipSearch) {
     try {
       const prSearch = await fetchJson(
         `${GITHUB_API_BASE}/search/issues?q=${encodeURIComponent(`author:${dev.username} is:pr created:>=${sinceDate}`)}&per_page=1`,
@@ -378,29 +579,66 @@ async function fetchDeveloperREST(dev, { token, windowDays, includeSearch = true
       }
     } catch (err) {
       if (err.status === 403 || err.status === 429) {
-        warnings.push('Search API rate limit reached; using public event counts for PRs/issues.');
+        warnings.push('Search API rate limit reached; using paginated event counts for PRs/issues.');
       }
     }
   }
 
-  const dailyActivity = Array.from(dailyMap.values());
-  const activeDays = dailyActivity.filter((d) => d.count > 0).length;
-  const repoStats = summarizeRepositories(repos, windowDays);
+  // Build final daily activity series from the exact contribution calendar when available
+  let dailyActivity;
+  let commits;
+  let totalContributions;
+  let activeDays;
+  let yearlyContributions = 0;
+  let yearlyActiveDays = 0;
+  let commitDataSource;
 
-  // If GitHub only returned a small event buffer (e.g., private commits hidden without token),
-  // note it transparently so visitors understand the REST vs GraphQL scope.
-  if (events.length === 0 && repoStats.ownedCount > 0) {
-    warnings.push('No recent public events returned by GitHub REST API. Add GITHUB_TOKEN for full contribution calendar.');
+  if (calendar) {
+    dailyActivity = calendar.daily.map((day) => {
+      const evDay = eventDailyMap.get(day.date);
+      const prCount = evDay?.pullRequests || 0;
+      const issueCount = evDay?.issues || 0;
+      const estimatedDayCommits = Math.max(0, day.count - prCount - issueCount);
+      return {
+        date: day.date,
+        count: day.count,
+        commits: estimatedDayCommits,
+        pullRequests: prCount,
+        issues: issueCount,
+      };
+    });
+
+    totalContributions = calendar.windowContributions;
+    activeDays = calendar.windowActiveDays;
+    yearlyContributions = calendar.yearlyContributions;
+    yearlyActiveDays = calendar.yearlyActiveDays;
+    // Derive commit count consistently from the exact contribution calendar minus window PRs & issues
+    commits = Math.max(0, totalContributions - totalPRs - totalIssues);
+    commitDataSource = 'calendar';
+
+    if (omittedPushPayloads > 0) {
+      warnings.push(
+        `GitHub REST Events omitted commit counts on ${omittedPushPayloads} PushEvent(s); using exact profile contribution calendar instead.`,
+      );
+    }
+  } else {
+    dailyActivity = Array.from(eventDailyMap.values());
+    totalContributions = dailyActivity.reduce((s, d) => s + d.count, 0);
+    activeDays = dailyActivity.filter((d) => d.count > 0).length;
+    commits = verifiedPushCommits;
+    commitDataSource = 'events-fallback';
   }
 
-  return {
-    record: {
-      id: dev.id,
-      displayName: dev.displayName,
-      username: user.login,
-      source: 'rest',
-      sourceLabel: 'GitHub Public REST API',
-      profile: {
+  const repoStats = Array.isArray(repos)
+    ? summarizeRepositories(repos, windowDays)
+    : cachedRecord?.repoStats || summarizeRepositories([], windowDays);
+
+  const repositoryContributions = usedCachedMetadata
+    ? Math.max(cachedRecord?.metrics?.repositoryContributions || 0, repoStats.recentlyActiveOwned)
+    : Math.max(touchedRepos.size, repoStats.recentlyActiveOwned);
+
+  const profile = user
+    ? {
         name: user.name || dev.displayName,
         login: user.login,
         bio: user.bio || '',
@@ -412,18 +650,36 @@ async function fetchDeveloperREST(dev, { token, windowDays, includeSearch = true
         followers: user.followers ?? 0,
         following: user.following ?? 0,
         createdAt: user.created_at,
-      },
+      }
+    : cachedRecord?.profile;
+
+  return {
+    record: {
+      id: dev.id,
+      displayName: dev.displayName,
+      username: profile?.login || dev.username,
+      source: 'rest',
+      sourceLabel: calendar
+        ? 'GitHub Contribution Calendar + REST API'
+        : 'GitHub Public REST API',
+      commitDataSource,
+      profile,
       metrics: {
-        commits: eventCommits,
+        commits,
+        totalContributions,
+        yearlyContributions,
+        yearlyActiveDays,
         consistency: computeConsistency(dailyActivity),
         activeDays,
-        repositoryContributions: Math.max(touchedRepos.size, repoStats.recentlyActiveOwned),
+        repositoryContributions,
         pullRequests: totalPRs,
         issues: totalIssues,
       },
       repoStats,
       dailyActivity,
-      recentEventsCount: events.length,
+      windowStart: windowDates[0],
+      windowEnd: windowDates[windowDates.length - 1],
+      recentEventsCount: usedCachedMetadata ? (cachedRecord?.recentEventsCount || 0) : events.length,
       fetchedAt: new Date().toISOString(),
       warnings,
     },
@@ -431,18 +687,22 @@ async function fetchDeveloperREST(dev, { token, windowDays, includeSearch = true
   };
 }
 
-export async function fetchAllDevelopers(registeredDevelopers, { token, windowDays }) {
+export async function fetchAllDevelopers(
+  registeredDevelopers,
+  { token, windowDays, previousByUsername = new Map() },
+) {
   const mode = token ? 'graphql' : 'rest';
   const results = [];
   const errors = [];
   let rateLimit = null;
 
   for (const dev of registeredDevelopers) {
+    const cachedRecord = previousByUsername.get(dev.username.toLowerCase()) || null;
     try {
       const outcome =
         mode === 'graphql'
           ? await fetchDeveloperGraphQL(dev, { token, windowDays })
-          : await fetchDeveloperREST(dev, { token, windowDays, includeSearch: true });
+          : await fetchDeveloperREST(dev, { token, windowDays, cachedRecord });
       results.push({ ok: true, dev, record: outcome.record });
       if (outcome.rateLimit) {
         rateLimit = outcome.rateLimit;

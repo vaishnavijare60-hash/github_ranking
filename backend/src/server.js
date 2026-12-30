@@ -64,7 +64,10 @@ app.get('/api/leaderboard', async (req, res, next) => {
         case 'rank':
           return (a.rank - b.rank) * (order === -1 ? 1 : -1);
         case 'commits':
-          return (a.metrics.commits - b.metrics.commits) * order;
+          if (b.metrics.commits !== a.metrics.commits) {
+            return (a.metrics.commits - b.metrics.commits) * order;
+          }
+          return (b.metrics.activeDays - a.metrics.activeDays) || a.username.localeCompare(b.username);
         case 'activeDays':
           return (a.metrics.activeDays - b.metrics.activeDays) * order;
         case 'repositories':
@@ -80,7 +83,10 @@ app.get('/api/leaderboard', async (req, res, next) => {
           return a.displayName.localeCompare(b.displayName) * (order === -1 ? -1 : 1);
         case 'score':
         default:
-          return (a.score - b.score) * order;
+          if (b.score !== a.score) {
+            return (a.score - b.score) * order;
+          }
+          return (b.metrics.commits - a.metrics.commits) || a.username.localeCompare(b.username);
       }
     });
 

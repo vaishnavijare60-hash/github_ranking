@@ -56,8 +56,10 @@ export function KpiCards({ summary, onSelectTopDeveloper }: KpiCardsProps) {
           <p className="text-[22px] font-semibold leading-tight tracking-[-0.02em] text-merit-text tabular-nums">
             {formatNumber(summary.totalCommits)}
           </p>
-          <p className="mt-1 text-[12px] text-merit-subtle">
-            Trailing {summary.windowDays}-day window · {summary.registeredCount} devs
+          <p className="mt-1 text-[12px] text-merit-subtle tabular-nums">
+            {summary.totalYearlyContributions
+              ? `Last ${summary.windowDays}d · ${formatNumber(summary.totalYearlyContributions)} in 12m`
+              : `Trailing ${summary.windowDays}-day window · ${summary.registeredCount} devs`}
           </p>
         </div>
       </div>

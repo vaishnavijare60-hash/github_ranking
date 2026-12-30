@@ -185,5 +185,7 @@ npm run preview
 
 ## Notes on Data Accuracy
 
-- Without `GITHUB_TOKEN`, GitHub's public REST `/events/public` endpoint returns only the most recent public events (capped by GitHub). Developers whose recent commits are older or in private repositories may show `0` recent commits in unauthenticated mode.
-- Adding `GITHUB_TOKEN` in `backend/.env` switches MERITX to GitHub's GraphQL `contributionsCollection` query for exact contribution counts, active days, streaks, pull requests, and issues across the configured analysis window.
+- **Why not `/events/public` alone?** GitHub's REST `/users/:username/events/public` endpoint omits `payload.commits` and `payload.size` on `PushEvent` payloads and only covers a short window of public events.
+- **How MERITX fixes it:** Without a token, MERITX fetches each developer's exact GitHub profile contribution calendar (`https://github.com/users/<username>/contributions`) across the same trailing `ANALYSIS_WINDOW_DAYS` UTC window (default 90 days), paired with paginated REST API profile/repository/event calls and PR search. Commits in the window are derived consistently as `max(0, windowContributions - windowPRs - windowIssues)`.
+- **Exact GraphQL mode:** Adding `GITHUB_TOKEN` in `backend/.env` switches MERITX to GitHub's GraphQL `contributionsCollection` query for direct per-type commit, PR, issue, repository, and calendar counts with higher rate limits (5,000 req/hr).
+- **Dual rankings:** The leaderboard supports dedicated **Overall score** and **Total commits** sort modes, tracking independent `scoreRank` and `commitRank` values for every developer.

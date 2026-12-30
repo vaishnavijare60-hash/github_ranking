@@ -130,14 +130,16 @@ export function MethodologyView({ payload }: MethodologyViewProps) {
 
         <div className="rounded-lg border border-merit-border bg-merit-surface p-5 shadow-soft">
           <KeyRound className="h-4 w-4 text-merit-slate" />
-          <h3 className="mt-3 text-[13.5px] font-semibold text-merit-text">Exact GraphQL upgrade</h3>
+          <h3 className="mt-3 text-[13.5px] font-semibold text-merit-text">Accurate commit attribution</h3>
           <p className="mt-1.5 text-[12.5px] leading-relaxed text-merit-subtle">
-            Without a token, GitHub limits public REST events to recent activity. Setting{' '}
+            GitHub&apos;s public <code className="rounded bg-merit-elevated px-1 py-0.5 font-mono text-[11px]">/events/public</code>{' '}
+            endpoint omits commit counts on <code className="rounded bg-merit-elevated px-1 py-0.5 font-mono text-[11px]">PushEvent</code>{' '}
+            payloads. MERITX therefore reads each developer&apos;s exact GitHub profile contribution calendar
+            over the same {payload.windowDays}-day UTC window (or GraphQL when{' '}
             <code className="rounded bg-merit-elevated px-1 py-0.5 font-mono text-[11px] text-merit-text">
               GITHUB_TOKEN
             </code>{' '}
-            in <code className="rounded bg-merit-elevated px-1 py-0.5 font-mono text-[11px]">backend/.env</code>{' '}
-            enables exact {payload.windowDays}-day GraphQL contribution calendars.
+            is configured).
           </p>
         </div>
       </div>

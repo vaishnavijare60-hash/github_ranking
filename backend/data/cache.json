@@ -1,14 +1,14 @@
 {
-  "lastSynced": "2026-12-30T10:40:19.525Z",
+  "lastSynced": "2026-12-30T10:51:25.891Z",
   "dataMode": "rest",
-  "dataModeLabel": "GitHub Public REST API",
+  "dataModeLabel": "GitHub Contribution Calendar + REST API",
   "windowDays": 90,
   "freshCount": 6,
   "totalRegistered": 6,
   "partialFailure": false,
   "errors": [],
   "rateLimit": {
-    "remaining": 17,
+    "remaining": 0,
     "limit": 60,
     "resetAt": "2026-12-30T11:03:12.000Z"
   },
@@ -16,149 +16,157 @@
     "windowDays": 90,
     "registeredCount": 6,
     "topDeveloper": {
-      "displayName": "Shreeshant",
-      "name": "Shreeshant",
-      "username": "ShreeshantXD",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/232546384?v=4",
-      "score": 65.4,
-      "commits": 58
+      "displayName": "Aditya",
+      "name": "Aditya Suryavanshi",
+      "username": "FreakyAdy",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/214808749?v=4",
+      "score": 98.1,
+      "commits": 1067
     },
-    "totalCommits": 69,
+    "topCommitDeveloper": {
+      "displayName": "Aditya",
+      "username": "FreakyAdy",
+      "commits": 1067,
+      "yearlyContributions": 2464
+    },
+    "totalCommits": 1786,
+    "totalContributions": 1802,
+    "totalYearlyContributions": 6632,
     "totalPullRequests": 14,
     "totalIssues": 2,
     "totalActiveRepos": 30,
     "totalPublicRepos": 97,
     "totalStars": 87,
-    "averageScore": 25.9,
-    "averageConsistency": 18.2,
+    "averageScore": 37.3,
+    "averageConsistency": 51.5,
     "dailySeries": [
       {
         "date": "2026-10-02",
-        "total": 0,
-        "commits": 0,
+        "total": 13,
+        "commits": 13,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 3
       },
       {
         "date": "2026-10-03",
-        "total": 0,
-        "commits": 0,
+        "total": 34,
+        "commits": 34,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 3
       },
       {
         "date": "2026-10-04",
-        "total": 0,
-        "commits": 0,
+        "total": 27,
+        "commits": 27,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-10-05",
-        "total": 0,
-        "commits": 0,
+        "total": 17,
+        "commits": 17,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-10-06",
-        "total": 0,
-        "commits": 0,
+        "total": 14,
+        "commits": 14,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-10-07",
-        "total": 0,
-        "commits": 0,
+        "total": 23,
+        "commits": 23,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 5
       },
       {
         "date": "2026-10-08",
-        "total": 0,
-        "commits": 0,
+        "total": 31,
+        "commits": 31,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 3
       },
       {
         "date": "2026-10-09",
-        "total": 0,
-        "commits": 0,
+        "total": 23,
+        "commits": 23,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-10-10",
-        "total": 0,
-        "commits": 0,
+        "total": 68,
+        "commits": 68,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 4
       },
       {
         "date": "2026-10-11",
-        "total": 0,
-        "commits": 0,
+        "total": 19,
+        "commits": 19,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 4
       },
       {
         "date": "2026-10-12",
-        "total": 0,
-        "commits": 0,
+        "total": 16,
+        "commits": 16,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-10-13",
-        "total": 0,
-        "commits": 0,
+        "total": 29,
+        "commits": 29,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-10-14",
-        "total": 0,
-        "commits": 0,
+        "total": 17,
+        "commits": 17,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-10-15",
-        "total": 0,
-        "commits": 0,
+        "total": 29,
+        "commits": 29,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 3
       },
       {
         "date": "2026-10-16",
-        "total": 0,
-        "commits": 0,
+        "total": 43,
+        "commits": 43,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-10-17",
-        "total": 0,
-        "commits": 0,
+        "total": 19,
+        "commits": 19,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-10-18",
@@ -170,91 +178,91 @@
       },
       {
         "date": "2026-10-19",
-        "total": 0,
-        "commits": 0,
+        "total": 25,
+        "commits": 25,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 1
       },
       {
         "date": "2026-10-20",
-        "total": 0,
-        "commits": 0,
+        "total": 28,
+        "commits": 28,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-10-21",
-        "total": 0,
-        "commits": 0,
+        "total": 31,
+        "commits": 31,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-10-22",
-        "total": 0,
-        "commits": 0,
+        "total": 13,
+        "commits": 13,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 1
       },
       {
         "date": "2026-10-23",
-        "total": 0,
-        "commits": 0,
+        "total": 43,
+        "commits": 43,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-10-24",
-        "total": 0,
-        "commits": 0,
+        "total": 32,
+        "commits": 32,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 3
       },
       {
         "date": "2026-10-25",
-        "total": 0,
-        "commits": 0,
+        "total": 22,
+        "commits": 22,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-10-26",
-        "total": 0,
-        "commits": 0,
+        "total": 17,
+        "commits": 17,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-10-27",
-        "total": 0,
-        "commits": 0,
+        "total": 15,
+        "commits": 15,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-10-28",
-        "total": 0,
-        "commits": 0,
+        "total": 42,
+        "commits": 42,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-10-29",
-        "total": 0,
-        "commits": 0,
+        "total": 13,
+        "commits": 13,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 1
       },
       {
         "date": "2026-10-30",
@@ -266,286 +274,318 @@
       },
       {
         "date": "2026-10-31",
-        "total": 0,
-        "commits": 0,
+        "total": 1,
+        "commits": 1,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 1
       },
       {
         "date": "2026-11-01",
-        "total": 0,
-        "commits": 0,
+        "total": 2,
+        "commits": 2,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 1
       },
       {
         "date": "2026-11-02",
-        "total": 0,
-        "commits": 0,
+        "total": 1,
+        "commits": 1,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 1
       },
       {
         "date": "2026-11-03",
-        "total": 0,
-        "commits": 0,
+        "total": 28,
+        "commits": 28,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-11-04",
-        "total": 0,
-        "commits": 0,
+        "total": 13,
+        "commits": 13,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 1
       },
       {
         "date": "2026-11-05",
-        "total": 0,
-        "commits": 0,
+        "total": 1,
+        "commits": 1,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 1
       },
       {
         "date": "2026-11-06",
-        "total": 0,
-        "commits": 0,
+        "total": 1,
+        "commits": 1,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 1
       },
       {
         "date": "2026-11-07",
-        "total": 0,
-        "commits": 0,
+        "total": 43,
+        "commits": 43,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 4
       },
       {
         "date": "2026-11-08",
-        "total": 0,
-        "commits": 0,
+        "total": 29,
+        "commits": 29,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-11-09",
-        "total": 0,
-        "commits": 0,
+        "total": 30,
+        "commits": 30,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 3
       },
       {
         "date": "2026-11-10",
-        "total": 0,
-        "commits": 0,
+        "total": 44,
+        "commits": 44,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 3
       },
       {
         "date": "2026-11-11",
-        "total": 0,
-        "commits": 0,
+        "total": 13,
+        "commits": 13,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 1
       },
       {
         "date": "2026-11-12",
-        "total": 0,
-        "commits": 0,
+        "total": 15,
+        "commits": 15,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-11-13",
-        "total": 0,
-        "commits": 0,
+        "total": 50,
+        "commits": 50,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 3
       },
       {
         "date": "2026-11-14",
-        "total": 0,
-        "commits": 0,
+        "total": 21,
+        "commits": 21,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 3
       },
       {
         "date": "2026-11-15",
-        "total": 0,
-        "commits": 0,
+        "total": 52,
+        "commits": 52,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 4
       },
       {
         "date": "2026-11-16",
-        "total": 0,
-        "commits": 0,
+        "total": 13,
+        "commits": 13,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 3
       },
       {
         "date": "2026-11-17",
-        "total": 0,
-        "commits": 0,
+        "total": 26,
+        "commits": 26,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-11-18",
-        "total": 0,
-        "commits": 0,
+        "total": 41,
+        "commits": 41,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 1
       },
       {
         "date": "2026-11-19",
-        "total": 0,
-        "commits": 0,
+        "total": 25,
+        "commits": 25,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-11-20",
-        "total": 0,
-        "commits": 0,
+        "total": 13,
+        "commits": 13,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 1
       },
       {
         "date": "2026-11-21",
-        "total": 0,
-        "commits": 0,
+        "total": 25,
+        "commits": 25,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 1
       },
       {
         "date": "2026-11-22",
-        "total": 0,
-        "commits": 0,
+        "total": 25,
+        "commits": 25,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 1
       },
       {
         "date": "2026-11-23",
-        "total": 0,
-        "commits": 0,
+        "total": 15,
+        "commits": 15,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-11-24",
-        "total": 0,
-        "commits": 0,
+        "total": 16,
+        "commits": 16,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-11-25",
-        "total": 0,
-        "commits": 0,
+        "total": 22,
+        "commits": 22,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-11-26",
-        "total": 0,
-        "commits": 0,
+        "total": 1,
+        "commits": 1,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 1
       },
       {
         "date": "2026-11-27",
-        "total": 0,
-        "commits": 0,
+        "total": 33,
+        "commits": 33,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 3
       },
       {
         "date": "2026-11-28",
-        "total": 0,
-        "commits": 0,
+        "total": 1,
+        "commits": 1,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 1
       },
       {
         "date": "2026-11-29",
-        "total": 0,
-        "commits": 0,
+        "total": 1,
+        "commits": 1,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 1
       },
       {
         "date": "2026-11-30",
-        "total": 0,
-        "commits": 0,
+        "total": 14,
+        "commits": 14,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-12-01",
-        "total": 8,
-        "commits": 7,
+        "total": 59,
+        "commits": 59,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 1
+        "activeDevelopers": 2
       },
       {
         "date": "2026-12-02",
-        "total": 6,
-        "commits": 6,
+        "total": 40,
+        "commits": 40,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 1
+        "activeDevelopers": 2
       },
       {
         "date": "2026-12-03",
+        "total": 28,
+        "commits": 28,
+        "pullRequests": 0,
+        "issues": 0,
+        "activeDevelopers": 2
+      },
+      {
+        "date": "2026-12-04",
         "total": 1,
-        "commits": 0,
+        "commits": 1,
         "pullRequests": 0,
         "issues": 0,
         "activeDevelopers": 1
       },
       {
-        "date": "2026-12-04",
-        "total": 0,
-        "commits": 0,
+        "date": "2026-12-05",
+        "total": 8,
+        "commits": 8,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
-        "date": "2026-12-05",
+        "date": "2026-12-06",
+        "total": 16,
+        "commits": 15,
+        "pullRequests": 1,
+        "issues": 0,
+        "activeDevelopers": 2
+      },
+      {
+        "date": "2026-12-07",
+        "total": 12,
+        "commits": 12,
+        "pullRequests": 0,
+        "issues": 0,
+        "activeDevelopers": 1
+      },
+      {
+        "date": "2026-12-08",
+        "total": 27,
+        "commits": 27,
+        "pullRequests": 0,
+        "issues": 0,
+        "activeDevelopers": 2
+      },
+      {
+        "date": "2026-12-09",
         "total": 3,
         "commits": 3,
         "pullRequests": 0,
@@ -553,52 +593,20 @@
         "activeDevelopers": 1
       },
       {
-        "date": "2026-12-06",
-        "total": 2,
-        "commits": 0,
-        "pullRequests": 1,
-        "issues": 0,
-        "activeDevelopers": 1
-      },
-      {
-        "date": "2026-12-07",
-        "total": 0,
-        "commits": 0,
-        "pullRequests": 0,
-        "issues": 0,
-        "activeDevelopers": 0
-      },
-      {
-        "date": "2026-12-08",
-        "total": 0,
-        "commits": 0,
-        "pullRequests": 0,
-        "issues": 0,
-        "activeDevelopers": 0
-      },
-      {
-        "date": "2026-12-09",
-        "total": 0,
-        "commits": 0,
-        "pullRequests": 0,
-        "issues": 0,
-        "activeDevelopers": 0
-      },
-      {
         "date": "2026-12-10",
-        "total": 1,
-        "commits": 0,
+        "total": 2,
+        "commits": 2,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 1
+        "activeDevelopers": 2
       },
       {
         "date": "2026-12-11",
-        "total": 0,
-        "commits": 0,
+        "total": 7,
+        "commits": 7,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-12-12",
@@ -626,43 +634,43 @@
       },
       {
         "date": "2026-12-15",
-        "total": 1,
-        "commits": 1,
+        "total": 0,
+        "commits": 0,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 1
+        "activeDevelopers": 0
       },
       {
         "date": "2026-12-16",
-        "total": 13,
-        "commits": 11,
+        "total": 14,
+        "commits": 14,
         "pullRequests": 0,
         "issues": 0,
         "activeDevelopers": 1
       },
       {
         "date": "2026-12-17",
+        "total": 31,
+        "commits": 31,
+        "pullRequests": 0,
+        "issues": 0,
+        "activeDevelopers": 2
+      },
+      {
+        "date": "2026-12-18",
         "total": 3,
         "commits": 3,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 1
-      },
-      {
-        "date": "2026-12-18",
-        "total": 1,
-        "commits": 0,
-        "pullRequests": 0,
-        "issues": 0,
-        "activeDevelopers": 1
+        "activeDevelopers": 2
       },
       {
         "date": "2026-12-19",
-        "total": 0,
-        "commits": 0,
+        "total": 3,
+        "commits": 3,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 2
       },
       {
         "date": "2026-12-20",
@@ -674,11 +682,11 @@
       },
       {
         "date": "2026-12-21",
-        "total": 22,
-        "commits": 2,
+        "total": 13,
+        "commits": 10,
         "pullRequests": 1,
         "issues": 2,
-        "activeDevelopers": 1
+        "activeDevelopers": 2
       },
       {
         "date": "2026-12-22",
@@ -690,165 +698,165 @@
       },
       {
         "date": "2026-12-23",
-        "total": 1,
-        "commits": 1,
+        "total": 15,
+        "commits": 15,
         "pullRequests": 0,
         "issues": 0,
         "activeDevelopers": 1
       },
       {
         "date": "2026-12-24",
-        "total": 0,
-        "commits": 0,
+        "total": 2,
+        "commits": 2,
         "pullRequests": 0,
-        "issues": 0,
-        "activeDevelopers": 0
-      },
-      {
-        "date": "2026-12-25",
-        "total": 20,
-        "commits": 19,
-        "pullRequests": 1,
         "issues": 0,
         "activeDevelopers": 1
       },
       {
-        "date": "2026-12-26",
-        "total": 22,
-        "commits": 12,
-        "pullRequests": 4,
+        "date": "2026-12-25",
+        "total": 56,
+        "commits": 55,
+        "pullRequests": 1,
         "issues": 0,
         "activeDevelopers": 2
+      },
+      {
+        "date": "2026-12-26",
+        "total": 96,
+        "commits": 92,
+        "pullRequests": 4,
+        "issues": 0,
+        "activeDevelopers": 4
       },
       {
         "date": "2026-12-27",
-        "total": 2,
-        "commits": 1,
+        "total": 20,
+        "commits": 20,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 2
+        "activeDevelopers": 5
       },
       {
         "date": "2026-12-28",
-        "total": 3,
-        "commits": 3,
+        "total": 4,
+        "commits": 4,
         "pullRequests": 0,
         "issues": 0,
         "activeDevelopers": 1
       },
       {
         "date": "2026-12-29",
-        "total": 0,
-        "commits": 0,
+        "total": 14,
+        "commits": 14,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 4
       },
       {
         "date": "2026-12-30",
-        "total": 0,
-        "commits": 0,
+        "total": 10,
+        "commits": 10,
         "pullRequests": 0,
         "issues": 0,
-        "activeDevelopers": 0
+        "activeDevelopers": 1
       }
     ],
     "weeklySeries": [
       {
         "weekStart": "2026-10-02",
         "weekEnd": "2026-10-08",
-        "total": 0,
-        "commits": 0,
+        "total": 159,
+        "commits": 159,
         "pullRequests": 0,
         "issues": 0,
-        "activeDays": 0
+        "activeDays": 7
       },
       {
         "weekStart": "2026-10-09",
         "weekEnd": "2026-10-15",
-        "total": 0,
-        "commits": 0,
+        "total": 201,
+        "commits": 201,
         "pullRequests": 0,
         "issues": 0,
-        "activeDays": 0
+        "activeDays": 7
       },
       {
         "weekStart": "2026-10-16",
         "weekEnd": "2026-10-22",
-        "total": 0,
-        "commits": 0,
+        "total": 159,
+        "commits": 159,
         "pullRequests": 0,
         "issues": 0,
-        "activeDays": 0
+        "activeDays": 6
       },
       {
         "weekStart": "2026-10-23",
         "weekEnd": "2026-10-29",
-        "total": 0,
-        "commits": 0,
+        "total": 184,
+        "commits": 184,
         "pullRequests": 0,
         "issues": 0,
-        "activeDays": 0
+        "activeDays": 7
       },
       {
         "weekStart": "2026-10-30",
         "weekEnd": "2026-11-05",
-        "total": 0,
-        "commits": 0,
+        "total": 46,
+        "commits": 46,
         "pullRequests": 0,
         "issues": 0,
-        "activeDays": 0
+        "activeDays": 6
       },
       {
         "weekStart": "2026-11-06",
         "weekEnd": "2026-11-12",
-        "total": 0,
-        "commits": 0,
+        "total": 175,
+        "commits": 175,
         "pullRequests": 0,
         "issues": 0,
-        "activeDays": 0
+        "activeDays": 7
       },
       {
         "weekStart": "2026-11-13",
         "weekEnd": "2026-11-19",
-        "total": 0,
-        "commits": 0,
+        "total": 228,
+        "commits": 228,
         "pullRequests": 0,
         "issues": 0,
-        "activeDays": 0
+        "activeDays": 7
       },
       {
         "weekStart": "2026-11-20",
         "weekEnd": "2026-11-26",
-        "total": 0,
-        "commits": 0,
+        "total": 117,
+        "commits": 117,
         "pullRequests": 0,
         "issues": 0,
-        "activeDays": 0
+        "activeDays": 7
       },
       {
         "weekStart": "2026-11-27",
         "weekEnd": "2026-12-03",
-        "total": 15,
-        "commits": 13,
+        "total": 176,
+        "commits": 176,
         "pullRequests": 0,
         "issues": 0,
-        "activeDays": 3
+        "activeDays": 7
       },
       {
         "weekStart": "2026-12-04",
         "weekEnd": "2026-12-10",
-        "total": 6,
-        "commits": 3,
+        "total": 69,
+        "commits": 68,
         "pullRequests": 1,
         "issues": 0,
-        "activeDays": 3
+        "activeDays": 7
       },
       {
         "weekStart": "2026-12-11",
         "weekEnd": "2026-12-17",
-        "total": 17,
-        "commits": 15,
+        "total": 52,
+        "commits": 52,
         "pullRequests": 0,
         "issues": 0,
         "activeDays": 3
@@ -856,20 +864,20 @@
       {
         "weekStart": "2026-12-18",
         "weekEnd": "2026-12-24",
-        "total": 24,
-        "commits": 3,
+        "total": 36,
+        "commits": 33,
         "pullRequests": 1,
         "issues": 2,
-        "activeDays": 3
+        "activeDays": 5
       },
       {
         "weekStart": "2026-12-25",
         "weekEnd": "2026-12-30",
-        "total": 47,
-        "commits": 35,
+        "total": 200,
+        "commits": 195,
         "pullRequests": 5,
         "issues": 0,
-        "activeDays": 4
+        "activeDays": 6
       }
     ],
     "languages": [
@@ -909,813 +917,12 @@
   },
   "developers": [
     {
-      "id": "shreeshant",
-      "displayName": "Shreeshant",
-      "username": "ShreeshantXD",
-      "source": "rest",
-      "sourceLabel": "GitHub Public REST API",
-      "profile": {
-        "name": "Shreeshant",
-        "login": "ShreeshantXD",
-        "bio": "",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/232546384?v=4",
-        "profileUrl": "https://github.com/ShreeshantXD",
-        "company": null,
-        "location": null,
-        "publicRepos": 6,
-        "followers": 6,
-        "following": 6,
-        "createdAt": "2025-09-16T08:39:50Z"
-      },
-      "metrics": {
-        "commits": 58,
-        "consistency": 38,
-        "activeDays": 9,
-        "repositoryContributions": 3,
-        "pullRequests": 5,
-        "issues": 0
-      },
-      "repoStats": {
-        "ownedCount": 5,
-        "forkCount": 1,
-        "recentlyActiveOwned": 2,
-        "totalStars": 4,
-        "totalForks": 0,
-        "primaryLanguage": "Kotlin",
-        "languages": {
-          "Kotlin": 2,
-          "Python": 2
-        },
-        "topRepositories": [
-          {
-            "name": "NatterLM",
-            "fullName": "ShreeshantXD/NatterLM",
-            "description": "An offline-first Android chat app for local language models: connect to Ollama over Wi-Fi, with on-device and hybrid modes planned.",
-            "url": "https://github.com/ShreeshantXD/NatterLM",
-            "language": "Kotlin",
-            "stars": 2,
-            "forks": 0,
-            "pushedAt": "2026-12-26T19:47:33Z",
-            "isArchived": false
-          },
-          {
-            "name": "stereomappingrover",
-            "fullName": "ShreeshantXD/stereomappingrover",
-            "description": "A full-stack computer vision pipeline for real-time 3D environment mapping using dual IMX708 CSI cameras on Raspberry Pi 5. This autonomous rover system captures stereo image pairs, performs camera calibration, and generates high-resolution 3D point clouds with depth maps ranging from 200mm to 5000mm.",
-            "url": "https://github.com/ShreeshantXD/stereomappingrover",
-            "language": "Python",
-            "stars": 1,
-            "forks": 0,
-            "pushedAt": "2026-09-10T18:22:19Z",
-            "isArchived": false
-          },
-          {
-            "name": "StockMate",
-            "fullName": "ShreeshantXD/StockMate",
-            "description": "A robust Android application for managing inventory, sales tracking, and investor payouts for small businesses. Built with Kotlin and modern Android Jetpack components using MVVM architecture.",
-            "url": "https://github.com/ShreeshantXD/StockMate",
-            "language": "Kotlin",
-            "stars": 1,
-            "forks": 0,
-            "pushedAt": "2026-04-09T18:39:20Z",
-            "isArchived": false
-          },
-          {
-            "name": "ReelBrainSave",
-            "fullName": "ShreeshantXD/ReelBrainSave",
-            "description": "",
-            "url": "https://github.com/ShreeshantXD/ReelBrainSave",
-            "language": "Python",
-            "stars": 0,
-            "forks": 0,
-            "pushedAt": "2026-12-25T15:05:41Z",
-            "isArchived": false
-          },
-          {
-            "name": "Scores-SMP-Documentation",
-            "fullName": "ShreeshantXD/Scores-SMP-Documentation",
-            "description": "",
-            "url": "https://github.com/ShreeshantXD/Scores-SMP-Documentation",
-            "language": null,
-            "stars": 0,
-            "forks": 0,
-            "pushedAt": "2025-12-16T18:37:03Z",
-            "isArchived": false
-          }
-        ]
-      },
-      "dailyActivity": [
-        {
-          "date": "2026-10-02",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-03",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-04",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-05",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-06",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-07",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-08",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-09",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-10",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-11",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-12",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-13",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-14",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-15",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-16",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-17",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-18",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-19",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-20",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-21",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-22",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-23",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-24",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-25",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-26",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-27",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-28",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-29",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-30",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-31",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-01",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-02",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-03",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-04",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-05",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-06",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-07",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-08",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-09",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-10",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-11",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-12",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-13",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-14",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-15",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-16",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-17",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-18",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-19",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-20",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-21",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-22",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-23",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-24",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-25",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-26",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-27",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-28",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-29",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-30",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-01",
-          "count": 8,
-          "commits": 7,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-02",
-          "count": 6,
-          "commits": 6,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-03",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-04",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-05",
-          "count": 3,
-          "commits": 3,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-06",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-07",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-08",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-09",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-10",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-11",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-12",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-13",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-14",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-15",
-          "count": 1,
-          "commits": 1,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 13,
-          "commits": 11,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-17",
-          "count": 3,
-          "commits": 3,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-18",
-          "count": 1,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-19",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-20",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-21",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-22",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-23",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-24",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-25",
-          "count": 20,
-          "commits": 19,
-          "pullRequests": 1,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-26",
-          "count": 16,
-          "commits": 8,
-          "pullRequests": 4,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-27",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-28",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-29",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-30",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        }
-      ],
-      "recentEventsCount": 73,
-      "fetchedAt": "2026-12-30T10:40:12.644Z",
-      "warnings": [],
-      "streaks": {
-        "longest": 4,
-        "current": 0
-      },
-      "score": 65.4,
-      "breakdown": [
-        {
-          "key": "commits",
-          "label": "Commits",
-          "rawValue": 58,
-          "cohortMax": 58,
-          "normalized": 100,
-          "weight": 0.3,
-          "percentage": 30,
-          "weightedPoints": 30
-        },
-        {
-          "key": "consistency",
-          "label": "Contribution consistency",
-          "rawValue": 38,
-          "cohortMax": 100,
-          "normalized": 38,
-          "weight": 0.25,
-          "percentage": 25,
-          "weightedPoints": 9.5
-        },
-        {
-          "key": "activeDays",
-          "label": "Active days",
-          "rawValue": 9,
-          "cohortMax": 9,
-          "normalized": 100,
-          "weight": 0.15,
-          "percentage": 15,
-          "weightedPoints": 15
-        },
-        {
-          "key": "repositoryContributions",
-          "label": "Repository contributions",
-          "rawValue": 3,
-          "cohortMax": 12,
-          "normalized": 25,
-          "weight": 0.15,
-          "percentage": 15,
-          "weightedPoints": 3.75
-        },
-        {
-          "key": "pullRequests",
-          "label": "Pull requests",
-          "rawValue": 5,
-          "cohortMax": 7,
-          "normalized": 71.4,
-          "weight": 0.1,
-          "percentage": 10,
-          "weightedPoints": 7.14
-        },
-        {
-          "key": "issues",
-          "label": "Issues",
-          "rawValue": 0,
-          "cohortMax": 2,
-          "normalized": 0,
-          "weight": 0.05,
-          "percentage": 5,
-          "weightedPoints": 0
-        }
-      ],
-      "rank": 1,
-      "previousRank": null,
-      "rankDelta": null
-    },
-    {
       "id": "aditya",
       "displayName": "Aditya",
       "username": "FreakyAdy",
       "source": "rest",
-      "sourceLabel": "GitHub Public REST API",
+      "sourceLabel": "GitHub Contribution Calendar + REST API",
+      "commitDataSource": "calendar",
       "profile": {
         "name": "Aditya Suryavanshi",
         "login": "FreakyAdy",
@@ -1730,9 +937,12 @@
         "createdAt": "2025-06-04T09:50:05Z"
       },
       "metrics": {
-        "commits": 7,
-        "consistency": 25.4,
-        "activeDays": 4,
+        "commits": 1067,
+        "totalContributions": 1076,
+        "yearlyContributions": 2464,
+        "yearlyActiveDays": 259,
+        "consistency": 92.5,
+        "activeDays": 75,
         "repositoryContributions": 12,
         "pullRequests": 7,
         "issues": 2
@@ -1822,15 +1032,827 @@
       "dailyActivity": [
         {
           "date": "2026-10-02",
+          "count": 1,
+          "commits": 1,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-03",
+          "count": 13,
+          "commits": 13,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-04",
+          "count": 25,
+          "commits": 25,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-05",
+          "count": 14,
+          "commits": 14,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-06",
+          "count": 12,
+          "commits": 12,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-07",
+          "count": 12,
+          "commits": 12,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-08",
+          "count": 25,
+          "commits": 25,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-09",
+          "count": 14,
+          "commits": 14,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-10",
+          "count": 47,
+          "commits": 47,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-11",
+          "count": 13,
+          "commits": 13,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-12",
+          "count": 13,
+          "commits": 13,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-13",
+          "count": 25,
+          "commits": 25,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-14",
+          "count": 13,
+          "commits": 13,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-15",
+          "count": 13,
+          "commits": 13,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-16",
+          "count": 41,
+          "commits": 41,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-17",
+          "count": 16,
+          "commits": 16,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-18",
           "count": 0,
           "commits": 0,
           "pullRequests": 0,
           "issues": 0
         },
         {
-          "date": "2026-10-03",
+          "date": "2026-10-19",
+          "count": 25,
+          "commits": 25,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-20",
+          "count": 25,
+          "commits": 25,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-21",
+          "count": 27,
+          "commits": 27,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-22",
+          "count": 13,
+          "commits": 13,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-23",
+          "count": 41,
+          "commits": 41,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-24",
+          "count": 25,
+          "commits": 25,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-25",
+          "count": 1,
+          "commits": 1,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-26",
+          "count": 13,
+          "commits": 13,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-27",
+          "count": 13,
+          "commits": 13,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-28",
+          "count": 1,
+          "commits": 1,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-29",
+          "count": 13,
+          "commits": 13,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-30",
           "count": 0,
           "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-31",
+          "count": 1,
+          "commits": 1,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-01",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-02",
+          "count": 1,
+          "commits": 1,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-03",
+          "count": 25,
+          "commits": 25,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-04",
+          "count": 13,
+          "commits": 13,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-05",
+          "count": 1,
+          "commits": 1,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-06",
+          "count": 1,
+          "commits": 1,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-07",
+          "count": 25,
+          "commits": 25,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-08",
+          "count": 25,
+          "commits": 25,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-09",
+          "count": 1,
+          "commits": 1,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-10",
+          "count": 13,
+          "commits": 13,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-11",
+          "count": 13,
+          "commits": 13,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-12",
+          "count": 13,
+          "commits": 13,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-13",
+          "count": 26,
+          "commits": 26,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-14",
+          "count": 2,
+          "commits": 2,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-15",
+          "count": 13,
+          "commits": 13,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-16",
+          "count": 1,
+          "commits": 1,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-17",
+          "count": 25,
+          "commits": 25,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-18",
+          "count": 41,
+          "commits": 41,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-19",
+          "count": 1,
+          "commits": 1,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-20",
+          "count": 13,
+          "commits": 13,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-21",
+          "count": 25,
+          "commits": 25,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-22",
+          "count": 25,
+          "commits": 25,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-23",
+          "count": 13,
+          "commits": 13,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-24",
+          "count": 13,
+          "commits": 13,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-25",
+          "count": 13,
+          "commits": 13,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-26",
+          "count": 1,
+          "commits": 1,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-27",
+          "count": 1,
+          "commits": 1,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-28",
+          "count": 1,
+          "commits": 1,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-29",
+          "count": 1,
+          "commits": 1,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-30",
+          "count": 13,
+          "commits": 13,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-01",
+          "count": 41,
+          "commits": 41,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-02",
+          "count": 25,
+          "commits": 25,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-03",
+          "count": 25,
+          "commits": 25,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 1,
+          "commits": 1,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-05",
+          "count": 2,
+          "commits": 2,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-06",
+          "count": 13,
+          "commits": 13,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-07",
+          "count": 12,
+          "commits": 12,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-08",
+          "count": 26,
+          "commits": 26,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-09",
+          "count": 3,
+          "commits": 3,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-10",
+          "count": 1,
+          "commits": 1,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-11",
+          "count": 3,
+          "commits": 3,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-12",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-13",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-14",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-15",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-17",
+          "count": 5,
+          "commits": 5,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-18",
+          "count": 1,
+          "commits": 1,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-19",
+          "count": 1,
+          "commits": 1,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-20",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-21",
+          "count": 11,
+          "commits": 8,
+          "pullRequests": 1,
+          "issues": 2
+        },
+        {
+          "date": "2026-12-22",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-23",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-24",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-25",
+          "count": 16,
+          "commits": 16,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-26",
+          "count": 27,
+          "commits": 27,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-27",
+          "count": 9,
+          "commits": 9,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-28",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-29",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-30",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        }
+      ],
+      "windowStart": "2026-10-02",
+      "windowEnd": "2026-12-30",
+      "recentEventsCount": 36,
+      "fetchedAt": "2026-12-30T10:51:18.219Z",
+      "warnings": [
+        "GitHub REST Events omitted commit counts on 7 PushEvent(s); using exact profile contribution calendar instead."
+      ],
+      "streaks": {
+        "longest": 40,
+        "current": 0
+      },
+      "score": 98.1,
+      "breakdown": [
+        {
+          "key": "commits",
+          "label": "Commits",
+          "rawValue": 1067,
+          "cohortMax": 1067,
+          "normalized": 100,
+          "weight": 0.3,
+          "percentage": 30,
+          "weightedPoints": 30
+        },
+        {
+          "key": "consistency",
+          "label": "Contribution consistency",
+          "rawValue": 92.5,
+          "cohortMax": 100,
+          "normalized": 92.5,
+          "weight": 0.25,
+          "percentage": 25,
+          "weightedPoints": 23.13
+        },
+        {
+          "key": "activeDays",
+          "label": "Active days",
+          "rawValue": 75,
+          "cohortMax": 75,
+          "normalized": 100,
+          "weight": 0.15,
+          "percentage": 15,
+          "weightedPoints": 15
+        },
+        {
+          "key": "repositoryContributions",
+          "label": "Repository contributions",
+          "rawValue": 12,
+          "cohortMax": 12,
+          "normalized": 100,
+          "weight": 0.15,
+          "percentage": 15,
+          "weightedPoints": 15
+        },
+        {
+          "key": "pullRequests",
+          "label": "Pull requests",
+          "rawValue": 7,
+          "cohortMax": 7,
+          "normalized": 100,
+          "weight": 0.1,
+          "percentage": 10,
+          "weightedPoints": 10
+        },
+        {
+          "key": "issues",
+          "label": "Issues",
+          "rawValue": 2,
+          "cohortMax": 2,
+          "normalized": 100,
+          "weight": 0.05,
+          "percentage": 5,
+          "weightedPoints": 5
+        }
+      ],
+      "rank": 1,
+      "scoreRank": 1,
+      "commitRank": 1,
+      "previousRank": 2,
+      "rankDelta": 1
+    },
+    {
+      "id": "shreeshant",
+      "displayName": "Shreeshant",
+      "username": "ShreeshantXD",
+      "source": "rest",
+      "sourceLabel": "GitHub Contribution Calendar + REST API",
+      "commitDataSource": "calendar",
+      "profile": {
+        "name": "Shreeshant",
+        "login": "ShreeshantXD",
+        "bio": "",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/232546384?v=4",
+        "profileUrl": "https://github.com/ShreeshantXD",
+        "company": null,
+        "location": null,
+        "publicRepos": 6,
+        "followers": 6,
+        "following": 6,
+        "createdAt": "2025-09-16T08:39:50Z"
+      },
+      "metrics": {
+        "commits": 489,
+        "totalContributions": 494,
+        "yearlyContributions": 1660,
+        "yearlyActiveDays": 163,
+        "consistency": 73.8,
+        "activeDays": 46,
+        "repositoryContributions": 3,
+        "pullRequests": 5,
+        "issues": 0
+      },
+      "repoStats": {
+        "ownedCount": 5,
+        "forkCount": 1,
+        "recentlyActiveOwned": 2,
+        "totalStars": 4,
+        "totalForks": 0,
+        "primaryLanguage": "Kotlin",
+        "languages": {
+          "Kotlin": 2,
+          "Python": 2
+        },
+        "topRepositories": [
+          {
+            "name": "NatterLM",
+            "fullName": "ShreeshantXD/NatterLM",
+            "description": "An offline-first Android chat app for local language models: connect to Ollama over Wi-Fi, with on-device and hybrid modes planned.",
+            "url": "https://github.com/ShreeshantXD/NatterLM",
+            "language": "Kotlin",
+            "stars": 2,
+            "forks": 0,
+            "pushedAt": "2026-12-26T19:47:33Z",
+            "isArchived": false
+          },
+          {
+            "name": "stereomappingrover",
+            "fullName": "ShreeshantXD/stereomappingrover",
+            "description": "A full-stack computer vision pipeline for real-time 3D environment mapping using dual IMX708 CSI cameras on Raspberry Pi 5. This autonomous rover system captures stereo image pairs, performs camera calibration, and generates high-resolution 3D point clouds with depth maps ranging from 200mm to 5000mm.",
+            "url": "https://github.com/ShreeshantXD/stereomappingrover",
+            "language": "Python",
+            "stars": 1,
+            "forks": 0,
+            "pushedAt": "2026-09-10T18:22:19Z",
+            "isArchived": false
+          },
+          {
+            "name": "StockMate",
+            "fullName": "ShreeshantXD/StockMate",
+            "description": "A robust Android application for managing inventory, sales tracking, and investor payouts for small businesses. Built with Kotlin and modern Android Jetpack components using MVVM architecture.",
+            "url": "https://github.com/ShreeshantXD/StockMate",
+            "language": "Kotlin",
+            "stars": 1,
+            "forks": 0,
+            "pushedAt": "2026-04-09T18:39:20Z",
+            "isArchived": false
+          },
+          {
+            "name": "ReelBrainSave",
+            "fullName": "ShreeshantXD/ReelBrainSave",
+            "description": "",
+            "url": "https://github.com/ShreeshantXD/ReelBrainSave",
+            "language": "Python",
+            "stars": 0,
+            "forks": 0,
+            "pushedAt": "2026-12-25T15:05:41Z",
+            "isArchived": false
+          },
+          {
+            "name": "Scores-SMP-Documentation",
+            "fullName": "ShreeshantXD/Scores-SMP-Documentation",
+            "description": "",
+            "url": "https://github.com/ShreeshantXD/Scores-SMP-Documentation",
+            "language": null,
+            "stars": 0,
+            "forks": 0,
+            "pushedAt": "2025-12-16T18:37:03Z",
+            "isArchived": false
+          }
+        ]
+      },
+      "dailyActivity": [
+        {
+          "date": "2026-10-02",
+          "count": 9,
+          "commits": 9,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-03",
+          "count": 20,
+          "commits": 20,
           "pullRequests": 0,
           "issues": 0
         },
@@ -1843,36 +1865,36 @@
         },
         {
           "date": "2026-10-05",
-          "count": 0,
-          "commits": 0,
+          "count": 3,
+          "commits": 3,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-10-06",
-          "count": 0,
-          "commits": 0,
+          "count": 2,
+          "commits": 2,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-10-07",
-          "count": 0,
-          "commits": 0,
+          "count": 7,
+          "commits": 7,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-10-08",
-          "count": 0,
-          "commits": 0,
+          "count": 2,
+          "commits": 2,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-10-09",
-          "count": 0,
-          "commits": 0,
+          "count": 9,
+          "commits": 9,
           "pullRequests": 0,
           "issues": 0
         },
@@ -1885,36 +1907,36 @@
         },
         {
           "date": "2026-10-11",
-          "count": 0,
-          "commits": 0,
+          "count": 3,
+          "commits": 3,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-10-12",
-          "count": 0,
-          "commits": 0,
+          "count": 3,
+          "commits": 3,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-10-13",
-          "count": 0,
-          "commits": 0,
+          "count": 4,
+          "commits": 4,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-10-14",
-          "count": 0,
-          "commits": 0,
+          "count": 4,
+          "commits": 4,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-10-15",
-          "count": 0,
-          "commits": 0,
+          "count": 15,
+          "commits": 15,
           "pullRequests": 0,
           "issues": 0
         },
@@ -1948,15 +1970,15 @@
         },
         {
           "date": "2026-10-20",
-          "count": 0,
-          "commits": 0,
+          "count": 3,
+          "commits": 3,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-10-21",
-          "count": 0,
-          "commits": 0,
+          "count": 4,
+          "commits": 4,
           "pullRequests": 0,
           "issues": 0
         },
@@ -1976,36 +1998,36 @@
         },
         {
           "date": "2026-10-24",
-          "count": 0,
-          "commits": 0,
+          "count": 4,
+          "commits": 4,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-10-25",
-          "count": 0,
-          "commits": 0,
+          "count": 21,
+          "commits": 21,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-10-26",
-          "count": 0,
-          "commits": 0,
+          "count": 4,
+          "commits": 4,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-10-27",
-          "count": 0,
-          "commits": 0,
+          "count": 2,
+          "commits": 2,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-10-28",
-          "count": 0,
-          "commits": 0,
+          "count": 41,
+          "commits": 41,
           "pullRequests": 0,
           "issues": 0
         },
@@ -2074,8 +2096,8 @@
         },
         {
           "date": "2026-11-07",
-          "count": 0,
-          "commits": 0,
+          "count": 7,
+          "commits": 7,
           "pullRequests": 0,
           "issues": 0
         },
@@ -2088,15 +2110,15 @@
         },
         {
           "date": "2026-11-09",
-          "count": 0,
-          "commits": 0,
+          "count": 9,
+          "commits": 9,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-11-10",
-          "count": 0,
-          "commits": 0,
+          "count": 29,
+          "commits": 29,
           "pullRequests": 0,
           "issues": 0
         },
@@ -2116,22 +2138,22 @@
         },
         {
           "date": "2026-11-13",
-          "count": 0,
-          "commits": 0,
+          "count": 23,
+          "commits": 23,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-11-14",
-          "count": 0,
-          "commits": 0,
+          "count": 5,
+          "commits": 5,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-11-15",
-          "count": 0,
-          "commits": 0,
+          "count": 24,
+          "commits": 24,
           "pullRequests": 0,
           "issues": 0
         },
@@ -2158,8 +2180,8 @@
         },
         {
           "date": "2026-11-19",
-          "count": 0,
-          "commits": 0,
+          "count": 24,
+          "commits": 24,
           "pullRequests": 0,
           "issues": 0
         },
@@ -2186,22 +2208,22 @@
         },
         {
           "date": "2026-11-23",
-          "count": 0,
-          "commits": 0,
+          "count": 2,
+          "commits": 2,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-11-24",
-          "count": 0,
-          "commits": 0,
+          "count": 3,
+          "commits": 3,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-11-25",
-          "count": 0,
-          "commits": 0,
+          "count": 9,
+          "commits": 9,
           "pullRequests": 0,
           "issues": 0
         },
@@ -2214,8 +2236,8 @@
         },
         {
           "date": "2026-11-27",
-          "count": 0,
-          "commits": 0,
+          "count": 30,
+          "commits": 30,
           "pullRequests": 0,
           "issues": 0
         },
@@ -2242,15 +2264,15 @@
         },
         {
           "date": "2026-12-01",
-          "count": 0,
-          "commits": 0,
+          "count": 18,
+          "commits": 18,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-12-02",
-          "count": 0,
-          "commits": 0,
+          "count": 15,
+          "commits": 15,
           "pullRequests": 0,
           "issues": 0
         },
@@ -2270,8 +2292,8 @@
         },
         {
           "date": "2026-12-05",
-          "count": 0,
-          "commits": 0,
+          "count": 6,
+          "commits": 6,
           "pullRequests": 0,
           "issues": 0
         },
@@ -2291,8 +2313,8 @@
         },
         {
           "date": "2026-12-08",
-          "count": 0,
-          "commits": 0,
+          "count": 1,
+          "commits": 1,
           "pullRequests": 0,
           "issues": 0
         },
@@ -2306,14 +2328,14 @@
         {
           "date": "2026-12-10",
           "count": 1,
-          "commits": 0,
+          "commits": 1,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-12-11",
-          "count": 0,
-          "commits": 0,
+          "count": 4,
+          "commits": 4,
           "pullRequests": 0,
           "issues": 0
         },
@@ -2347,29 +2369,29 @@
         },
         {
           "date": "2026-12-16",
-          "count": 0,
-          "commits": 0,
+          "count": 14,
+          "commits": 14,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-12-17",
-          "count": 0,
-          "commits": 0,
+          "count": 26,
+          "commits": 26,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-12-18",
-          "count": 0,
-          "commits": 0,
+          "count": 2,
+          "commits": 2,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-12-19",
-          "count": 0,
-          "commits": 0,
+          "count": 2,
+          "commits": 2,
           "pullRequests": 0,
           "issues": 0
         },
@@ -2382,10 +2404,10 @@
         },
         {
           "date": "2026-12-21",
-          "count": 22,
+          "count": 2,
           "commits": 2,
-          "pullRequests": 1,
-          "issues": 2
+          "pullRequests": 0,
+          "issues": 0
         },
         {
           "date": "2026-12-22",
@@ -2396,8 +2418,8 @@
         },
         {
           "date": "2026-12-23",
-          "count": 0,
-          "commits": 0,
+          "count": 15,
+          "commits": 15,
           "pullRequests": 0,
           "issues": 0
         },
@@ -2410,22 +2432,22 @@
         },
         {
           "date": "2026-12-25",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
+          "count": 40,
+          "commits": 39,
+          "pullRequests": 1,
           "issues": 0
         },
         {
           "date": "2026-12-26",
-          "count": 6,
-          "commits": 4,
-          "pullRequests": 0,
+          "count": 17,
+          "commits": 13,
+          "pullRequests": 4,
           "issues": 0
         },
         {
           "date": "2026-12-27",
-          "count": 1,
-          "commits": 1,
+          "count": 2,
+          "commits": 2,
           "pullRequests": 0,
           "issues": 0
         },
@@ -2438,8 +2460,8 @@
         },
         {
           "date": "2026-12-29",
-          "count": 0,
-          "commits": 0,
+          "count": 4,
+          "commits": 4,
           "pullRequests": 0,
           "issues": 0
         },
@@ -2451,86 +2473,93 @@
           "issues": 0
         }
       ],
-      "recentEventsCount": 36,
-      "fetchedAt": "2026-12-30T10:40:10.206Z",
-      "warnings": [],
+      "windowStart": "2026-10-02",
+      "windowEnd": "2026-12-30",
+      "recentEventsCount": 73,
+      "fetchedAt": "2026-12-30T10:51:20.726Z",
+      "warnings": [
+        "GitHub REST Events omitted commit counts on 58 PushEvent(s); using exact profile contribution calendar instead."
+      ],
       "streaks": {
-        "longest": 2,
-        "current": 0
+        "longest": 5,
+        "current": 1
       },
-      "score": 46.6,
+      "score": 52.3,
       "breakdown": [
         {
           "key": "commits",
           "label": "Commits",
-          "rawValue": 7,
-          "cohortMax": 58,
-          "normalized": 12.1,
+          "rawValue": 489,
+          "cohortMax": 1067,
+          "normalized": 45.8,
           "weight": 0.3,
           "percentage": 30,
-          "weightedPoints": 3.63
+          "weightedPoints": 13.74
         },
         {
           "key": "consistency",
           "label": "Contribution consistency",
-          "rawValue": 25.4,
+          "rawValue": 73.8,
           "cohortMax": 100,
-          "normalized": 25.4,
+          "normalized": 73.8,
           "weight": 0.25,
           "percentage": 25,
-          "weightedPoints": 6.35
+          "weightedPoints": 18.45
         },
         {
           "key": "activeDays",
           "label": "Active days",
-          "rawValue": 4,
-          "cohortMax": 9,
-          "normalized": 44.4,
+          "rawValue": 46,
+          "cohortMax": 75,
+          "normalized": 61.3,
           "weight": 0.15,
           "percentage": 15,
-          "weightedPoints": 6.66
+          "weightedPoints": 9.19
         },
         {
           "key": "repositoryContributions",
           "label": "Repository contributions",
-          "rawValue": 12,
+          "rawValue": 3,
           "cohortMax": 12,
-          "normalized": 100,
+          "normalized": 25,
           "weight": 0.15,
           "percentage": 15,
-          "weightedPoints": 15
+          "weightedPoints": 3.75
         },
         {
           "key": "pullRequests",
           "label": "Pull requests",
-          "rawValue": 7,
+          "rawValue": 5,
           "cohortMax": 7,
-          "normalized": 100,
+          "normalized": 71.4,
           "weight": 0.1,
           "percentage": 10,
-          "weightedPoints": 10
+          "weightedPoints": 7.14
         },
         {
           "key": "issues",
           "label": "Issues",
-          "rawValue": 2,
+          "rawValue": 0,
           "cohortMax": 2,
-          "normalized": 100,
+          "normalized": 0,
           "weight": 0.05,
           "percentage": 5,
-          "weightedPoints": 5
+          "weightedPoints": 0
         }
       ],
       "rank": 2,
-      "previousRank": null,
-      "rankDelta": null
+      "scoreRank": 2,
+      "commitRank": 2,
+      "previousRank": 1,
+      "rankDelta": -1
     },
     {
       "id": "krushna",
       "displayName": "Krushna",
       "username": "krushnasaruk",
       "source": "rest",
-      "sourceLabel": "GitHub Public REST API",
+      "sourceLabel": "GitHub Contribution Calendar + REST API",
+      "commitDataSource": "calendar",
       "profile": {
         "name": "krushna saruk",
         "login": "krushnasaruk",
@@ -2545,9 +2574,12 @@
         "createdAt": "2025-09-23T13:20:38Z"
       },
       "metrics": {
-        "commits": 1,
-        "consistency": 31.3,
-        "activeDays": 4,
+        "commits": 161,
+        "totalContributions": 163,
+        "yearlyContributions": 2010,
+        "yearlyActiveDays": 133,
+        "consistency": 65.1,
+        "activeDays": 26,
         "repositoryContributions": 6,
         "pullRequests": 2,
         "issues": 0
@@ -2653,8 +2685,8 @@
         },
         {
           "date": "2026-10-04",
-          "count": 0,
-          "commits": 0,
+          "count": 2,
+          "commits": 2,
           "pullRequests": 0,
           "issues": 0
         },
@@ -2674,8 +2706,8 @@
         },
         {
           "date": "2026-10-07",
-          "count": 0,
-          "commits": 0,
+          "count": 1,
+          "commits": 1,
           "pullRequests": 0,
           "issues": 0
         },
@@ -2695,15 +2727,15 @@
         },
         {
           "date": "2026-10-10",
-          "count": 0,
-          "commits": 0,
+          "count": 1,
+          "commits": 1,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-10-11",
-          "count": 0,
-          "commits": 0,
+          "count": 1,
+          "commits": 1,
           "pullRequests": 0,
           "issues": 0
         },
@@ -2737,8 +2769,8 @@
         },
         {
           "date": "2026-10-16",
-          "count": 0,
-          "commits": 0,
+          "count": 2,
+          "commits": 2,
           "pullRequests": 0,
           "issues": 0
         },
@@ -2786,8 +2818,8 @@
         },
         {
           "date": "2026-10-23",
-          "count": 0,
-          "commits": 0,
+          "count": 2,
+          "commits": 2,
           "pullRequests": 0,
           "issues": 0
         },
@@ -2795,6 +2827,832 @@
           "date": "2026-10-24",
           "count": 0,
           "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-25",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-26",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-27",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-28",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-29",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-30",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-31",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-01",
+          "count": 2,
+          "commits": 2,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-02",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-03",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-04",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-05",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-06",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-07",
+          "count": 9,
+          "commits": 9,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-08",
+          "count": 4,
+          "commits": 4,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-09",
+          "count": 20,
+          "commits": 20,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-10",
+          "count": 2,
+          "commits": 2,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-11",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-12",
+          "count": 2,
+          "commits": 2,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-13",
+          "count": 1,
+          "commits": 1,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-14",
+          "count": 14,
+          "commits": 14,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-15",
+          "count": 14,
+          "commits": 14,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-16",
+          "count": 10,
+          "commits": 10,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-17",
+          "count": 1,
+          "commits": 1,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-18",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-19",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-20",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-21",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-22",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-23",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-24",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-25",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-26",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-27",
+          "count": 2,
+          "commits": 2,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-28",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-29",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-11-30",
+          "count": 1,
+          "commits": 1,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-01",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-02",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-03",
+          "count": 3,
+          "commits": 3,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-05",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-06",
+          "count": 3,
+          "commits": 2,
+          "pullRequests": 1,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-07",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-08",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-09",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-10",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-11",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-12",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-13",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-14",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-15",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-17",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-18",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-19",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-20",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-21",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-22",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-23",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-24",
+          "count": 2,
+          "commits": 2,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-25",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-26",
+          "count": 45,
+          "commits": 45,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-27",
+          "count": 5,
+          "commits": 5,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-28",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-29",
+          "count": 4,
+          "commits": 4,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-12-30",
+          "count": 10,
+          "commits": 10,
+          "pullRequests": 0,
+          "issues": 0
+        }
+      ],
+      "windowStart": "2026-10-02",
+      "windowEnd": "2026-12-30",
+      "recentEventsCount": 5,
+      "fetchedAt": "2026-12-30T10:51:23.413Z",
+      "warnings": [
+        "GitHub REST Events omitted commit counts on 1 PushEvent(s); using exact profile contribution calendar instead."
+      ],
+      "streaks": {
+        "longest": 6,
+        "current": 2
+      },
+      "score": 36.4,
+      "breakdown": [
+        {
+          "key": "commits",
+          "label": "Commits",
+          "rawValue": 161,
+          "cohortMax": 1067,
+          "normalized": 15.1,
+          "weight": 0.3,
+          "percentage": 30,
+          "weightedPoints": 4.53
+        },
+        {
+          "key": "consistency",
+          "label": "Contribution consistency",
+          "rawValue": 65.1,
+          "cohortMax": 100,
+          "normalized": 65.1,
+          "weight": 0.25,
+          "percentage": 25,
+          "weightedPoints": 16.27
+        },
+        {
+          "key": "activeDays",
+          "label": "Active days",
+          "rawValue": 26,
+          "cohortMax": 75,
+          "normalized": 34.7,
+          "weight": 0.15,
+          "percentage": 15,
+          "weightedPoints": 5.21
+        },
+        {
+          "key": "repositoryContributions",
+          "label": "Repository contributions",
+          "rawValue": 6,
+          "cohortMax": 12,
+          "normalized": 50,
+          "weight": 0.15,
+          "percentage": 15,
+          "weightedPoints": 7.5
+        },
+        {
+          "key": "pullRequests",
+          "label": "Pull requests",
+          "rawValue": 2,
+          "cohortMax": 7,
+          "normalized": 28.6,
+          "weight": 0.1,
+          "percentage": 10,
+          "weightedPoints": 2.86
+        },
+        {
+          "key": "issues",
+          "label": "Issues",
+          "rawValue": 0,
+          "cohortMax": 2,
+          "normalized": 0,
+          "weight": 0.05,
+          "percentage": 5,
+          "weightedPoints": 0
+        }
+      ],
+      "rank": 3,
+      "scoreRank": 3,
+      "commitRank": 3,
+      "previousRank": 3,
+      "rankDelta": 0
+    },
+    {
+      "id": "prajwal",
+      "displayName": "Prajwal",
+      "username": "prajwal782007",
+      "source": "rest",
+      "sourceLabel": "GitHub Contribution Calendar + REST API",
+      "commitDataSource": "calendar",
+      "profile": {
+        "name": "Prajwal Valekar",
+        "login": "prajwal782007",
+        "bio": "",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/244215136?v=4",
+        "profileUrl": "https://github.com/prajwal782007",
+        "company": null,
+        "location": "Pune",
+        "publicRepos": 17,
+        "followers": 9,
+        "following": 10,
+        "createdAt": "2025-11-15T17:09:57Z"
+      },
+      "metrics": {
+        "commits": 52,
+        "totalContributions": 52,
+        "yearlyContributions": 456,
+        "yearlyActiveDays": 58,
+        "consistency": 44.4,
+        "activeDays": 13,
+        "repositoryContributions": 5,
+        "pullRequests": 0,
+        "issues": 0
+      },
+      "repoStats": {
+        "ownedCount": 16,
+        "forkCount": 1,
+        "recentlyActiveOwned": 5,
+        "totalStars": 27,
+        "totalForks": 0,
+        "primaryLanguage": "JavaScript",
+        "languages": {
+          "Python": 3,
+          "JavaScript": 6,
+          "TypeScript": 1,
+          "Kotlin": 1,
+          "Java": 2
+        },
+        "topRepositories": [
+          {
+            "name": "AndroRat",
+            "fullName": "prajwal782007/AndroRat",
+            "description": "",
+            "url": "https://github.com/prajwal782007/AndroRat",
+            "language": "Java",
+            "stars": 4,
+            "forks": 0,
+            "pushedAt": "2026-07-18T16:43:50Z",
+            "isArchived": false
+          },
+          {
+            "name": "Jarvis-v3.0",
+            "fullName": "prajwal782007/Jarvis-v3.0",
+            "description": "",
+            "url": "https://github.com/prajwal782007/Jarvis-v3.0",
+            "language": "Python",
+            "stars": 2,
+            "forks": 0,
+            "pushedAt": "2026-10-24T06:43:44Z",
+            "isArchived": false
+          },
+          {
+            "name": "Antariksh",
+            "fullName": "prajwal782007/Antariksh",
+            "description": "",
+            "url": "https://github.com/prajwal782007/Antariksh",
+            "language": "TypeScript",
+            "stars": 2,
+            "forks": 0,
+            "pushedAt": "2026-10-10T07:30:41Z",
+            "isArchived": false
+          },
+          {
+            "name": "Rover",
+            "fullName": "prajwal782007/Rover",
+            "description": "",
+            "url": "https://github.com/prajwal782007/Rover",
+            "language": "Python",
+            "stars": 2,
+            "forks": 0,
+            "pushedAt": "2026-09-10T07:43:39Z",
+            "isArchived": false
+          },
+          {
+            "name": "Drone-simulation",
+            "fullName": "prajwal782007/Drone-simulation",
+            "description": "",
+            "url": "https://github.com/prajwal782007/Drone-simulation",
+            "language": "JavaScript",
+            "stars": 2,
+            "forks": 0,
+            "pushedAt": "2026-08-05T07:24:28Z",
+            "isArchived": false
+          },
+          {
+            "name": "Gyro-Steering",
+            "fullName": "prajwal782007/Gyro-Steering",
+            "description": "",
+            "url": "https://github.com/prajwal782007/Gyro-Steering",
+            "language": "Kotlin",
+            "stars": 2,
+            "forks": 0,
+            "pushedAt": "2026-07-27T16:42:44Z",
+            "isArchived": false
+          }
+        ]
+      },
+      "dailyActivity": [
+        {
+          "date": "2026-10-02",
+          "count": 3,
+          "commits": 3,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-03",
+          "count": 1,
+          "commits": 1,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-04",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-05",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-06",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-07",
+          "count": 2,
+          "commits": 2,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-08",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-09",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-10",
+          "count": 19,
+          "commits": 19,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-11",
+          "count": 2,
+          "commits": 2,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-12",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-13",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-14",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-15",
+          "count": 1,
+          "commits": 1,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-16",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-17",
+          "count": 3,
+          "commits": 3,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-18",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-19",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-20",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-21",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-22",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-23",
+          "count": 0,
+          "commits": 0,
+          "pullRequests": 0,
+          "issues": 0
+        },
+        {
+          "date": "2026-10-24",
+          "count": 3,
+          "commits": 3,
           "pullRequests": 0,
           "issues": 0
         },
@@ -2863,8 +3721,8 @@
         },
         {
           "date": "2026-11-03",
-          "count": 0,
-          "commits": 0,
+          "count": 3,
+          "commits": 3,
           "pullRequests": 0,
           "issues": 0
         },
@@ -2891,8 +3749,8 @@
         },
         {
           "date": "2026-11-07",
-          "count": 0,
-          "commits": 0,
+          "count": 2,
+          "commits": 2,
           "pullRequests": 0,
           "issues": 0
         },
@@ -3073,7 +3931,7 @@
         },
         {
           "date": "2026-12-03",
-          "count": 1,
+          "count": 0,
           "commits": 0,
           "pullRequests": 0,
           "issues": 0
@@ -3094,9 +3952,9 @@
         },
         {
           "date": "2026-12-06",
-          "count": 2,
+          "count": 0,
           "commits": 0,
-          "pullRequests": 1,
+          "pullRequests": 0,
           "issues": 0
         },
         {
@@ -3213,8 +4071,8 @@
         },
         {
           "date": "2026-12-23",
-          "count": 1,
-          "commits": 1,
+          "count": 0,
+          "commits": 0,
           "pullRequests": 0,
           "issues": 0
         },
@@ -3234,15 +4092,15 @@
         },
         {
           "date": "2026-12-26",
-          "count": 0,
-          "commits": 0,
+          "count": 7,
+          "commits": 7,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-12-27",
-          "count": 1,
-          "commits": 0,
+          "count": 3,
+          "commits": 3,
           "pullRequests": 0,
           "issues": 0
         },
@@ -3255,8 +4113,8 @@
         },
         {
           "date": "2026-12-29",
-          "count": 0,
-          "commits": 0,
+          "count": 3,
+          "commits": 3,
           "pullRequests": 0,
           "issues": 0
         },
@@ -3268,64 +4126,66 @@
           "issues": 0
         }
       ],
-      "recentEventsCount": 5,
-      "fetchedAt": "2026-12-30T10:40:15.587Z",
+      "windowStart": "2026-10-02",
+      "windowEnd": "2026-12-30",
+      "recentEventsCount": 0,
+      "fetchedAt": "2026-12-30T10:51:15.249Z",
       "warnings": [],
       "streaks": {
-        "longest": 1,
-        "current": 0
+        "longest": 2,
+        "current": 1
       },
-      "score": 25.4,
+      "score": 21.4,
       "breakdown": [
         {
           "key": "commits",
           "label": "Commits",
-          "rawValue": 1,
-          "cohortMax": 58,
-          "normalized": 1.7,
+          "rawValue": 52,
+          "cohortMax": 1067,
+          "normalized": 4.9,
           "weight": 0.3,
           "percentage": 30,
-          "weightedPoints": 0.51
+          "weightedPoints": 1.47
         },
         {
           "key": "consistency",
           "label": "Contribution consistency",
-          "rawValue": 31.3,
+          "rawValue": 44.4,
           "cohortMax": 100,
-          "normalized": 31.3,
+          "normalized": 44.4,
           "weight": 0.25,
           "percentage": 25,
-          "weightedPoints": 7.83
+          "weightedPoints": 11.1
         },
         {
           "key": "activeDays",
           "label": "Active days",
-          "rawValue": 4,
-          "cohortMax": 9,
-          "normalized": 44.4,
+          "rawValue": 13,
+          "cohortMax": 75,
+          "normalized": 17.3,
           "weight": 0.15,
           "percentage": 15,
-          "weightedPoints": 6.66
+          "weightedPoints": 2.6
         },
         {
           "key": "repositoryContributions",
           "label": "Repository contributions",
-          "rawValue": 6,
+          "rawValue": 5,
           "cohortMax": 12,
-          "normalized": 50,
+          "normalized": 41.7,
           "weight": 0.15,
           "percentage": 15,
-          "weightedPoints": 7.5
+          "weightedPoints": 6.26
         },
         {
           "key": "pullRequests",
           "label": "Pull requests",
-          "rawValue": 2,
+          "rawValue": 0,
           "cohortMax": 7,
-          "normalized": 28.6,
+          "normalized": 0,
           "weight": 0.1,
           "percentage": 10,
-          "weightedPoints": 2.86
+          "weightedPoints": 0
         },
         {
           "key": "issues",
@@ -3338,16 +4198,19 @@
           "weightedPoints": 0
         }
       ],
-      "rank": 3,
-      "previousRank": null,
-      "rankDelta": null
+      "rank": 4,
+      "scoreRank": 4,
+      "commitRank": 4,
+      "previousRank": 5,
+      "rankDelta": 1
     },
     {
       "id": "swanand",
       "displayName": "Swanand",
       "username": "SwanandD1929",
       "source": "rest",
-      "sourceLabel": "GitHub Public REST API",
+      "sourceLabel": "GitHub Contribution Calendar + REST API",
+      "commitDataSource": "calendar",
       "profile": {
         "name": "Swanand Dindore",
         "login": "SwanandD1929",
@@ -3362,9 +4225,12 @@
         "createdAt": "2025-01-31T11:43:27Z"
       },
       "metrics": {
-        "commits": 3,
-        "consistency": 14.4,
-        "activeDays": 1,
+        "commits": 17,
+        "totalContributions": 17,
+        "yearlyContributions": 34,
+        "yearlyActiveDays": 18,
+        "consistency": 33,
+        "activeDays": 8,
         "repositoryContributions": 4,
         "pullRequests": 0,
         "issues": 0
@@ -3489,15 +4355,15 @@
         },
         {
           "date": "2026-10-07",
-          "count": 0,
-          "commits": 0,
+          "count": 1,
+          "commits": 1,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-10-08",
-          "count": 0,
-          "commits": 0,
+          "count": 4,
+          "commits": 4,
           "pullRequests": 0,
           "issues": 0
         },
@@ -3510,8 +4376,8 @@
         },
         {
           "date": "2026-10-10",
-          "count": 0,
-          "commits": 0,
+          "count": 1,
+          "commits": 1,
           "pullRequests": 0,
           "issues": 0
         },
@@ -3762,15 +4628,15 @@
         },
         {
           "date": "2026-11-15",
-          "count": 0,
-          "commits": 0,
+          "count": 1,
+          "commits": 1,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-11-16",
-          "count": 0,
-          "commits": 0,
+          "count": 2,
+          "commits": 2,
           "pullRequests": 0,
           "issues": 0
         },
@@ -4056,22 +4922,22 @@
         },
         {
           "date": "2026-12-27",
-          "count": 0,
-          "commits": 0,
+          "count": 1,
+          "commits": 1,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-12-28",
-          "count": 3,
-          "commits": 3,
+          "count": 4,
+          "commits": 4,
           "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-12-29",
-          "count": 0,
-          "commits": 0,
+          "count": 3,
+          "commits": 3,
           "pullRequests": 0,
           "issues": 0
         },
@@ -4083,44 +4949,48 @@
           "issues": 0
         }
       ],
+      "windowStart": "2026-10-02",
+      "windowEnd": "2026-12-30",
       "recentEventsCount": 3,
-      "fetchedAt": "2026-12-30T10:40:17.732Z",
-      "warnings": [],
+      "fetchedAt": "2026-12-30T10:51:25.484Z",
+      "warnings": [
+        "GitHub REST Events omitted commit counts on 3 PushEvent(s); using exact profile contribution calendar instead."
+      ],
       "streaks": {
-        "longest": 1,
-        "current": 0
+        "longest": 3,
+        "current": 3
       },
-      "score": 11.8,
+      "score": 15.3,
       "breakdown": [
         {
           "key": "commits",
           "label": "Commits",
-          "rawValue": 3,
-          "cohortMax": 58,
-          "normalized": 5.2,
+          "rawValue": 17,
+          "cohortMax": 1067,
+          "normalized": 1.6,
           "weight": 0.3,
           "percentage": 30,
-          "weightedPoints": 1.56
+          "weightedPoints": 0.48
         },
         {
           "key": "consistency",
           "label": "Contribution consistency",
-          "rawValue": 14.4,
+          "rawValue": 33,
           "cohortMax": 100,
-          "normalized": 14.4,
+          "normalized": 33,
           "weight": 0.25,
           "percentage": 25,
-          "weightedPoints": 3.6
+          "weightedPoints": 8.25
         },
         {
           "key": "activeDays",
           "label": "Active days",
-          "rawValue": 1,
-          "cohortMax": 9,
-          "normalized": 11.1,
+          "rawValue": 8,
+          "cohortMax": 75,
+          "normalized": 10.7,
           "weight": 0.15,
           "percentage": 15,
-          "weightedPoints": 1.66
+          "weightedPoints": 1.6
         },
         {
           "key": "repositoryContributions",
@@ -4153,834 +5023,19 @@
           "weightedPoints": 0
         }
       ],
-      "rank": 4,
-      "previousRank": null,
-      "rankDelta": null
-    },
-    {
-      "id": "prajwal",
-      "displayName": "Prajwal",
-      "username": "prajwal782007",
-      "source": "rest",
-      "sourceLabel": "GitHub Public REST API",
-      "profile": {
-        "name": "Prajwal Valekar",
-        "login": "prajwal782007",
-        "bio": "",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/244215136?v=4",
-        "profileUrl": "https://github.com/prajwal782007",
-        "company": null,
-        "location": "Pune",
-        "publicRepos": 17,
-        "followers": 9,
-        "following": 10,
-        "createdAt": "2025-11-15T17:09:57Z"
-      },
-      "metrics": {
-        "commits": 0,
-        "consistency": 0,
-        "activeDays": 0,
-        "repositoryContributions": 5,
-        "pullRequests": 0,
-        "issues": 0
-      },
-      "repoStats": {
-        "ownedCount": 16,
-        "forkCount": 1,
-        "recentlyActiveOwned": 5,
-        "totalStars": 27,
-        "totalForks": 0,
-        "primaryLanguage": "JavaScript",
-        "languages": {
-          "Python": 3,
-          "JavaScript": 6,
-          "TypeScript": 1,
-          "Kotlin": 1,
-          "Java": 2
-        },
-        "topRepositories": [
-          {
-            "name": "AndroRat",
-            "fullName": "prajwal782007/AndroRat",
-            "description": "",
-            "url": "https://github.com/prajwal782007/AndroRat",
-            "language": "Java",
-            "stars": 4,
-            "forks": 0,
-            "pushedAt": "2026-07-18T16:43:50Z",
-            "isArchived": false
-          },
-          {
-            "name": "Jarvis-v3.0",
-            "fullName": "prajwal782007/Jarvis-v3.0",
-            "description": "",
-            "url": "https://github.com/prajwal782007/Jarvis-v3.0",
-            "language": "Python",
-            "stars": 2,
-            "forks": 0,
-            "pushedAt": "2026-10-24T06:43:44Z",
-            "isArchived": false
-          },
-          {
-            "name": "Antariksh",
-            "fullName": "prajwal782007/Antariksh",
-            "description": "",
-            "url": "https://github.com/prajwal782007/Antariksh",
-            "language": "TypeScript",
-            "stars": 2,
-            "forks": 0,
-            "pushedAt": "2026-10-10T07:30:41Z",
-            "isArchived": false
-          },
-          {
-            "name": "Rover",
-            "fullName": "prajwal782007/Rover",
-            "description": "",
-            "url": "https://github.com/prajwal782007/Rover",
-            "language": "Python",
-            "stars": 2,
-            "forks": 0,
-            "pushedAt": "2026-09-10T07:43:39Z",
-            "isArchived": false
-          },
-          {
-            "name": "Drone-simulation",
-            "fullName": "prajwal782007/Drone-simulation",
-            "description": "",
-            "url": "https://github.com/prajwal782007/Drone-simulation",
-            "language": "JavaScript",
-            "stars": 2,
-            "forks": 0,
-            "pushedAt": "2026-08-05T07:24:28Z",
-            "isArchived": false
-          },
-          {
-            "name": "Gyro-Steering",
-            "fullName": "prajwal782007/Gyro-Steering",
-            "description": "",
-            "url": "https://github.com/prajwal782007/Gyro-Steering",
-            "language": "Kotlin",
-            "stars": 2,
-            "forks": 0,
-            "pushedAt": "2026-07-27T16:42:44Z",
-            "isArchived": false
-          }
-        ]
-      },
-      "dailyActivity": [
-        {
-          "date": "2026-10-02",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-03",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-04",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-05",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-06",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-07",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-08",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-09",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-10",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-11",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-12",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-13",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-14",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-15",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-16",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-17",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-18",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-19",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-20",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-21",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-22",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-23",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-24",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-25",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-26",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-27",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-28",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-29",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-30",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-10-31",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-01",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-02",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-03",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-04",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-05",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-06",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-07",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-08",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-09",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-10",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-11",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-12",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-13",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-14",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-15",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-16",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-17",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-18",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-19",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-20",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-21",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-22",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-23",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-24",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-25",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-26",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-27",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-28",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-29",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-11-30",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-01",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-02",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-03",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-04",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-05",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-06",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-07",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-08",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-09",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-10",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-11",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-12",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-13",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-14",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-15",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-17",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-18",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-19",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-20",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-21",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-22",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-23",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-24",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-25",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-26",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-27",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-28",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-29",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        },
-        {
-          "date": "2026-12-30",
-          "count": 0,
-          "commits": 0,
-          "pullRequests": 0,
-          "issues": 0
-        }
-      ],
-      "recentEventsCount": 0,
-      "fetchedAt": "2026-12-30T10:40:07.577Z",
-      "warnings": [
-        "No recent public events returned by GitHub REST API. Add GITHUB_TOKEN for full contribution calendar."
-      ],
-      "streaks": {
-        "longest": 0,
-        "current": 0
-      },
-      "score": 6.3,
-      "breakdown": [
-        {
-          "key": "commits",
-          "label": "Commits",
-          "rawValue": 0,
-          "cohortMax": 58,
-          "normalized": 0,
-          "weight": 0.3,
-          "percentage": 30,
-          "weightedPoints": 0
-        },
-        {
-          "key": "consistency",
-          "label": "Contribution consistency",
-          "rawValue": 0,
-          "cohortMax": 100,
-          "normalized": 0,
-          "weight": 0.25,
-          "percentage": 25,
-          "weightedPoints": 0
-        },
-        {
-          "key": "activeDays",
-          "label": "Active days",
-          "rawValue": 0,
-          "cohortMax": 9,
-          "normalized": 0,
-          "weight": 0.15,
-          "percentage": 15,
-          "weightedPoints": 0
-        },
-        {
-          "key": "repositoryContributions",
-          "label": "Repository contributions",
-          "rawValue": 5,
-          "cohortMax": 12,
-          "normalized": 41.7,
-          "weight": 0.15,
-          "percentage": 15,
-          "weightedPoints": 6.26
-        },
-        {
-          "key": "pullRequests",
-          "label": "Pull requests",
-          "rawValue": 0,
-          "cohortMax": 7,
-          "normalized": 0,
-          "weight": 0.1,
-          "percentage": 10,
-          "weightedPoints": 0
-        },
-        {
-          "key": "issues",
-          "label": "Issues",
-          "rawValue": 0,
-          "cohortMax": 2,
-          "normalized": 0,
-          "weight": 0.05,
-          "percentage": 5,
-          "weightedPoints": 0
-        }
-      ],
       "rank": 5,
-      "previousRank": null,
-      "rankDelta": null
+      "scoreRank": 5,
+      "commitRank": 5,
+      "previousRank": 4,
+      "rankDelta": -1
     },
     {
       "id": "nissim",
       "displayName": "Nissim",
       "username": "Nissim067",
       "source": "rest",
-      "sourceLabel": "GitHub Public REST API",
+      "sourceLabel": "GitHub Contribution Calendar + REST API",
+      "commitDataSource": "calendar",
       "profile": {
         "name": "Nissim Ratnaparkhi",
         "login": "Nissim067",
@@ -4996,6 +5051,9 @@
       },
       "metrics": {
         "commits": 0,
+        "totalContributions": 0,
+        "yearlyContributions": 8,
+        "yearlyActiveDays": 6,
         "consistency": 0,
         "activeDays": 0,
         "repositoryContributions": 0,
@@ -5714,10 +5772,12 @@
           "issues": 0
         }
       ],
+      "windowStart": "2026-10-02",
+      "windowEnd": "2026-12-30",
       "recentEventsCount": 0,
-      "fetchedAt": "2026-12-30T10:40:19.525Z",
+      "fetchedAt": "2026-12-30T10:51:25.890Z",
       "warnings": [
-        "No recent public events returned by GitHub REST API. Add GITHUB_TOKEN for full contribution calendar."
+        "GitHub REST API rate limit reached; refreshed contribution calendar with cached profile/repo metadata."
       ],
       "streaks": {
         "longest": 0,
@@ -5729,7 +5789,7 @@
           "key": "commits",
           "label": "Commits",
           "rawValue": 0,
-          "cohortMax": 58,
+          "cohortMax": 1067,
           "normalized": 0,
           "weight": 0.3,
           "percentage": 30,
@@ -5749,7 +5809,7 @@
           "key": "activeDays",
           "label": "Active days",
           "rawValue": 0,
-          "cohortMax": 9,
+          "cohortMax": 75,
           "normalized": 0,
           "weight": 0.15,
           "percentage": 15,
@@ -5787,8 +5847,10 @@
         }
       ],
       "rank": 6,
-      "previousRank": null,
-      "rankDelta": null
+      "scoreRank": 6,
+      "commitRank": 6,
+      "previousRank": 6,
+      "rankDelta": 0
     }
   ]
 }

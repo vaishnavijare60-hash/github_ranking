@@ -84,7 +84,7 @@ export function computeConsistency(dailySeries) {
   const cv = mean > 0 ? stdDev / mean : 99;
   const evenness = 1 / (1 + cv * 0.65);
 
-  // Streak resilience: a 14-day streak achieves full streak credit inside a 90-day window
+  // Streak resilience scaled proportionally to window length
   const { longest } = computeStreaks(dailySeries);
   const streakTarget = Math.min(21, Math.max(7, Math.round(dailySeries.length / 6)));
   const streakScore = Math.min(1, longest / streakTarget);
@@ -104,9 +104,34 @@ function normalize(value, maxValue) {
 }
 
 /**
+ * Deterministic comparator for MERITX overall score rankings.
+ */
+export function compareByScore(a, b) {
+  if (b.score !== a.score) return b.score - a.score;
+  if (b.metrics.commits !== a.metrics.commits) return b.metrics.commits - a.metrics.commits;
+  if (b.metrics.consistency !== a.metrics.consistency) return b.metrics.consistency - a.metrics.consistency;
+  if (b.metrics.activeDays !== a.metrics.activeDays) return b.metrics.activeDays - a.metrics.activeDays;
+  if (b.metrics.repositoryContributions !== a.metrics.repositoryContributions) {
+    return b.metrics.repositoryContributions - a.metrics.repositoryContributions;
+  }
+  return a.username.localeCompare(b.username);
+}
+
+/**
+ * Deterministic comparator for Total Commits rankings.
+ */
+export function compareByCommits(a, b) {
+  if (b.metrics.commits !== a.metrics.commits) return b.metrics.commits - a.metrics.commits;
+  if (b.metrics.activeDays !== a.metrics.activeDays) return b.metrics.activeDays - a.metrics.activeDays;
+  if (b.score !== a.score) return b.score - a.score;
+  return a.username.localeCompare(b.username);
+}
+
+/**
  * Scores, ranks, and compares a list of raw developer records.
  * Applies exact MERITX weights:
  * Commits 30%, Consistency 25%, Active days 15%, Repository contributions 15%, PRs 10%, Issues 5%.
+ * Also calculates independent `scoreRank` and `commitRank` for transparent dual ranking.
  */
 export function rankDevelopers(rawDevelopers, previousRanksByUsername = {}) {
   const enriched = rawDevelopers.map((dev) => {
@@ -119,6 +144,12 @@ export function rankDevelopers(rawDevelopers, previousRanksByUsername = {}) {
 
     const metrics = {
       commits: Math.max(0, Number(dev.metrics?.commits) || 0),
+      totalContributions: Math.max(
+        0,
+        Number(dev.metrics?.totalContributions ?? dev.metrics?.commits) || 0,
+      ),
+      yearlyContributions: Math.max(0, Number(dev.metrics?.yearlyContributions) || 0),
+      yearlyActiveDays: Math.max(0, Number(dev.metrics?.yearlyActiveDays) || 0),
       consistency: round(Math.max(0, Math.min(100, computedConsistency)), 1),
       activeDays: Math.max(0, Number(dev.metrics?.activeDays) || 0),
       repositoryContributions: Math.max(0, Number(dev.metrics?.repositoryContributions) || 0),
@@ -145,8 +176,7 @@ export function rankDevelopers(rawDevelopers, previousRanksByUsername = {}) {
   const scored = enriched.map((dev) => {
     const breakdown = SCORING_METADATA.map((factor) => {
       const rawValue = dev.metrics[factor.key];
-      // Consistency is already expressed on a 0–100 scale, so use its intrinsic score
-      // to avoid rewarding sporadic users artificially when cohort max is modest.
+      // Consistency is already expressed on a 0–100 cadence scale
       const normalized =
         factor.key === 'consistency'
           ? round(rawValue, 1)
@@ -177,25 +207,23 @@ export function rankDevelopers(rawDevelopers, previousRanksByUsername = {}) {
     };
   });
 
-  // Deterministic ranking order with clear tie-breakers
-  scored.sort((a, b) => {
-    if (b.score !== a.score) return b.score - a.score;
-    if (b.metrics.commits !== a.metrics.commits) return b.metrics.commits - a.metrics.commits;
-    if (b.metrics.consistency !== a.metrics.consistency) return b.metrics.consistency - a.metrics.consistency;
-    if (b.metrics.activeDays !== a.metrics.activeDays) return b.metrics.activeDays - a.metrics.activeDays;
-    if (b.metrics.repositoryContributions !== a.metrics.repositoryContributions) {
-      return b.metrics.repositoryContributions - a.metrics.repositoryContributions;
-    }
-    return a.username.localeCompare(b.username);
-  });
+  // Independent commit rank (strictly highest commit count = #1)
+  const commitOrdered = [...scored].sort(compareByCommits);
+  const commitRankByUser = new Map(commitOrdered.map((dev, idx) => [dev.username.toLowerCase(), idx + 1]));
+
+  // Overall MERITX weighted score rank
+  scored.sort(compareByScore);
 
   return scored.map((dev, index) => {
     const rank = index + 1;
+    const commitRank = commitRankByUser.get(dev.username.toLowerCase()) || rank;
     const prevRank = previousRanksByUsername[dev.username.toLowerCase()];
     const rankDelta = typeof prevRank === 'number' ? prevRank - rank : null;
     return {
       ...dev,
       rank,
+      scoreRank: rank,
+      commitRank,
       previousRank: typeof prevRank === 'number' ? prevRank : null,
       rankDelta,
     };
@@ -208,6 +236,14 @@ export function rankDevelopers(rawDevelopers, previousRanksByUsername = {}) {
 export function buildDashboardAggregates(developers, windowDays = 90) {
   const count = developers.length;
   const totalCommits = developers.reduce((s, d) => s + d.metrics.commits, 0);
+  const totalContributions = developers.reduce(
+    (s, d) => s + (d.metrics.totalContributions || d.metrics.commits),
+    0,
+  );
+  const totalYearlyContributions = developers.reduce(
+    (s, d) => s + (d.metrics.yearlyContributions || 0),
+    0,
+  );
   const totalPullRequests = developers.reduce((s, d) => s + d.metrics.pullRequests, 0);
   const totalIssues = developers.reduce((s, d) => s + d.metrics.issues, 0);
   const totalActiveRepos = developers.reduce((s, d) => s + d.metrics.repositoryContributions, 0);
@@ -217,14 +253,26 @@ export function buildDashboardAggregates(developers, windowDays = 90) {
   const averageConsistency =
     count > 0 ? round(developers.reduce((s, d) => s + d.metrics.consistency, 0) / count, 1) : 0;
 
-  const topDeveloper = developers[0]
+  const byScore = [...developers].sort(compareByScore);
+  const byCommits = [...developers].sort(compareByCommits);
+
+  const topDeveloper = byScore[0]
     ? {
-        displayName: developers[0].displayName,
-        name: developers[0].profile?.name || developers[0].displayName,
-        username: developers[0].username,
-        avatarUrl: developers[0].profile?.avatarUrl || null,
-        score: developers[0].score,
-        commits: developers[0].metrics.commits,
+        displayName: byScore[0].displayName,
+        name: byScore[0].profile?.name || byScore[0].displayName,
+        username: byScore[0].username,
+        avatarUrl: byScore[0].profile?.avatarUrl || null,
+        score: byScore[0].score,
+        commits: byScore[0].metrics.commits,
+      }
+    : null;
+
+  const topCommitDeveloper = byCommits[0]
+    ? {
+        displayName: byCommits[0].displayName,
+        username: byCommits[0].username,
+        commits: byCommits[0].metrics.commits,
+        yearlyContributions: byCommits[0].metrics.yearlyContributions || 0,
       }
     : null;
 
@@ -284,7 +332,10 @@ export function buildDashboardAggregates(developers, windowDays = 90) {
     windowDays,
     registeredCount: count,
     topDeveloper,
+    topCommitDeveloper,
     totalCommits,
+    totalContributions,
+    totalYearlyContributions,
     totalPullRequests,
     totalIssues,
     totalActiveRepos,

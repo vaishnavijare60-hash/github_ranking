@@ -42,11 +42,16 @@ export interface DeveloperRecord {
   displayName: string;
   username: string;
   rank: number;
+  scoreRank: number;
+  commitRank: number;
   previousRank: number | null;
   rankDelta: number | null;
   score: number;
   source: 'rest' | 'graphql';
   sourceLabel: string;
+  commitDataSource?: 'calendar' | 'graphql' | 'events-fallback';
+  windowStart?: string;
+  windowEnd?: string;
   profile: {
     name: string;
     login: string;
@@ -62,6 +67,9 @@ export interface DeveloperRecord {
   };
   metrics: {
     commits: number;
+    totalContributions?: number;
+    yearlyContributions?: number;
+    yearlyActiveDays?: number;
     consistency: number;
     activeDays: number;
     repositoryContributions: number;
@@ -136,7 +144,15 @@ export interface DashboardSummary {
     score: number;
     commits: number;
   } | null;
+  topCommitDeveloper?: {
+    displayName: string;
+    username: string;
+    commits: number;
+    yearlyContributions: number;
+  } | null;
   totalCommits: number;
+  totalContributions?: number;
+  totalYearlyContributions?: number;
   totalPullRequests: number;
   totalIssues: number;
   totalActiveRepos: number;

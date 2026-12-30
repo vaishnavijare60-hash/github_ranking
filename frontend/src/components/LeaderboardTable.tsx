@@ -93,17 +93,55 @@ export function LeaderboardTable({
       aria-label="Developer leaderboard"
     >
       {/* Header bar */}
-      <div className="flex flex-col gap-3 border-b border-merit-border px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 border-b border-merit-border px-5 py-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-merit-text">
             {compact ? 'Developer leaderboard' : 'Full developer rankings'}
           </h2>
           <p className="mt-0.5 text-[12.5px] text-merit-subtle">
-            Select any developer row to inspect the exact 6-factor score calculation.
+            {sortField === 'commits'
+              ? 'Ranked strictly by Total Commits (highest first). Select any row for full metrics.'
+              : 'Ranked by weighted MERITX Score (30/25/15/15/10/5%). Select any row to inspect the formula.'}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {/* Dedicated ranking mode switcher: Overall Score vs Total Commits */}
+          <div
+            className="inline-flex rounded-md border border-merit-border bg-merit-bg p-0.5 text-[12px]"
+            role="group"
+            aria-label="Ranking mode"
+          >
+            <button
+              type="button"
+              onClick={() => {
+                setSortField('score');
+                setSortOrder('desc');
+              }}
+              className={`rounded px-2.5 py-1 font-medium transition-colors ${
+                sortField === 'score' && sortOrder === 'desc'
+                  ? 'bg-merit-surface text-merit-text shadow-soft'
+                  : 'text-merit-muted hover:text-merit-text'
+              }`}
+            >
+              Overall score
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setSortField('commits');
+                setSortOrder('desc');
+              }}
+              className={`rounded px-2.5 py-1 font-medium transition-colors ${
+                sortField === 'commits' && sortOrder === 'desc'
+                  ? 'bg-merit-surface text-merit-text shadow-soft'
+                  : 'text-merit-muted hover:text-merit-text'
+              }`}
+            >
+              Total commits
+            </button>
+          </div>
+
           {!compact && (
             <>
               <div className="relative">
@@ -261,9 +299,17 @@ export function LeaderboardTable({
                 </td>
               </tr>
             ) : (
-              rows.map((dev) => {
-                const rankStyle = getRankStyle(dev.rank);
-                const isTopThree = dev.rank <= 3;
+              rows.map((dev, index) => {
+                const displayRank =
+                  sortField === 'commits' && sortOrder === 'desc'
+                    ? (dev.commitRank ?? index + 1)
+                    : sortField === 'score' && sortOrder === 'desc'
+                      ? (dev.scoreRank ?? dev.rank)
+                      : index + 1;
+                const rankStyle = getRankStyle(displayRank);
+                const isTopThree = displayRank <= 3;
+                const showSecondaryRank =
+                  dev.commitRank && dev.scoreRank && dev.commitRank !== dev.scoreRank;
 
                 return (
                   <tr
@@ -286,7 +332,7 @@ export function LeaderboardTable({
                         >
                           {rankStyle.label}
                         </span>
-                        {dev.rankDelta !== null && dev.rankDelta !== 0 ? (
+                        {sortField === 'score' && dev.rankDelta !== null && dev.rankDelta !== 0 ? (
                           <span
                             className={`text-[11px] font-medium tabular-nums ${
                               dev.rankDelta > 0 ? 'text-merit-accent' : 'text-merit-subtle'
@@ -321,7 +367,7 @@ export function LeaderboardTable({
                             <span className="font-medium text-merit-text group-hover:text-merit-accent">
                               {dev.displayName}
                             </span>
-                            {dev.rank === 1 && (
+                            {displayRank === 1 && (
                               <span className="hidden rounded border border-merit-gold-border bg-merit-gold-bg px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-merit-gold sm:inline-block">
                                 Lead
                               </span>
@@ -351,8 +397,24 @@ export function LeaderboardTable({
                     </td>
 
                     {/* Commits */}
-                    <td className="px-4 py-3.5 text-right font-medium text-merit-text tabular-nums">
-                      {formatNumber(dev.metrics.commits)}
+                    <td
+                      className="px-4 py-3.5 text-right tabular-nums"
+                      title={
+                        dev.metrics.yearlyContributions
+                          ? `${formatNumber(dev.metrics.commits)} window commits (${formatNumber(dev.metrics.totalContributions ?? dev.metrics.commits)} total contributions in window, ${formatNumber(dev.metrics.yearlyContributions)} in last 12 months)`
+                          : undefined
+                      }
+                    >
+                      <div className="flex flex-col items-end">
+                        <span className="font-medium text-merit-text">
+                          {formatNumber(dev.metrics.commits)}
+                        </span>
+                        {showSecondaryRank && sortField === 'score' && (
+                          <span className="text-[10.5px] text-merit-subtle">
+                            #{dev.commitRank} commits
+                          </span>
+                        )}
+                      </div>
                     </td>
 
                     {showBreakdownCols && !compact && (
@@ -385,20 +447,27 @@ export function LeaderboardTable({
                     {/* Score */}
                     <td className="px-5 py-3.5 text-right">
                       <div className="flex flex-col items-end gap-1.5">
-                        <span className="text-[13.5px] font-semibold text-merit-text tabular-nums">
-                          {dev.score.toFixed(1)}
-                        </span>
+                        <div className="flex items-center gap-1.5 tabular-nums">
+                          {showSecondaryRank && sortField === 'commits' && (
+                            <span className="text-[10.5px] text-merit-subtle">
+                              #{dev.scoreRank}
+                            </span>
+                          )}
+                          <span className="text-[13.5px] font-semibold text-merit-text">
+                            {dev.score.toFixed(1)}
+                          </span>
+                        </div>
                         <div className="h-1.5 w-20 overflow-hidden rounded-full bg-merit-elevated">
                           <div
                             className="h-full rounded-full transition-all duration-300"
                             style={{
                               width: `${Math.max(0, Math.min(100, dev.score))}%`,
                               backgroundColor:
-                                dev.rank === 1
+                                displayRank === 1
                                   ? 'var(--rank-gold)'
-                                  : dev.rank === 2
+                                  : displayRank === 2
                                     ? 'var(--rank-silver)'
-                                    : dev.rank === 3
+                                    : displayRank === 3
                                       ? 'var(--rank-bronze)'
                                       : 'var(--accent)',
                             }}

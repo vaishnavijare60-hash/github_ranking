@@ -112,11 +112,14 @@ export function getRankStyle(rank: number): {
 
 export function exportLeaderboardCsv(developers: DeveloperRecord[]): void {
   const headers = [
-    'Rank',
+    'Score Rank',
+    'Commit Rank',
     'Developer',
     'GitHub Username',
     'MERITX Score',
-    'Commits',
+    'Commits (Window)',
+    'Total Contributions (Window)',
+    'Contributions (12 Months)',
     'Consistency (%)',
     'Active Days',
     'Repositories',
@@ -127,11 +130,14 @@ export function exportLeaderboardCsv(developers: DeveloperRecord[]): void {
   ];
 
   const rows = developers.map((d) => [
-    d.rank,
+    d.scoreRank ?? d.rank,
+    d.commitRank ?? d.rank,
     `"${(d.displayName || '').replace(/"/g, '""')}"`,
     d.username,
     d.score,
     d.metrics.commits,
+    d.metrics.totalContributions ?? d.metrics.commits,
+    d.metrics.yearlyContributions ?? '',
     d.metrics.consistency,
     d.metrics.activeDays,
     d.metrics.repositoryContributions,
