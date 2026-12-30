@@ -1,4 +1,10 @@
-import type { DeveloperDetailResponse, LeaderboardPayload, TimeWindow } from './types';
+import type {
+  DeveloperDetailResponse,
+  HistoryResponse,
+  LeaderboardPayload,
+  RepositoryExplorerResponse,
+  TimeWindow,
+} from './types';
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
 const CACHE_TTL_MS = 30 * 1000;
@@ -77,6 +83,32 @@ export async function fetchDeveloperDetail(
     key,
     `${API_BASE}/api/developers/${encodeURIComponent(username)}?window=${windowDays}&repoPage=${repoPage}&repoLimit=${repoLimit}`,
   );
+}
+
+export async function fetchRepositories(params: {
+  owner?: string;
+  language?: string;
+  search?: string;
+  sort?: string;
+  page?: number;
+  limit?: number;
+}): Promise<RepositoryExplorerResponse> {
+  const qs = new URLSearchParams();
+  if (params.owner && params.owner !== 'all') qs.set('owner', params.owner);
+  if (params.language && params.language !== 'all') qs.set('language', params.language);
+  if (params.search?.trim()) qs.set('search', params.search.trim());
+  if (params.sort) qs.set('sort', params.sort);
+  if (params.page) qs.set('page', String(params.page));
+  if (params.limit) qs.set('limit', String(params.limit));
+  const query = qs.toString();
+  return cachedFetch<RepositoryExplorerResponse>(
+    `repos:${query}`,
+    `${API_BASE}/api/repositories${query ? `?${query}` : ''}`,
+  );
+}
+
+export async function fetchHistory(): Promise<HistoryResponse> {
+  return cachedFetch<HistoryResponse>('history', `${API_BASE}/api/history`);
 }
 
 export async function syncLeaderboard(force = true): Promise<LeaderboardPayload> {

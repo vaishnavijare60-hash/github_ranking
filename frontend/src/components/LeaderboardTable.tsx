@@ -5,6 +5,7 @@ import {
   ArrowUpDown,
   ChevronRight,
   Download,
+  FileDown,
   Minus,
   Search,
   SlidersHorizontal,
@@ -20,6 +21,7 @@ interface LeaderboardTableProps {
   isFilteringWindow?: boolean;
   compact?: boolean;
   onViewAll?: () => void;
+  onExportPdf?: () => void;
 }
 
 const WINDOW_OPTIONS: Array<{ value: TimeWindow; label: string }> = [
@@ -37,6 +39,7 @@ export function LeaderboardTable({
   isFilteringWindow = false,
   compact = false,
   onViewAll,
+  onExportPdf,
 }: LeaderboardTableProps) {
   const [search, setSearch] = useState('');
   const [sortField, setSortField] = useState<SortField>('score');
@@ -215,6 +218,17 @@ export function LeaderboardTable({
                 <Download className="h-3.5 w-3.5" />
                 CSV
               </button>
+
+              {onExportPdf && (
+                <button
+                  type="button"
+                  onClick={onExportPdf}
+                  className="inline-flex h-8 items-center gap-1.5 rounded-md border border-merit-border bg-merit-surface px-2.5 text-[12px] font-medium text-merit-text transition-colors hover:bg-merit-hover"
+                >
+                  <FileDown className="h-3.5 w-3.5 text-merit-accent" />
+                  PDF
+                </button>
+              )}
             </>
           )}
 

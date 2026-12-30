@@ -28,14 +28,28 @@ export const ContributionHeatmap = memo(function ContributionHeatmap({
 }: ContributionHeatmapProps) {
   const [hovered, setHovered] = useState<{ date: string; count: number } | null>(null);
 
-  const { weeks, monthLabels, maxCount, total } = useMemo(() => {
+  const { weeks, monthLabels, monthlySummary, maxCount, total } = useMemo(() => {
     if (!calendar || calendar.length === 0) {
-      return { weeks: [], monthLabels: [], maxCount: 0, total: 0 };
+      return { weeks: [], monthLabels: [], monthlySummary: [], maxCount: 0, total: 0 };
     }
 
     const sorted = [...calendar].sort((a, b) => a.date.localeCompare(b.date));
     const maxVal = Math.max(0, ...sorted.map((d) => d.count));
     const sum = sorted.reduce((s, d) => s + (Number(d.count) || 0), 0);
+
+    const monthTotals = new Map<string, number>();
+    for (const day of sorted) {
+      const mKey = day.date.slice(0, 7);
+      monthTotals.set(mKey, (monthTotals.get(mKey) || 0) + (Number(day.count) || 0));
+    }
+    const summaryArr = Array.from(monthTotals.entries())
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .slice(-12)
+      .map(([key, count]) => ({
+        key,
+        label: MONTH_NAMES[Number(key.slice(5, 7)) - 1],
+        count,
+      }));
 
     // Pad front to start on Sunday for a clean weekday-aligned grid
     const firstDate = new Date(`${sorted[0].date}T00:00:00Z`);
@@ -64,7 +78,7 @@ export const ContributionHeatmap = memo(function ContributionHeatmap({
       }
     });
 
-    return { weeks: groupedWeeks, monthLabels: labels, maxCount: maxVal, total: sum };
+    return { weeks: groupedWeeks, monthLabels: labels, monthlySummary: summaryArr, maxCount: maxVal, total: sum };
   }, [calendar]);
 
   if (weeks.length === 0) {
@@ -165,6 +179,27 @@ export const ContributionHeatmap = memo(function ContributionHeatmap({
         ))}
         <span>More</span>
       </div>
+
+      {/* Compact monthly summary strip */}
+      {monthlySummary.length > 0 && (
+        <div className="border-t border-merit-border pt-3">
+          <p className="mb-2 text-[11px] font-medium text-merit-subtle">Monthly summaries</p>
+          <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-6 lg:grid-cols-12">
+            {monthlySummary.map((m) => (
+              <div
+                key={m.key}
+                className="rounded border border-merit-border bg-merit-bg/60 px-2 py-1.5 text-center tabular-nums"
+                title={`${m.key}: ${m.count} contributions`}
+              >
+                <p className="text-[10px] text-merit-subtle">{m.label}</p>
+                <p className={`text-[11.5px] font-semibold ${m.count > 0 ? 'text-merit-text' : 'text-merit-subtle/60'}`}>
+                  {m.count}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 });

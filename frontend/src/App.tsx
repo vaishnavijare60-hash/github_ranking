@@ -4,19 +4,34 @@ import { fetchLeaderboard, syncLeaderboard } from './api';
 import type { DeveloperRecord, LeaderboardPayload, NavTab, TimeWindow } from './types';
 import { Header } from './components/Header';
 import { KpiCards } from './components/KpiCards';
+import { OverviewHighlights } from './components/OverviewHighlights';
 import { LeaderboardTable } from './components/LeaderboardTable';
-import { ActivityChart } from './components/ActivityChart';
-import { DeveloperOverview } from './components/DeveloperOverview';
-import { AnalyticsCharts } from './components/AnalyticsCharts';
+import { ActivityTimeline } from './components/ActivityTimeline';
 import { DashboardSkeleton } from './components/Skeletons';
+import { exportCohortPdfReport } from './pdfReport';
 import { formatTimestamp } from './utils';
 
-// Lazy-load secondary views so the initial overview bundle stays fast
+// Lazy-load charts & secondary views so initial overview paints immediately
+const ActivityChart = lazy(() =>
+  import('./components/ActivityChart').then((m) => ({ default: m.ActivityChart })),
+);
+const DeveloperOverview = lazy(() =>
+  import('./components/DeveloperOverview').then((m) => ({ default: m.DeveloperOverview })),
+);
+const AnalyticsCharts = lazy(() =>
+  import('./components/AnalyticsCharts').then((m) => ({ default: m.AnalyticsCharts })),
+);
 const DevelopersGrid = lazy(() =>
   import('./components/DevelopersGrid').then((m) => ({ default: m.DevelopersGrid })),
 );
 const DeveloperProfile = lazy(() =>
   import('./components/DeveloperProfile').then((m) => ({ default: m.DeveloperProfile })),
+);
+const RepositoryExplorer = lazy(() =>
+  import('./components/RepositoryExplorer').then((m) => ({ default: m.RepositoryExplorer })),
+);
+const DeveloperCompare = lazy(() =>
+  import('./components/DeveloperCompare').then((m) => ({ default: m.DeveloperCompare })),
 );
 const MethodologyView = lazy(() =>
   import('./components/MethodologyView').then((m) => ({ default: m.MethodologyView })),
@@ -31,13 +46,24 @@ function ViewFallback() {
   );
 }
 
+function ChartFallback({ height = 'h-[260px]' }: { height?: string }) {
+  return <div className={`${height} animate-pulse rounded-lg border border-merit-border bg-merit-surface`} />;
+}
+
 function parseHash(): { tab: NavTab; profileUsername: string | null } {
   const hash = (window.location.hash || '').replace(/^#\/?/, '');
   if (hash.startsWith('developers/')) {
     const username = decodeURIComponent(hash.slice('developers/'.length));
     if (username) return { tab: 'developers', profileUsername: username };
   }
-  if (hash === 'leaderboard' || hash === 'developers' || hash === 'methodology' || hash === 'overview') {
+  if (
+    hash === 'leaderboard' ||
+    hash === 'developers' ||
+    hash === 'repositories' ||
+    hash === 'compare' ||
+    hash === 'methodology' ||
+    hash === 'overview'
+  ) {
     return { tab: hash, profileUsername: null };
   }
   return { tab: 'overview', profileUsername: null };
@@ -149,6 +175,12 @@ export function App() {
     }
   }, [windowDays]);
 
+  const handleExportCohortPdf = useCallback(async () => {
+    if (!payload) return;
+    await exportCohortPdfReport(payload);
+    setSyncNotice('Downloaded MERITX cohort PDF report.');
+  }, [payload]);
+
   const handleOpenDeveloper = useCallback(
     (dev: DeveloperRecord) => {
       navigate('developers', dev.username);
@@ -187,7 +219,6 @@ export function App() {
       />
 
       <main className="mx-auto max-w-[1220px] px-4 py-6 sm:px-6 sm:py-7">
-        {/* Inline sync notice */}
         {syncNotice && (
           <div className="animate-fade-in mb-5 flex items-center justify-between gap-3 rounded-lg border border-merit-border bg-merit-surface px-4 py-2.5 text-[12.5px] text-merit-muted shadow-soft">
             <span>{syncNotice}</span>
@@ -201,10 +232,8 @@ export function App() {
           </div>
         )}
 
-        {/* Loading state */}
         {loading && !payload && <DashboardSkeleton />}
 
-        {/* Error state when no cached data is loaded */}
         {!loading && error && !payload && (
           <div className="mx-auto max-w-lg rounded-lg border border-merit-border bg-merit-surface p-8 text-center shadow-soft">
             <AlertTriangle className="mx-auto h-6 w-6 text-merit-slate" />
@@ -223,7 +252,6 @@ export function App() {
           </div>
         )}
 
-        {/* Main views */}
         {payload && (
           <div className="animate-fade-in space-y-6">
             {error && (
@@ -246,7 +274,6 @@ export function App() {
               </Suspense>
             ) : activeTab === 'overview' ? (
               <>
-                {/* Welcome heading */}
                 <section className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
                   <div>
                     <h1 className="text-[21px] font-semibold tracking-[-0.02em] text-merit-text">
@@ -262,13 +289,16 @@ export function App() {
                   </p>
                 </section>
 
-                {/* 6 crisp KPI cards */}
                 <KpiCards
                   summary={payload.summary}
                   onSelectTopDeveloper={handleOpenByUsername}
                 />
 
-                {/* Central Leaderboard preview */}
+                <OverviewHighlights
+                  summary={payload.summary}
+                  onSelectDeveloper={handleOpenByUsername}
+                />
+
                 <LeaderboardTable
                   developers={payload.developers}
                   onSelectDeveloper={handleOpenDeveloper}
@@ -279,24 +309,36 @@ export function App() {
                   onViewAll={() => handleTabChange('leaderboard')}
                 />
 
-                {/* Monthly / Weekly / Daily activity chart */}
-                <ActivityChart summary={payload.summary} isDark={theme === 'dark'} />
+                <Suspense fallback={<ChartFallback height="h-[310px]" />}>
+                  <ActivityChart summary={payload.summary} isDark={theme === 'dark'} />
+                </Suspense>
 
-                {/* Developer comparison & Score trajectory */}
-                <DeveloperOverview
-                  developers={payload.developers}
-                  history={payload.history}
-                  languages={payload.summary.languages}
-                  isDark={theme === 'dark'}
-                  onSelectDeveloper={handleOpenDeveloper}
-                />
+                <Suspense fallback={<ChartFallback height="h-[310px]" />}>
+                  <DeveloperOverview
+                    developers={payload.developers}
+                    history={payload.history}
+                    languages={payload.summary.languages}
+                    isDark={theme === 'dark'}
+                    onSelectDeveloper={handleOpenDeveloper}
+                  />
+                </Suspense>
 
-                {/* Consistency, Language distribution & Recent repo activity */}
-                <AnalyticsCharts
-                  summary={payload.summary}
-                  developers={payload.developers}
-                  isDark={theme === 'dark'}
+                <Suspense fallback={<ChartFallback height="h-[290px]" />}>
+                  <AnalyticsCharts
+                    summary={payload.summary}
+                    developers={payload.developers}
+                    isDark={theme === 'dark'}
+                    onSelectDeveloper={handleOpenByUsername}
+                  />
+                </Suspense>
+
+                <ActivityTimeline
+                  events={payload.summary.recentActivity || []}
+                  title="Recent cohort activity"
+                  subtitle="Latest public GitHub events across all six registered developers."
+                  showDeveloper
                   onSelectDeveloper={handleOpenByUsername}
+                  maxItems={8}
                 />
               </>
             ) : activeTab === 'leaderboard' ? (
@@ -306,7 +348,7 @@ export function App() {
                     Leaderboard
                   </h1>
                   <p className="mt-1 text-[13.5px] text-merit-subtle">
-                    Compare Overall MERITX Score and Total Commits across 7d, 30d, 90d, and 12m windows.
+                    Compare Overall MERITX Score and Total Commits across 7d, 30d, 90d, and 12m windows, or export PDF/CSV reports.
                   </p>
                 </div>
                 <LeaderboardTable
@@ -315,6 +357,7 @@ export function App() {
                   windowDays={windowDays}
                   onWindowChange={setWindowDays}
                   isFilteringWindow={isFilteringWindow}
+                  onExportPdf={handleExportCohortPdf}
                 />
               </div>
             ) : activeTab === 'developers' ? (
@@ -322,6 +365,18 @@ export function App() {
                 <DevelopersGrid
                   developers={payload.developers}
                   onSelectDeveloper={handleOpenDeveloper}
+                />
+              </Suspense>
+            ) : activeTab === 'repositories' ? (
+              <Suspense fallback={<ViewFallback />}>
+                <RepositoryExplorer onSelectDeveloper={handleOpenByUsername} />
+              </Suspense>
+            ) : activeTab === 'compare' ? (
+              <Suspense fallback={<ViewFallback />}>
+                <DeveloperCompare
+                  developers={payload.developers}
+                  isDark={theme === 'dark'}
+                  onSelectDeveloper={handleOpenByUsername}
                 />
               </Suspense>
             ) : (
@@ -333,7 +388,6 @@ export function App() {
         )}
       </main>
 
-      {/* Subtle footer */}
       <footer className="mt-10 border-t border-merit-border bg-merit-surface/50">
         <div className="mx-auto flex max-w-[1220px] flex-col items-start justify-between gap-2 px-4 py-4 text-[12px] text-merit-subtle sm:flex-row sm:items-center sm:px-6">
           <p>MERITX · Developer analytics for 6 registered GitHub profiles.</p>

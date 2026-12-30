@@ -17,6 +17,8 @@ const NAV_ITEMS: Array<{ id: NavTab; label: string }> = [
   { id: 'overview', label: 'Overview' },
   { id: 'leaderboard', label: 'Leaderboard' },
   { id: 'developers', label: 'Developers' },
+  { id: 'repositories', label: 'Repositories' },
+  { id: 'compare', label: 'Compare' },
   { id: 'methodology', label: 'Methodology' },
 ];
 

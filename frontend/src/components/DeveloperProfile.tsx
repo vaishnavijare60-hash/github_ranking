@@ -4,6 +4,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
+  FileDown,
   GitFork,
   GitMerge,
   GitPullRequest,
@@ -36,6 +37,8 @@ import {
   pluralize,
 } from '../utils';
 import { ContributionHeatmap } from './ContributionHeatmap';
+import { ActivityTimeline } from './ActivityTimeline';
+import { exportDeveloperPdfReport } from '../pdfReport';
 
 interface DeveloperProfileProps {
   username: string;
@@ -70,6 +73,17 @@ export function DeveloperProfile({
   const [repoSearch, setRepoSearch] = useState('');
   const [repoSort, setRepoSort] = useState<'stars' | 'updated' | 'forks'>('stars');
   const [repoPage, setRepoPage] = useState(1);
+  const [exportingPdf, setExportingPdf] = useState(false);
+
+  const handleExportPdf = async () => {
+    if (!developer) return;
+    setExportingPdf(true);
+    try {
+      await exportDeveloperPdfReport(developer, windowDays);
+    } finally {
+      setExportingPdf(false);
+    }
+  };
 
   useEffect(() => {
     setDeveloper(initialDeveloper);
@@ -280,15 +294,26 @@ export function DeveloperProfile({
                 <span className="ml-1 text-[13px] font-normal text-merit-subtle">/ 100</span>
               </p>
             </div>
-            <a
-              href={developer.profile.profileUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-md border border-merit-border bg-merit-surface px-3 text-[12.5px] font-medium text-merit-text shadow-soft transition-colors hover:bg-merit-hover sm:ml-0"
-            >
-              GitHub profile
-              <ExternalLink className="h-3.5 w-3.5 text-merit-muted" />
-            </a>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleExportPdf}
+                disabled={exportingPdf}
+                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-merit-border bg-merit-surface px-3 text-[12.5px] font-medium text-merit-text shadow-soft transition-colors hover:bg-merit-hover disabled:opacity-60"
+              >
+                <FileDown className="h-3.5 w-3.5 text-merit-accent" />
+                {exportingPdf ? 'Exporting…' : 'PDF report'}
+              </button>
+              <a
+                href={developer.profile.profileUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-merit-border bg-merit-surface px-3 text-[12.5px] font-medium text-merit-text shadow-soft transition-colors hover:bg-merit-hover"
+              >
+                GitHub profile
+                <ExternalLink className="h-3.5 w-3.5 text-merit-muted" />
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -483,48 +508,62 @@ export function DeveloperProfile({
           </div>
 
           <div className="divide-y divide-merit-border rounded-lg border border-merit-border">
-            {developer.breakdown.map((factor) => (
-              <div key={factor.key} className="px-4 py-2.5">
-                <div className="flex items-center justify-between text-[12.5px]">
-                  <div className="flex items-center gap-2">
-                    <span className="font-medium text-merit-text">{factor.label}</span>
-                    <span className="rounded bg-merit-elevated px-1.5 py-0.5 text-[10.5px] text-merit-subtle tabular-nums">
-                      {factor.percentage}%
-                    </span>
+            {developer.breakdown.map((factor) => {
+              const isUnavailable = factor.cohortMax === 0 && factor.rawValue === 0;
+              return (
+                <div key={factor.key} className="px-4 py-2.5">
+                  <div className="flex items-center justify-between gap-2 text-[12.5px]">
+                    <div className="flex items-center gap-2">
+                      <span className="font-medium text-merit-text">{factor.label}</span>
+                      <span className="rounded bg-merit-elevated px-1.5 py-0.5 text-[10.5px] text-merit-subtle tabular-nums">
+                        max {factor.percentage} pts
+                      </span>
+                      {isUnavailable && (
+                        <span className="rounded border border-merit-border px-1.5 py-0.5 text-[10px] text-merit-subtle">
+                          No cohort data
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-2.5 tabular-nums">
+                      <span className="text-[11px] text-merit-subtle">
+                        {factor.key === 'consistency'
+                          ? `${factor.rawValue.toFixed(1)}%`
+                          : `${factor.rawValue} / ${factor.cohortMax}`}
+                      </span>
+                      <span className="w-[74px] text-right text-[12px] font-semibold text-merit-text">
+                        {factor.weightedPoints.toFixed(1)} / {factor.percentage}
+                      </span>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-3 tabular-nums">
-                    <span className="text-[11.5px] text-merit-subtle">
-                      {factor.key === 'consistency'
-                        ? `${factor.rawValue.toFixed(1)}%`
-                        : `${factor.rawValue} / ${factor.cohortMax}`}
-                    </span>
-                    <span className="w-11 text-right font-semibold text-merit-text">
-                      +{factor.weightedPoints.toFixed(1)}
-                    </span>
+                  <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-merit-elevated">
+                    <div
+                      className="h-full rounded-full bg-merit-accent"
+                      style={{ width: `${Math.max(0, Math.min(100, factor.normalized))}%` }}
+                    />
                   </div>
                 </div>
-                <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-merit-elevated">
-                  <div
-                    className="h-full rounded-full bg-merit-accent"
-                    style={{ width: `${Math.max(0, Math.min(100, factor.normalized))}%` }}
-                  />
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
-          <div className="mt-3 flex flex-wrap items-center gap-3 text-[11.5px] text-merit-subtle">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-merit-subtle">
             <span className="inline-flex items-center gap-1 tabular-nums">
               <GitPullRequest className="h-3 w-3" />
               {developer.metrics.pullRequests} PRs authored ({developer.metrics.mergedPullRequests || 0} merged)
             </span>
             <span className="tabular-nums">
-              {developer.windowStart && developer.windowEnd
-                ? `Window: ${developer.windowStart} to ${developer.windowEnd}`
-                : ''}
+              Formula: normalized × weight · {developer.sourceLabel}
             </span>
           </div>
         </div>
       </section>
+
+      {/* Recent Activity Timeline */}
+      <ActivityTimeline
+        events={developer.recentActivity || []}
+        title="Developer activity timeline"
+        subtitle={`Recent public GitHub events for @${developer.username}.`}
+        maxItems={10}
+      />
 
       {/* Paginated Repositories Section */}
       <section className="rounded-lg border border-merit-border bg-merit-surface p-5 shadow-soft">

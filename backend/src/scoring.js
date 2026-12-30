@@ -474,6 +474,45 @@ export function buildDashboardAggregates(developers, windowDays = 90) {
       }
     : null;
 
+  const byConsistency = [...developers].sort(
+    (a, b) => b.metrics.consistency - a.metrics.consistency || b.score - a.score,
+  );
+  const mostConsistentDeveloper = byConsistency[0]
+    ? {
+        displayName: byConsistency[0].displayName,
+        username: byConsistency[0].username,
+        avatarUrl: byConsistency[0].profile?.avatarUrl || null,
+        consistency: byConsistency[0].metrics.consistency,
+        longestStreak: byConsistency[0].streaks?.longest || 0,
+      }
+    : null;
+
+  const byActiveDays = [...developers].sort(
+    (a, b) => b.metrics.activeDays - a.metrics.activeDays || b.metrics.commits - a.metrics.commits,
+  );
+  const mostActiveDeveloper = byActiveDays[0]
+    ? {
+        displayName: byActiveDays[0].displayName,
+        username: byActiveDays[0].username,
+        avatarUrl: byActiveDays[0].profile?.avatarUrl || null,
+        activeDays: byActiveDays[0].metrics.activeDays,
+        commits: byActiveDays[0].metrics.commits,
+      }
+    : null;
+
+  // Combined recent public GitHub activity timeline across all developers
+  const recentActivity = developers
+    .flatMap((dev) =>
+      (dev.recentActivity || []).map((ev) => ({
+        ...ev,
+        developerName: dev.displayName,
+        developerUsername: dev.username,
+        developerAvatar: dev.profile?.avatarUrl || null,
+      })),
+    )
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    .slice(0, 15);
+
   // Daily cohort series
   const byDate = new Map();
   for (const dev of developers) {
@@ -571,6 +610,8 @@ export function buildDashboardAggregates(developers, windowDays = 90) {
     registeredCount: count,
     topDeveloper,
     topCommitDeveloper,
+    mostConsistentDeveloper,
+    mostActiveDeveloper,
     totalCommits,
     totalContributions,
     totalYearlyContributions,
@@ -588,6 +629,7 @@ export function buildDashboardAggregates(developers, windowDays = 90) {
     monthlySeries,
     languages,
     recentRepositories,
+    recentActivity,
     weights: SCORING_WEIGHTS,
   };
 }

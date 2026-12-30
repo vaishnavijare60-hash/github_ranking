@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import {
   Bar,
   BarChart,
@@ -10,7 +11,8 @@ import {
   YAxis,
 } from 'recharts';
 import { Clock } from 'lucide-react';
-import type { DeveloperRecord, HistorySnapshot } from '../types';
+import { fetchHistory } from '../api';
+import type { DeveloperRecord, HistoryResponse, HistorySnapshot } from '../types';
 import { formatShortDate, getLanguageColor, pluralize } from '../utils';
 
 interface DeveloperOverviewProps {
@@ -32,6 +34,25 @@ export function DeveloperOverview({
   isDark,
   onSelectDeveloper,
 }: DeveloperOverviewProps) {
+  const [historyMeta, setHistoryMeta] = useState<HistoryResponse | null>(null);
+  const [historyWindow, setHistoryWindow] = useState<'7d' | '30d' | '90d'>('7d');
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchHistory()
+      .then((res) => {
+        if (!cancelled) setHistoryMeta(res);
+      })
+      .catch(() => {
+        // non-critical
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [history.length]);
+
+  const activePeriod = historyMeta?.periods?.[historyWindow];
+
   const accentColor = isDark ? '#7A86C8' : '#5965A8';
   const slateColor = isDark ? '#64748B' : '#94A3B8';
   const gridColor = isDark ? '#242934' : '#ECEEF3';
@@ -270,16 +291,43 @@ export function DeveloperOverview({
         )}
 
         {hasMultipleSnapshots && (
-          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-merit-border pt-3 text-[11.5px] text-merit-muted">
-            {developers.map((dev, idx) => (
-              <span key={dev.username} className="inline-flex items-center gap-1.5">
-                <span
-                  className="h-2 w-2 rounded-full"
-                  style={{ backgroundColor: lineColors[idx % lineColors.length] }}
-                />
-                {dev.displayName}
-              </span>
-            ))}
+          <div className="mt-3 space-y-2.5 border-t border-merit-border pt-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11.5px] text-merit-muted">
+                {developers.map((dev, idx) => (
+                  <span key={dev.username} className="inline-flex items-center gap-1.5">
+                    <span
+                      className="h-2 w-2 rounded-full"
+                      style={{ backgroundColor: lineColors[idx % lineColors.length] }}
+                    />
+                    {dev.displayName}
+                  </span>
+                ))}
+              </div>
+              <div className="inline-flex rounded border border-merit-border bg-merit-bg p-0.5 text-[11px]">
+                {(['7d', '30d', '90d'] as const).map((win) => (
+                  <button
+                    key={win}
+                    type="button"
+                    onClick={() => setHistoryWindow(win)}
+                    className={`rounded px-2 py-0.5 font-medium ${
+                      historyWindow === win
+                        ? 'bg-merit-surface text-merit-text shadow-soft'
+                        : 'text-merit-subtle hover:text-merit-text'
+                    }`}
+                  >
+                    {win}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {activePeriod && (
+              <p className="text-[11px] text-merit-subtle tabular-nums">
+                {activePeriod.available
+                  ? `${historyWindow} rank change window tracked across ${historyMeta?.count || history.length} snapshots.`
+                  : activePeriod.reason}
+              </p>
+            )}
           </div>
         )}
       </div>

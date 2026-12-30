@@ -592,6 +592,7 @@ async function fetchDeveloperREST(dev, { token, windowDays, cachedRecord = null,
   let eventIssues = 0;
   let verifiedPushCommits = 0;
   let omittedPushPayloads = 0;
+  const recentActivity = [];
 
   for (const ev of events) {
     if (!ev?.created_at) continue;
@@ -599,9 +600,12 @@ async function fetchDeveloperREST(dev, { token, windowDays, cachedRecord = null,
     if (!windowSet.has(dateKey)) continue;
 
     const bucket = eventDailyMap.get(dateKey);
-    if (ev.repo?.name) {
-      touchedRepos.add(ev.repo.name);
+    const repoName = ev.repo?.name || null;
+    if (repoName) {
+      touchedRepos.add(repoName);
     }
+
+    const repoUrl = repoName ? `https://github.com/${repoName}` : null;
 
     if (ev.type === 'PushEvent') {
       const payloadSize = Number(ev.payload?.size);
@@ -610,32 +614,77 @@ async function fetchDeveloperREST(dev, { token, windowDays, cachedRecord = null,
         Number.isFinite(payloadSize) && payloadSize > 0 ? payloadSize : 0,
         commitsLen,
       );
+      const branch = typeof ev.payload?.ref === 'string'
+        ? ev.payload.ref.replace(/^refs\/heads\//, '')
+        : null;
+
       if (realPushCount > 0) {
         verifiedPushCommits += realPushCount;
         bucket.commits += realPushCount;
         bucket.count += realPushCount;
       } else {
-        // GitHub's REST Events API omits payload.commits and payload.size on PushEvents.
-        // Do NOT fake 1 commit per push when the contribution calendar is available!
         omittedPushPayloads += 1;
         bucket.count += 1;
       }
+
+      if (recentActivity.length < 30) {
+        recentActivity.push({
+          id: String(ev.id || `${ev.type}-${ev.created_at}`),
+          type: 'commit',
+          eventType: ev.type,
+          title:
+            realPushCount > 0
+              ? `Pushed ${realPushCount} commit${realPushCount === 1 ? '' : 's'}${branch ? ` to ${branch}` : ''}`
+              : `Pushed changes${branch ? ` to ${branch}` : ''} (commit count omitted by GitHub API)`,
+          repoName,
+          repoUrl,
+          createdAt: ev.created_at,
+          date: dateKey,
+        });
+      }
     } else if (ev.type === 'PullRequestEvent') {
-      const action = ev.payload?.action;
-      if (action === 'opened' || action === 'reopened' || !action) {
+      const action = ev.payload?.action || 'updated';
+      const merged = action === 'closed' && Boolean(ev.payload?.pull_request?.merged);
+      const prTitle = ev.payload?.pull_request?.title || null;
+      if (action === 'opened' || action === 'reopened' || !ev.payload?.action) {
         eventPRs += 1;
         bucket.pullRequests += 1;
-      } else if (action === 'closed' && ev.payload?.pull_request?.merged) {
+      } else if (merged) {
         eventMergedPRs += 1;
       }
       bucket.count += 1;
+      if (recentActivity.length < 30) {
+        recentActivity.push({
+          id: String(ev.id || `${ev.type}-${ev.created_at}`),
+          type: 'pr',
+          eventType: ev.type,
+          title: `${merged ? 'Merged' : action.charAt(0).toUpperCase() + action.slice(1)} pull request${prTitle ? `: ${prTitle}` : ''}`,
+          repoName,
+          repoUrl: ev.payload?.pull_request?.html_url || repoUrl,
+          createdAt: ev.created_at,
+          date: dateKey,
+        });
+      }
     } else if (ev.type === 'IssuesEvent') {
-      const action = ev.payload?.action;
-      if (action === 'opened' || action === 'reopened' || !action) {
+      const action = ev.payload?.action || 'updated';
+      const issueTitle = ev.payload?.issue?.title || null;
+      if (action === 'opened' || action === 'reopened' || !ev.payload?.action) {
         eventIssues += 1;
         bucket.issues += 1;
       }
       bucket.count += 1;
+      if (recentActivity.length < 30) {
+        recentActivity.push({
+          id: String(ev.id || `${ev.type}-${ev.created_at}`),
+          type: 'issue',
+          eventType: ev.type,
+          title: `${action.charAt(0).toUpperCase() + action.slice(1)} issue${issueTitle ? `: ${issueTitle}` : ''}`,
+          repoName,
+          repoUrl: ev.payload?.issue?.html_url || repoUrl,
+          createdAt: ev.created_at,
+          date: dateKey,
+        });
+      }
     } else if (
       ev.type === 'CreateEvent' ||
       ev.type === 'PullRequestReviewEvent' ||
@@ -644,6 +693,29 @@ async function fetchDeveloperREST(dev, { token, windowDays, cachedRecord = null,
       ev.type === 'CommitCommentEvent'
     ) {
       bucket.count += 1;
+      if (recentActivity.length < 30) {
+        const refType = ev.payload?.ref_type;
+        const summary =
+          ev.type === 'CreateEvent'
+            ? `Created ${refType || 'resource'}${ev.payload?.ref ? ` ${ev.payload.ref}` : ''}`
+            : ev.type === 'ReleaseEvent'
+              ? `Published release${ev.payload?.release?.tag_name ? ` ${ev.payload.release.tag_name}` : ''}`
+              : ev.type === 'PullRequestReviewEvent'
+                ? 'Reviewed pull request'
+                : ev.type === 'IssueCommentEvent'
+                  ? 'Commented on issue/PR'
+                  : 'Commented on commit';
+        recentActivity.push({
+          id: String(ev.id || `${ev.type}-${ev.created_at}`),
+          type: 'repo',
+          eventType: ev.type,
+          title: summary,
+          repoName,
+          repoUrl,
+          createdAt: ev.created_at,
+          date: dateKey,
+        });
+      }
     }
   }
 
@@ -809,6 +881,7 @@ async function fetchDeveloperREST(dev, { token, windowDays, cachedRecord = null,
         : dailyActivity,
       lifetimeCalendar,
       baseWindowDays: windowDays,
+      recentActivity: usedCachedMetadata ? (cachedRecord?.recentActivity || []) : recentActivity,
       windowStart: windowDates[0],
       windowEnd: windowDates[windowDates.length - 1],
       recentEventsCount: usedCachedMetadata ? (cachedRecord?.recentEventsCount || 0) : events.length,

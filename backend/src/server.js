@@ -70,10 +70,19 @@ function buildWindowedPayload(basePayload, requestedWindow) {
   );
 
   if (requestedWindow === baseWindow || !hasFullCalendar) {
+    const ranked = rankDevelopers(basePayload.developers, {});
+    const enrichedSummary = buildDashboardAggregates(ranked, baseWindow);
     return {
       ...basePayload,
       activeWindowDays: baseWindow,
       supportsTimeFilters: hasFullCalendar,
+      summary: {
+        ...basePayload.summary,
+        mostConsistentDeveloper: enrichedSummary.mostConsistentDeveloper,
+        mostActiveDeveloper: enrichedSummary.mostActiveDeveloper,
+        recentActivity: enrichedSummary.recentActivity,
+      },
+      developers: basePayload.developers,
       formula: SCORING_METADATA,
     };
   }
@@ -231,13 +240,146 @@ app.get('/api/developers/:username', async (req, res, next) => {
   }
 });
 
+app.get('/api/repositories', async (req, res, next) => {
+  try {
+    const basePayload = await getCachedPayload();
+    const ownerFilter = typeof req.query.owner === 'string' ? req.query.owner.trim().toLowerCase() : '';
+    const langFilter = typeof req.query.language === 'string' ? req.query.language.trim().toLowerCase() : '';
+    const search = typeof req.query.search === 'string' ? req.query.search.trim().toLowerCase() : '';
+    const sortKey = typeof req.query.sort === 'string' ? req.query.sort : 'updated';
+    const page = Math.max(1, Number(req.query.page) || 1);
+    const limit = Math.min(100, Math.max(1, Number(req.query.limit) || 12));
+
+    const allRepos = basePayload.developers.flatMap((dev) =>
+      (dev.repoStats?.repositories || dev.repoStats?.topRepositories || []).map((repo) => ({
+        ...repo,
+        ownerName: dev.displayName,
+        ownerUsername: dev.username,
+        ownerAvatar: dev.profile?.avatarUrl || null,
+      })),
+    );
+
+    const languages = Array.from(
+      new Set(allRepos.map((r) => r.language).filter(Boolean)),
+    ).sort((a, b) => a.localeCompare(b));
+
+    let filtered = allRepos;
+    if (ownerFilter && ownerFilter !== 'all') {
+      filtered = filtered.filter((r) => r.ownerUsername.toLowerCase() === ownerFilter);
+    }
+    if (langFilter && langFilter !== 'all') {
+      filtered = filtered.filter((r) => (r.language || '').toLowerCase() === langFilter);
+    }
+    if (search) {
+      filtered = filtered.filter(
+        (r) =>
+          r.name.toLowerCase().includes(search) ||
+          (r.description || '').toLowerCase().includes(search) ||
+          (r.language || '').toLowerCase().includes(search) ||
+          r.ownerUsername.toLowerCase().includes(search),
+      );
+    }
+
+    filtered.sort((a, b) => {
+      switch (sortKey) {
+        case 'stars':
+          return b.stars - a.stars || b.forks - a.forks;
+        case 'forks':
+          return b.forks - a.forks || b.stars - a.stars;
+        case 'name':
+          return a.name.localeCompare(b.name);
+        case 'updated':
+        default:
+          return new Date(b.pushedAt || 0).getTime() - new Date(a.pushedAt || 0).getTime();
+      }
+    });
+
+    const total = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(total / limit));
+    const safePage = Math.min(page, totalPages);
+    const items = filtered.slice((safePage - 1) * limit, safePage * limit);
+
+    res.setHeader('Cache-Control', 'private, max-age=15');
+    res.json({
+      items,
+      total,
+      totalAll: allRepos.length,
+      page: safePage,
+      limit,
+      totalPages,
+      languages,
+      owners: basePayload.developers.map((d) => ({
+        displayName: d.displayName,
+        username: d.username,
+      })),
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
 app.get('/api/history', async (_req, res, next) => {
   try {
     const history = await loadHistory();
+    const earliestTime = history.length > 0 ? new Date(history[0].timestamp).getTime() : null;
+    const latestTime = history.length > 0 ? new Date(history[history.length - 1].timestamp).getTime() : null;
+    const spanDays =
+      earliestTime && latestTime ? Math.round(((latestTime - earliestTime) / 86400000) * 10) / 10 : 0;
+
+    const computePeriodDeltas = (days) => {
+      if (history.length < 2 || !latestTime) {
+        return { available: false, reason: 'Need at least 2 sync snapshots.', deltas: [] };
+      }
+      const minRequiredDays = days === 7 ? 1 : days === 30 ? 7 : 30;
+      if (spanDays < minRequiredDays) {
+        return {
+          available: false,
+          reason: `Insufficient history for ${days}-day comparison (${spanDays}d recorded across ${history.length} snapshots).`,
+          deltas: [],
+        };
+      }
+      const cutoff = latestTime - days * 86400000;
+      const baseline = history.find((s) => new Date(s.timestamp).getTime() >= cutoff);
+      const latest = history[history.length - 1];
+      if (!baseline || baseline === latest) {
+        return {
+          available: false,
+          reason: `Insufficient history for ${days}-day span (${spanDays}d recorded across ${history.length} snapshots).`,
+          deltas: [],
+        };
+      }
+      const baseMap = new Map((baseline.entries || []).map((e) => [e.username.toLowerCase(), e]));
+      const deltas = (latest.entries || []).map((curr) => {
+        const prev = baseMap.get(curr.username.toLowerCase());
+        return {
+          username: curr.username,
+          displayName: curr.displayName,
+          currentRank: curr.rank,
+          previousRank: prev ? prev.rank : null,
+          rankDelta: prev ? prev.rank - curr.rank : null,
+          currentScore: curr.score,
+          previousScore: prev ? prev.score : null,
+          scoreDelta: prev ? Math.round((curr.score - prev.score) * 10) / 10 : null,
+        };
+      });
+      return {
+        available: true,
+        from: baseline.timestamp,
+        to: latest.timestamp,
+        deltas,
+      };
+    };
+
     res.setHeader('Cache-Control', 'private, max-age=15');
     res.json({
       snapshots: history,
       count: history.length,
+      spanDays,
+      periods: {
+        '7d': computePeriodDeltas(7),
+        '30d': computePeriodDeltas(30),
+        '90d': computePeriodDeltas(90),
+      },
     });
   } catch (err) {
     next(err);

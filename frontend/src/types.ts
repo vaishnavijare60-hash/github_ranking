@@ -54,6 +54,59 @@ export interface MonthlySeriesPoint {
   activeDays: number;
 }
 
+export interface ActivityEventItem {
+  id: string;
+  type: 'commit' | 'pr' | 'issue' | 'repo';
+  eventType: string;
+  title: string;
+  repoName: string | null;
+  repoUrl: string | null;
+  createdAt: string;
+  date: string;
+  developerName?: string;
+  developerUsername?: string;
+  developerAvatar?: string | null;
+}
+
+export interface RepositoryExplorerResponse {
+  items: RecentRepoItem[];
+  total: number;
+  totalAll: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  languages: string[];
+  owners: Array<{ displayName: string; username: string }>;
+}
+
+export interface HistoryPeriodDelta {
+  available: boolean;
+  reason?: string;
+  from?: string;
+  to?: string;
+  deltas: Array<{
+    username: string;
+    displayName: string;
+    currentRank: number;
+    previousRank: number | null;
+    rankDelta: number | null;
+    currentScore: number;
+    previousScore: number | null;
+    scoreDelta: number | null;
+  }>;
+}
+
+export interface HistoryResponse {
+  snapshots: HistorySnapshot[];
+  count: number;
+  spanDays: number;
+  periods: {
+    '7d': HistoryPeriodDelta;
+    '30d': HistoryPeriodDelta;
+    '90d': HistoryPeriodDelta;
+  };
+}
+
 export interface CommitPeriodStat {
   commits: number;
   contributions: number;
@@ -134,6 +187,7 @@ export interface DeveloperRecord {
   yearlyCalendar?: DailyActivityPoint[];
   monthlyActivity?: MonthlySeriesPoint[];
   commitPeriods?: CommitPeriods;
+  recentActivity?: ActivityEventItem[];
   recentEventsCount: number;
   fetchedAt: string;
   warnings: string[];
@@ -193,6 +247,20 @@ export interface DashboardSummary {
     commits: number;
     yearlyContributions: number;
   } | null;
+  mostConsistentDeveloper?: {
+    displayName: string;
+    username: string;
+    avatarUrl: string | null;
+    consistency: number;
+    longestStreak: number;
+  } | null;
+  mostActiveDeveloper?: {
+    displayName: string;
+    username: string;
+    avatarUrl: string | null;
+    activeDays: number;
+    commits: number;
+  } | null;
   totalCommits: number;
   totalContributions?: number;
   totalYearlyContributions?: number;
@@ -210,6 +278,7 @@ export interface DashboardSummary {
   monthlySeries?: MonthlySeriesPoint[];
   languages: Array<{ name: string; count: number }>;
   recentRepositories?: RecentRepoItem[];
+  recentActivity?: ActivityEventItem[];
   weights: Record<string, number>;
 }
 
@@ -263,7 +332,13 @@ export interface DeveloperDetailResponse {
   windowDays: number;
 }
 
-export type NavTab = 'overview' | 'leaderboard' | 'developers' | 'methodology';
+export type NavTab =
+  | 'overview'
+  | 'leaderboard'
+  | 'developers'
+  | 'repositories'
+  | 'compare'
+  | 'methodology';
 export type SortField =
   | 'rank'
   | 'name'
