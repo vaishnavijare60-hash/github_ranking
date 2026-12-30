@@ -1,0 +1,80 @@
+[
+  {
+    "timestamp": "2026-12-30T10:40:19.525Z",
+    "date": "2026-12-30",
+    "entries": [
+      {
+        "username": "ShreeshantXD",
+        "displayName": "Shreeshant",
+        "rank": 1,
+        "score": 65.4,
+        "commits": 58,
+        "consistency": 38,
+        "activeDays": 9,
+        "repositoryContributions": 3,
+        "pullRequests": 5,
+        "issues": 0
+      },
+      {
+        "username": "FreakyAdy",
+        "displayName": "Aditya",
+        "rank": 2,
+        "score": 46.6,
+        "commits": 7,
+        "consistency": 25.4,
+        "activeDays": 4,
+        "repositoryContributions": 12,
+        "pullRequests": 7,
+        "issues": 2
+      },
+      {
+        "username": "krushnasaruk",
+        "displayName": "Krushna",
+        "rank": 3,
+        "score": 25.4,
+        "commits": 1,
+        "consistency": 31.3,
+        "activeDays": 4,
+        "repositoryContributions": 6,
+        "pullRequests": 2,
+        "issues": 0
+      },
+      {
+        "username": "SwanandD1929",
+        "displayName": "Swanand",
+        "rank": 4,
+        "score": 11.8,
+        "commits": 3,
+        "consistency": 14.4,
+        "activeDays": 1,
+        "repositoryContributions": 4,
+        "pullRequests": 0,
+        "issues": 0
+      },
+      {
+        "username": "prajwal782007",
+        "displayName": "Prajwal",
+        "rank": 5,
+        "score": 6.3,
+        "commits": 0,
+        "consistency": 0,
+        "activeDays": 0,
+        "repositoryContributions": 5,
+        "pullRequests": 0,
+        "issues": 0
+      },
+      {
+        "username": "Nissim067",
+        "displayName": "Nissim",
+        "rank": 6,
+        "score": 0,
+        "commits": 0,
+        "consistency": 0,
+        "activeDays": 0,
+        "repositoryContributions": 0,
+        "pullRequests": 0,
+        "issues": 0
+      }
+    ]
+  }
+]

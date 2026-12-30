@@ -1,0 +1,21 @@
+{
+  "name": "meritx-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MERITX developer analytics and GitHub ranking API",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "sync": "node src/run-sync.js",
+    "test": "node --test test/scoring.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
