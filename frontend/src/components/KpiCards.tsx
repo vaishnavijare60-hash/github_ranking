@@ -81,10 +81,12 @@ export const KpiCards = memo(function KpiCards({
         </div>
       </div>
 
-      {/* 3. Total Commits */}
+      {/* 3. Total Commits (All 6 developers combined) */}
       <div className="flex flex-col justify-between rounded-lg border border-merit-border bg-merit-surface p-4 shadow-soft">
-        <div className="flex items-center justify-between">
-          <span className="text-[12.5px] font-medium text-merit-muted">Total commits</span>
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[12.5px] font-medium text-merit-muted">
+            Team commits
+          </span>
           <GitCommitHorizontal className="h-4 w-4 text-merit-slate" aria-hidden="true" />
         </div>
         <div className="mt-3">
@@ -92,10 +94,7 @@ export const KpiCards = memo(function KpiCards({
             {formatNumber(summary.totalCommits)}
           </p>
           <p className="mt-1 text-[12px] text-merit-subtle tabular-nums">
-            {windowLabel}
-            {summary.totalYearlyContributions && summary.windowDays < 365
-              ? ` · ${formatNumber(summary.totalYearlyContributions)} in 12m`
-              : ''}
+            All {summary.registeredCount} devs combined · {windowLabel}
           </p>
         </div>
       </div>
@@ -111,7 +110,7 @@ export const KpiCards = memo(function KpiCards({
             {formatNumber(summary.totalPublicRepos)}
           </p>
           <p className="mt-1 text-[12px] text-merit-subtle tabular-nums">
-            {formatNumber(summary.totalActiveRepos)} active in selected window
+            All {summary.registeredCount} devs · {formatNumber(summary.totalActiveRepos)} active in window
           </p>
         </div>
       </div>
@@ -127,7 +126,7 @@ export const KpiCards = memo(function KpiCards({
             {formatNumber(summary.totalStars)}
           </p>
           <p className="mt-1 text-[12px] text-merit-subtle tabular-nums">
-            {pluralize(summary.totalForks || 0, 'fork')} across owned repos
+            All {summary.registeredCount} devs · {pluralize(summary.totalForks || 0, 'fork')}
           </p>
         </div>
       </div>
