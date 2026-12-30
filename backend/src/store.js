@@ -2,6 +2,10 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { CONFIG } from './config.js';
 
+// In-memory fallback for read-only serverless environments (e.g., Vercel Functions)
+let memoryCache = null;
+let memoryHistory = null;
+
 async function ensureDir(dir) {
   await fs.mkdir(dir, { recursive: true });
 }
@@ -23,20 +27,31 @@ async function readJsonSafe(filePath, fallback) {
 }
 
 export async function loadCache() {
-  return readJsonSafe(CONFIG.cacheFile, null);
+  if (memoryCache) return memoryCache;
+  const fromDisk = await readJsonSafe(CONFIG.cacheFile, null);
+  if (fromDisk) memoryCache = fromDisk;
+  return fromDisk;
 }
 
 export async function saveCache(payload) {
-  await writeJsonAtomic(CONFIG.cacheFile, payload);
+  memoryCache = payload;
+  try {
+    await writeJsonAtomic(CONFIG.cacheFile, payload);
+  } catch {
+    // Serverless filesystem may be read-only; keep updated payload in memory
+  }
 }
 
 export async function loadHistory() {
+  if (memoryHistory) return memoryHistory;
   const data = await readJsonSafe(CONFIG.historyFile, []);
-  return Array.isArray(data) ? data : [];
+  const list = Array.isArray(data) ? data : [];
+  memoryHistory = list;
+  return list;
 }
 
 export async function appendHistorySnapshot(rankedDevelopers, timestamp) {
-  const history = await loadHistory();
+  const history = [...(await loadHistory())];
 
   const snapshot = {
     timestamp,
@@ -55,7 +70,6 @@ export async function appendHistorySnapshot(rankedDevelopers, timestamp) {
     })),
   };
 
-  // Avoid duplicate back-to-back identical snapshots within 5 minutes
   const latest = history[history.length - 1];
   const latestTime = latest ? new Date(latest.timestamp).getTime() : 0;
   const currentTime = new Date(timestamp).getTime();
@@ -77,7 +91,12 @@ export async function appendHistorySnapshot(rankedDevelopers, timestamp) {
   }
 
   const trimmed = history.slice(-CONFIG.maxHistorySnapshots);
-  await writeJsonAtomic(CONFIG.historyFile, trimmed);
+  memoryHistory = trimmed;
+  try {
+    await writeJsonAtomic(CONFIG.historyFile, trimmed);
+  } catch {
+    // Serverless filesystem may be read-only; keep updated history in memory
+  }
   return trimmed;
 }
 
