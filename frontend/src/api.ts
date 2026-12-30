@@ -1,6 +1,15 @@
-import type { LeaderboardPayload } from './types';
+import type { DeveloperDetailResponse, LeaderboardPayload, TimeWindow } from './types';
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+const CACHE_TTL_MS = 30 * 1000;
+
+interface CacheEntry<T> {
+  data: T;
+  fetchedAt: number;
+}
+
+const responseCache = new Map<string, CacheEntry<unknown>>();
+const inFlightRequests = new Map<string, Promise<unknown>>();
 
 async function parseResponse<T>(res: Response): Promise<T> {
   if (!res.ok) {
@@ -16,9 +25,58 @@ async function parseResponse<T>(res: Response): Promise<T> {
   return res.json() as Promise<T>;
 }
 
-export async function fetchLeaderboard(): Promise<LeaderboardPayload> {
-  const res = await fetch(`${API_BASE}/api/leaderboard`);
-  return parseResponse<LeaderboardPayload>(res);
+async function cachedFetch<T>(key: string, url: string, force = false): Promise<T> {
+  if (!force) {
+    const existing = responseCache.get(key) as CacheEntry<T> | undefined;
+    if (existing && Date.now() - existing.fetchedAt < CACHE_TTL_MS) {
+      return existing.data;
+    }
+    const pending = inFlightRequests.get(key) as Promise<T> | undefined;
+    if (pending) {
+      return pending;
+    }
+  }
+
+  const request = fetch(url)
+    .then((res) => parseResponse<T>(res))
+    .then((data) => {
+      responseCache.set(key, { data, fetchedAt: Date.now() });
+      return data;
+    })
+    .finally(() => {
+      inFlightRequests.delete(key);
+    });
+
+  inFlightRequests.set(key, request);
+  return request;
+}
+
+export function clearApiCache(): void {
+  responseCache.clear();
+}
+
+export async function fetchLeaderboard(
+  windowDays: TimeWindow = 90,
+  force = false,
+): Promise<LeaderboardPayload> {
+  return cachedFetch<LeaderboardPayload>(
+    `leaderboard:${windowDays}`,
+    `${API_BASE}/api/leaderboard?window=${windowDays}`,
+    force,
+  );
+}
+
+export async function fetchDeveloperDetail(
+  username: string,
+  windowDays: TimeWindow = 90,
+  repoPage = 1,
+  repoLimit = 10,
+): Promise<DeveloperDetailResponse> {
+  const key = `dev:${username.toLowerCase()}:${windowDays}:${repoPage}:${repoLimit}`;
+  return cachedFetch<DeveloperDetailResponse>(
+    key,
+    `${API_BASE}/api/developers/${encodeURIComponent(username)}?window=${windowDays}&repoPage=${repoPage}&repoLimit=${repoLimit}`,
+  );
 }
 
 export async function syncLeaderboard(force = true): Promise<LeaderboardPayload> {
@@ -27,5 +85,11 @@ export async function syncLeaderboard(force = true): Promise<LeaderboardPayload>
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ force }),
   });
-  return parseResponse<LeaderboardPayload>(res);
+  const data = await parseResponse<LeaderboardPayload>(res);
+  clearApiCache();
+  responseCache.set(`leaderboard:${data.windowDays || 90}`, {
+    data,
+    fetchedAt: Date.now(),
+  });
+  return data;
 }

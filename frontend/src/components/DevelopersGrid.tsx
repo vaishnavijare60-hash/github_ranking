@@ -108,7 +108,7 @@ export function DevelopersGrid({ developers, onSelectDeveloper }: DevelopersGrid
                 onClick={() => onSelectDeveloper(dev)}
                 className="mt-4 inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-md border border-merit-border bg-merit-surface text-[12.5px] font-medium text-merit-text transition-colors hover:bg-merit-hover hover:text-merit-accent"
               >
-                Inspect score breakdown
+                View full profile
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </button>
             </div>

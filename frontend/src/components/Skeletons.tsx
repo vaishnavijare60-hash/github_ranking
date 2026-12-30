@@ -6,14 +6,14 @@ export function DashboardSkeleton() {
         <div className="h-4 w-96 max-w-full rounded bg-merit-elevated" />
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {[0, 1, 2, 3].map((i) => (
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+        {[0, 1, 2, 3, 4, 5].map((i) => (
           <div
             key={i}
-            className="h-[104px] rounded-lg border border-merit-border bg-merit-surface p-4"
+            className="h-[100px] rounded-lg border border-merit-border bg-merit-surface p-4"
           >
-            <div className="h-3.5 w-24 rounded bg-merit-elevated" />
-            <div className="mt-4 h-6 w-28 rounded bg-merit-elevated" />
+            <div className="h-3.5 w-28 rounded bg-merit-elevated" />
+            <div className="mt-4 h-6 w-24 rounded bg-merit-elevated" />
             <div className="mt-2 h-3 w-36 rounded bg-merit-elevated" />
           </div>
         ))}

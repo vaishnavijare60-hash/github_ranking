@@ -99,7 +99,7 @@ export function Header({
 
       {/* Mobile navigation strip */}
       <nav
-        className="flex items-center gap-1 overflow-x-auto border-t border-merit-border px-4 py-1.5 md:hidden"
+        className="flex items-center justify-between gap-1 overflow-x-auto border-t border-merit-border px-3 py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:hidden"
         aria-label="Mobile navigation"
       >
         {NAV_ITEMS.map((item) => {
@@ -109,7 +109,7 @@ export function Header({
               key={item.id}
               type="button"
               onClick={() => onTabChange(item.id)}
-              className={`shrink-0 rounded-md px-2.5 py-1 text-[12.5px] font-medium transition-colors ${
+              className={`shrink-0 rounded-md px-2 py-1 text-[12px] font-medium transition-colors ${
                 active
                   ? 'bg-merit-elevated text-merit-text'
                   : 'text-merit-muted hover:text-merit-text'

@@ -1,0 +1,170 @@
+import { memo, useMemo, useState } from 'react';
+import type { DailyActivityPoint } from '../types';
+import { formatShortDate, pluralize } from '../utils';
+
+interface ContributionHeatmapProps {
+  calendar: DailyActivityPoint[];
+}
+
+function getLevel(count: number, maxCount: number): 0 | 1 | 2 | 3 | 4 {
+  if (count <= 0) return 0;
+  if (maxCount <= 4) {
+    if (count === 1) return 1;
+    if (count === 2) return 2;
+    if (count === 3) return 3;
+    return 4;
+  }
+  const ratio = count / maxCount;
+  if (ratio <= 0.2) return 1;
+  if (ratio <= 0.45) return 2;
+  if (ratio <= 0.72) return 3;
+  return 4;
+}
+
+const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+export const ContributionHeatmap = memo(function ContributionHeatmap({
+  calendar,
+}: ContributionHeatmapProps) {
+  const [hovered, setHovered] = useState<{ date: string; count: number } | null>(null);
+
+  const { weeks, monthLabels, maxCount, total } = useMemo(() => {
+    if (!calendar || calendar.length === 0) {
+      return { weeks: [], monthLabels: [], maxCount: 0, total: 0 };
+    }
+
+    const sorted = [...calendar].sort((a, b) => a.date.localeCompare(b.date));
+    const maxVal = Math.max(0, ...sorted.map((d) => d.count));
+    const sum = sorted.reduce((s, d) => s + (Number(d.count) || 0), 0);
+
+    // Pad front to start on Sunday for a clean weekday-aligned grid
+    const firstDate = new Date(`${sorted[0].date}T00:00:00Z`);
+    const leadingEmpty = firstDate.getUTCDay();
+    const padded: Array<DailyActivityPoint | null> = Array.from({ length: leadingEmpty }, () => null);
+    for (const day of sorted) {
+      padded.push(day);
+    }
+
+    const groupedWeeks: Array<Array<DailyActivityPoint | null>> = [];
+    for (let i = 0; i < padded.length; i += 7) {
+      groupedWeeks.push(padded.slice(i, i + 7));
+    }
+
+    const labels: Array<{ weekIndex: number; label: string }> = [];
+    let lastMonth = -1;
+    groupedWeeks.forEach((week, idx) => {
+      const firstReal = week.find((c) => c !== null);
+      if (!firstReal) return;
+      const month = Number(firstReal.date.slice(5, 7)) - 1;
+      if (month !== lastMonth) {
+        if (idx - (labels[labels.length - 1]?.weekIndex ?? -99) >= 3) {
+          labels.push({ weekIndex: idx, label: MONTH_NAMES[month] });
+        }
+        lastMonth = month;
+      }
+    });
+
+    return { weeks: groupedWeeks, monthLabels: labels, maxCount: maxVal, total: sum };
+  }, [calendar]);
+
+  if (weeks.length === 0) {
+    return (
+      <div className="rounded-lg border border-dashed border-merit-border bg-merit-bg/50 px-4 py-8 text-center text-[13px] text-merit-subtle">
+        Contribution heatmap data is not yet available for this profile.
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-merit-subtle">
+        <span className="tabular-nums">
+          <strong className="font-semibold text-merit-text">{total.toLocaleString('en-US')}</strong>{' '}
+          contributions in the last 12 months
+        </span>
+        <span className="min-h-[18px] text-[12px] text-merit-muted tabular-nums">
+          {hovered ? (
+            <>
+              <strong className="font-medium text-merit-text">
+                {pluralize(hovered.count, 'contribution')}
+              </strong>{' '}
+              on {formatShortDate(hovered.date)}, {hovered.date.slice(0, 4)}
+            </>
+          ) : (
+            'Hover a square to inspect daily activity'
+          )}
+        </span>
+      </div>
+
+      <div className="overflow-x-auto pb-1">
+        <div className="inline-block min-w-max">
+          {/* Month labels row */}
+          <div className="relative mb-1.5 ml-7 h-4">
+            {monthLabels.map((m) => (
+              <span
+                key={`${m.label}-${m.weekIndex}`}
+                className="absolute top-0 text-[10.5px] text-merit-subtle"
+                style={{ left: `${m.weekIndex * 14}px` }}
+              >
+                {m.label}
+              </span>
+            ))}
+          </div>
+
+          <div className="flex items-start gap-1.5">
+            {/* Weekday labels */}
+            <div className="grid grid-rows-7 gap-[3px] pr-1 text-[10px] leading-[11px] text-merit-subtle">
+              <span className="h-[11px]" />
+              <span className="h-[11px]">Mon</span>
+              <span className="h-[11px]" />
+              <span className="h-[11px]">Wed</span>
+              <span className="h-[11px]" />
+              <span className="h-[11px]">Fri</span>
+              <span className="h-[11px]" />
+            </div>
+
+            {/* Heatmap grid */}
+            <div className="flex gap-[3px]">
+              {weeks.map((week, wIdx) => (
+                <div key={wIdx} className="grid grid-rows-7 gap-[3px]">
+                  {week.map((day, dIdx) => {
+                    if (!day) {
+                      return <div key={dIdx} className="h-[11px] w-[11px]" />;
+                    }
+                    const level = getLevel(day.count, maxCount);
+                    return (
+                      <button
+                        key={day.date}
+                        type="button"
+                        onMouseEnter={() => setHovered({ date: day.date, count: day.count })}
+                        onMouseLeave={() => setHovered(null)}
+                        onFocus={() => setHovered({ date: day.date, count: day.count })}
+                        onBlur={() => setHovered(null)}
+                        aria-label={`${day.count} contributions on ${day.date}`}
+                        className="h-[11px] w-[11px] rounded-[2px] border border-black/[0.04] transition-transform hover:scale-125 focus:outline-none focus-visible:ring-1 focus-visible:ring-merit-accent dark:border-white/[0.04]"
+                        style={{ backgroundColor: `var(--heat-${level})` }}
+                      />
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Legend */}
+      <div className="flex items-center justify-end gap-1.5 text-[11px] text-merit-subtle">
+        <span>Less</span>
+        {[0, 1, 2, 3, 4].map((lvl) => (
+          <span
+            key={lvl}
+            className="h-[10px] w-[10px] rounded-[2px] border border-black/[0.04] dark:border-white/[0.04]"
+            style={{ backgroundColor: `var(--heat-${lvl})` }}
+          />
+        ))}
+        <span>More</span>
+      </div>
+    </div>
+  );
+});

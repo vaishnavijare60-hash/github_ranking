@@ -6,6 +6,8 @@ import {
   computeStreaks,
   rankDevelopers,
   buildDashboardAggregates,
+  buildMonthlySeries,
+  sliceDeveloperToWindow,
   getWindowDates,
 } from '../src/scoring.js';
 
@@ -176,4 +178,39 @@ test('rankDevelopers tracks independent scoreRank and commitRank when they diver
   const summary = buildDashboardAggregates(ranked, 90);
   assert.equal(summary.topDeveloper.username, 'allrounder');
   assert.equal(summary.topCommitDeveloper.username, 'commitleader');
+});
+
+test('sliceDeveloperToWindow and buildMonthlySeries compute exact filtered windows', () => {
+  const dates = getWindowDates(90, new Date('2026-12-30T00:00:00Z'));
+  const yearlyCalendar = dates.map((date, idx) => ({
+    date,
+    count: idx >= 83 ? 2 : idx >= 60 ? 1 : 0, // 14 in last 7d, 37 in last 30d
+    commits: idx >= 83 ? 2 : idx >= 60 ? 1 : 0,
+    pullRequests: 0,
+    issues: 0,
+  }));
+
+  const dev = {
+    id: 'test',
+    displayName: 'Test',
+    username: 'testuser',
+    baseWindowDays: 90,
+    yearlyCalendar,
+    dailyActivity: yearlyCalendar,
+    repoStats: { ownedCount: 3, repositories: [] },
+    metrics: { commits: 37, totalContributions: 37, activeDays: 30, consistency: 50, repositoryContributions: 2, pullRequests: 0, mergedPullRequests: 0, issues: 0 },
+  };
+
+  const w7 = sliceDeveloperToWindow(dev, 7);
+  assert.equal(w7.metrics.totalContributions, 14);
+  assert.equal(w7.metrics.activeDays, 7);
+
+  const w30 = sliceDeveloperToWindow(dev, 30);
+  assert.equal(w30.metrics.totalContributions, 37);
+  assert.equal(w30.metrics.activeDays, 30);
+
+  const monthly = buildMonthlySeries(yearlyCalendar);
+  assert.ok(monthly.length >= 3);
+  const totalFromMonths = monthly.reduce((s, m) => s + m.total, 0);
+  assert.equal(totalFromMonths, 37);
 });

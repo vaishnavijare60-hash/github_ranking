@@ -129,8 +129,13 @@ export async function fetchContributionCalendar(username, windowDays = 90) {
     const windowContributions = daily.reduce((sum, d) => sum + d.count, 0);
     const windowActiveDays = daily.filter((d) => d.count > 0).length;
 
+    const yearlyCalendar = Array.from(byDate.entries())
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([date, count]) => ({ date, count }));
+
     return {
       daily,
+      yearlyCalendar,
       windowContributions,
       windowActiveDays,
       yearlyContributions,
@@ -217,7 +222,7 @@ function summarizeRepositories(repos, windowDays) {
     }
   }
 
-  const topRepositories = [...ownRepos]
+  const mappedRepos = [...ownRepos]
     .sort((a, b) => {
       const sa = a.stargazers_count ?? a.stargazerCount ?? 0;
       const sb = b.stargazers_count ?? b.stargazerCount ?? 0;
@@ -226,7 +231,6 @@ function summarizeRepositories(repos, windowDays) {
       const pb = new Date(b.pushed_at || b.pushedAt || 0).getTime();
       return pb - pa;
     })
-    .slice(0, 6)
     .map((repo) => ({
       name: repo.name,
       fullName: repo.full_name || repo.nameWithOwner || repo.name,
@@ -242,6 +246,7 @@ function summarizeRepositories(repos, windowDays) {
       isArchived: Boolean(repo.archived ?? repo.isArchived),
     }));
 
+  const topRepositories = mappedRepos.slice(0, 6);
   const sortedLanguages = Object.entries(languages).sort((a, b) => b[1] - a[1]);
 
   return {
@@ -253,6 +258,7 @@ function summarizeRepositories(repos, windowDays) {
     primaryLanguage: sortedLanguages[0]?.[0] || null,
     languages,
     topRepositories,
+    repositories: mappedRepos,
   };
 }
 
@@ -298,10 +304,14 @@ async function fetchDeveloperGraphQL(dev, { token, windowDays }) {
             totalContributions
             weeks {
               contributionDays {
+                date
                 contributionCount
               }
             }
           }
+        }
+        mergedPRs: pullRequests(states: MERGED) {
+          totalCount
         }
         contributionsCollection(from: $from, to: $to) {
           totalCommitContributions
@@ -375,6 +385,13 @@ async function fetchDeveloperGraphQL(dev, { token, windowDays }) {
   const yearlyDays = (user.yearlyCollection?.contributionCalendar?.weeks || []).flatMap(
     (w) => w.contributionDays || [],
   );
+  const yearlyCalendar = yearlyDays.map((d) => ({
+    date: d.date,
+    count: d.contributionCount || 0,
+    commits: d.contributionCount || 0,
+    pullRequests: 0,
+    issues: 0,
+  }));
   const yearlyContributions = user.yearlyCollection?.contributionCalendar?.totalContributions || 0;
   const yearlyActiveDays = yearlyDays.filter((d) => d.contributionCount > 0).length;
 
@@ -423,10 +440,13 @@ async function fetchDeveloperGraphQL(dev, { token, windowDays }) {
         activeDays,
         repositoryContributions,
         pullRequests: cc.totalPullRequestContributions || 0,
+        mergedPullRequests: user.mergedPRs?.totalCount || 0,
         issues: cc.totalIssueContributions || 0,
       },
       repoStats,
       dailyActivity,
+      yearlyCalendar,
+      baseWindowDays: windowDays,
       windowStart: windowDates[0],
       windowEnd: windowDates[windowDates.length - 1],
       recentEventsCount: cc.contributionCalendar?.totalContributions || 0,
@@ -498,6 +518,7 @@ async function fetchDeveloperREST(dev, { token, windowDays, cachedRecord = null,
   );
 
   let eventPRs = 0;
+  let eventMergedPRs = 0;
   let eventIssues = 0;
   let verifiedPushCommits = 0;
   let omittedPushPayloads = 0;
@@ -534,6 +555,8 @@ async function fetchDeveloperREST(dev, { token, windowDays, cachedRecord = null,
       if (action === 'opened' || action === 'reopened' || !action) {
         eventPRs += 1;
         bucket.pullRequests += 1;
+      } else if (action === 'closed' && ev.payload?.pull_request?.merged) {
+        eventMergedPRs += 1;
       }
       bucket.count += 1;
     } else if (ev.type === 'IssuesEvent') {
@@ -564,8 +587,11 @@ async function fetchDeveloperREST(dev, { token, windowDays, cachedRecord = null,
     }
   }
 
-  // Use Search API sparingly for PR counts if REST budget allows and not skipped
+  // Use Search API sparingly for PR & merged PR counts if REST budget allows and not skipped
   let totalPRs = usedCachedMetadata ? (cachedRecord?.metrics?.pullRequests ?? eventPRs) : eventPRs;
+  let totalMergedPRs = usedCachedMetadata
+    ? (cachedRecord?.metrics?.mergedPullRequests ?? eventMergedPRs)
+    : eventMergedPRs;
   let totalIssues = usedCachedMetadata ? (cachedRecord?.metrics?.issues ?? eventIssues) : eventIssues;
 
   if (!usedCachedMetadata && !skipSearch) {
@@ -580,6 +606,19 @@ async function fetchDeveloperREST(dev, { token, windowDays, cachedRecord = null,
     } catch (err) {
       if (err.status === 403 || err.status === 429) {
         warnings.push('Search API rate limit reached; using paginated event counts for PRs/issues.');
+      }
+    }
+    if (totalPRs > 0) {
+      try {
+        const mergedSearch = await fetchJson(
+          `${GITHUB_API_BASE}/search/issues?q=${encodeURIComponent(`author:${dev.username} is:pr is:merged created:>=${sinceDate}`)}&per_page=1`,
+          { headers },
+        );
+        if (typeof mergedSearch.data?.total_count === 'number') {
+          totalMergedPRs = Math.max(totalMergedPRs, mergedSearch.data.total_count);
+        }
+      } catch {
+        // Keep event-derived merged PR count on search limit
       }
     }
   }
@@ -673,10 +712,24 @@ async function fetchDeveloperREST(dev, { token, windowDays, cachedRecord = null,
         activeDays,
         repositoryContributions,
         pullRequests: totalPRs,
+        mergedPullRequests: Math.min(totalMergedPRs, totalPRs || totalMergedPRs),
         issues: totalIssues,
       },
       repoStats,
       dailyActivity,
+      yearlyCalendar: calendar?.yearlyCalendar
+        ? calendar.yearlyCalendar.map((day) => {
+            const evDay = eventDailyMap.get(day.date);
+            return {
+              date: day.date,
+              count: day.count,
+              commits: Math.max(0, day.count - (evDay?.pullRequests || 0) - (evDay?.issues || 0)),
+              pullRequests: evDay?.pullRequests || 0,
+              issues: evDay?.issues || 0,
+            };
+          })
+        : dailyActivity,
+      baseWindowDays: windowDays,
       windowStart: windowDates[0],
       windowEnd: windowDates[windowDates.length - 1],
       recentEventsCount: usedCachedMetadata ? (cachedRecord?.recentEventsCount || 0) : events.length,

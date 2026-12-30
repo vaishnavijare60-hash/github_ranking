@@ -22,6 +22,20 @@ export function formatShortDate(isoDate: string): string {
   return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 }
 
+export function formatMonthLabel(monthKey: string): string {
+  const parts = monthKey.split('-').map(Number);
+  if (parts.length !== 2) return monthKey;
+  const date = new Date(Date.UTC(parts[0], parts[1] - 1, 1));
+  return date.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
+}
+
+export function formatMonthYear(monthKey: string): string {
+  const parts = monthKey.split('-').map(Number);
+  if (parts.length !== 2) return monthKey;
+  const date = new Date(Date.UTC(parts[0], parts[1] - 1, 1));
+  return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+}
+
 export function formatTimestamp(iso: string | null | undefined): string {
   if (!iso) return 'Not yet synced';
   const date = new Date(iso);

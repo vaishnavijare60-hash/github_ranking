@@ -9,19 +9,32 @@ import {
   Search,
   SlidersHorizontal,
 } from 'lucide-react';
-import type { DeveloperRecord, SortField } from '../types';
+import type { DeveloperRecord, SortField, TimeWindow } from '../types';
 import { exportLeaderboardCsv, formatNumber, getRankStyle } from '../utils';
 
 interface LeaderboardTableProps {
   developers: DeveloperRecord[];
   onSelectDeveloper: (dev: DeveloperRecord) => void;
+  windowDays: TimeWindow;
+  onWindowChange: (w: TimeWindow) => void;
+  isFilteringWindow?: boolean;
   compact?: boolean;
   onViewAll?: () => void;
 }
 
+const WINDOW_OPTIONS: Array<{ value: TimeWindow; label: string }> = [
+  { value: 7, label: '7d' },
+  { value: 30, label: '30d' },
+  { value: 90, label: '90d' },
+  { value: 365, label: '12m' },
+];
+
 export function LeaderboardTable({
   developers,
   onSelectDeveloper,
+  windowDays,
+  onWindowChange,
+  isFilteringWindow = false,
   compact = false,
   onViewAll,
 }: LeaderboardTableProps) {
@@ -93,19 +106,45 @@ export function LeaderboardTable({
       aria-label="Developer leaderboard"
     >
       {/* Header bar */}
-      <div className="flex flex-col gap-3 border-b border-merit-border px-5 py-4 lg:flex-row lg:items-center lg:justify-between">
+      <div
+        className={`flex flex-col gap-3 border-b border-merit-border px-5 py-4 lg:flex-row lg:items-center lg:justify-between ${
+          isFilteringWindow ? 'opacity-75' : ''
+        }`}
+      >
         <div>
           <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-merit-text">
             {compact ? 'Developer leaderboard' : 'Full developer rankings'}
           </h2>
           <p className="mt-0.5 text-[12.5px] text-merit-subtle">
             {sortField === 'commits'
-              ? 'Ranked strictly by Total Commits (highest first). Select any row for full metrics.'
-              : 'Ranked by weighted MERITX Score (30/25/15/15/10/5%). Select any row to inspect the formula.'}
+              ? 'Ranked strictly by Total Commits (highest first). Click a developer for full profile.'
+              : 'Ranked by weighted MERITX Score (30/25/15/15/10/5%). Click a developer for full profile.'}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {/* Time window filter */}
+          <div
+            className="inline-flex rounded-md border border-merit-border bg-merit-bg p-0.5 text-[12px]"
+            role="group"
+            aria-label="Time window filter"
+          >
+            {WINDOW_OPTIONS.map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => onWindowChange(opt.value)}
+                className={`rounded px-2 py-1 font-medium transition-colors ${
+                  windowDays === opt.value
+                    ? 'bg-merit-surface text-merit-text shadow-soft'
+                    : 'text-merit-muted hover:text-merit-text'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
           {/* Dedicated ranking mode switcher: Overall Score vs Total Commits */}
           <div
             className="inline-flex rounded-md border border-merit-border bg-merit-bg p-0.5 text-[12px]"
@@ -193,7 +232,7 @@ export function LeaderboardTable({
       </div>
 
       {/* Table */}
-      <div className="overflow-x-auto">
+      <div className={`overflow-x-auto transition-opacity ${isFilteringWindow ? 'opacity-60' : ''}`}>
         <table className="w-full min-w-[700px] border-collapse text-left">
           <thead>
             <tr className="border-b border-merit-border bg-merit-bg/60 text-[11.5px] font-medium text-merit-subtle">

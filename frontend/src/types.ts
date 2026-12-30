@@ -1,3 +1,5 @@
+export type TimeWindow = 7 | 30 | 90 | 365;
+
 export interface ScoreFactor {
   key: 'commits' | 'consistency' | 'activeDays' | 'repositoryContributions' | 'pullRequests' | 'issues';
   label: string;
@@ -29,12 +31,27 @@ export interface RepositoryItem {
   isArchived: boolean;
 }
 
+export interface RecentRepoItem extends RepositoryItem {
+  ownerName: string;
+  ownerUsername: string;
+  ownerAvatar: string | null;
+}
+
 export interface DailyActivityPoint {
   date: string;
   count: number;
   commits: number;
   pullRequests: number;
   issues: number;
+}
+
+export interface MonthlySeriesPoint {
+  month: string;
+  total: number;
+  commits: number;
+  pullRequests: number;
+  issues: number;
+  activeDays: number;
 }
 
 export interface DeveloperRecord {
@@ -74,6 +91,7 @@ export interface DeveloperRecord {
     activeDays: number;
     repositoryContributions: number;
     pullRequests: number;
+    mergedPullRequests?: number;
     issues: number;
   };
   streaks: {
@@ -89,9 +107,12 @@ export interface DeveloperRecord {
     primaryLanguage: string | null;
     languages: Record<string, number>;
     topRepositories: RepositoryItem[];
+    repositories?: RepositoryItem[];
   };
   breakdown: ScoreFactor[];
   dailyActivity: DailyActivityPoint[];
+  yearlyCalendar?: DailyActivityPoint[];
+  monthlyActivity?: MonthlySeriesPoint[];
   recentEventsCount: number;
   fetchedAt: string;
   warnings: string[];
@@ -143,6 +164,7 @@ export interface DashboardSummary {
     avatarUrl: string | null;
     score: number;
     commits: number;
+    activeDays?: number;
   } | null;
   topCommitDeveloper?: {
     displayName: string;
@@ -154,15 +176,19 @@ export interface DashboardSummary {
   totalContributions?: number;
   totalYearlyContributions?: number;
   totalPullRequests: number;
+  totalMergedPullRequests?: number;
   totalIssues: number;
   totalActiveRepos: number;
   totalPublicRepos: number;
   totalStars: number;
+  totalForks?: number;
   averageScore: number;
   averageConsistency: number;
   dailySeries: AggregateSeriesPoint[];
   weeklySeries: WeeklySeriesPoint[];
+  monthlySeries?: MonthlySeriesPoint[];
   languages: Array<{ name: string; count: number }>;
+  recentRepositories?: RecentRepoItem[];
   weights: Record<string, number>;
 }
 
@@ -171,6 +197,8 @@ export interface LeaderboardPayload {
   dataMode: 'rest' | 'graphql';
   dataModeLabel: string;
   windowDays: number;
+  activeWindowDays?: number;
+  supportsTimeFilters?: boolean;
   freshCount: number;
   totalRegistered: number;
   partialFailure: boolean;
@@ -190,6 +218,28 @@ export interface LeaderboardPayload {
     freshCount?: number;
     errorCount?: number;
   };
+}
+
+export interface DeveloperDetailResponse {
+  developer: DeveloperRecord;
+  repositories: {
+    items: RepositoryItem[];
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
+  };
+  rankHistory: Array<{
+    timestamp: string;
+    date: string;
+    rank: number;
+    score: number;
+    commits: number;
+  }>;
+  lastSynced: string;
+  dataMode: 'rest' | 'graphql';
+  dataModeLabel: string;
+  windowDays: number;
 }
 
 export type NavTab = 'overview' | 'leaderboard' | 'developers' | 'methodology';
