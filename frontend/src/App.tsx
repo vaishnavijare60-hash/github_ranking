@@ -8,6 +8,8 @@ import { PodiumLeaderboard } from './components/PodiumLeaderboard';
 import { LeaderboardTable } from './components/LeaderboardTable';
 import { DashboardSkeleton } from './components/Skeletons';
 import { NaviCursor } from './components/NaviCursor';
+import { VisitorPrompt } from './components/VisitorPrompt';
+import { loadVisitorIdentity, saveVisitorIdentity, type VisitorIdentity } from './visitor';
 import { exportCohortPdfReport } from './pdfReport';
 import { formatTimestamp } from './utils';
 
@@ -74,6 +76,24 @@ export function App() {
   const [activeTab, setActiveTab] = useState<NavTab>(initialRoute.tab);
   const [profileUsername, setProfileUsername] = useState<string | null>(initialRoute.profileUsername);
   const [windowDays, setWindowDays] = useState<TimeWindow>(90);
+
+  const [visitor, setVisitor] = useState<VisitorIdentity>(() => loadVisitorIdentity());
+  const [showVisitorPrompt, setShowVisitorPrompt] = useState<boolean>(() => !loadVisitorIdentity().hasChosen);
+
+  const handleSaveVisitor = useCallback((next: VisitorIdentity) => {
+    saveVisitorIdentity(next);
+    setVisitor(next);
+    setShowVisitorPrompt(false);
+  }, []);
+
+  const handleDismissVisitorPrompt = useCallback(() => {
+    setVisitor((prev) => {
+      const updated: VisitorIdentity = { ...prev, hasChosen: true };
+      saveVisitorIdentity(updated);
+      return updated;
+    });
+    setShowVisitorPrompt(false);
+  }, []);
 
   // Default to bold dark navy theme matching the reference streetwear aesthetic
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
@@ -218,7 +238,11 @@ export function App() {
 
   return (
     <div className="min-h-screen overflow-x-clip bg-merit-bg text-merit-text transition-colors duration-150">
-      <NaviCursor label="Navi" color="#FF2E7E" />
+      <NaviCursor
+        label={visitor.name}
+        color={visitor.color}
+        textColor={visitor.textColor}
+      />
       <Header
         activeTab={activeTab}
         onTabChange={handleTabChange}
@@ -229,6 +253,8 @@ export function App() {
         onSync={handleSync}
         developers={payload?.developers}
         onSelectDeveloper={handleOpenByUsername}
+        visitor={visitor}
+        onEditVisitor={() => setShowVisitorPrompt(true)}
       />
 
       <main className="mx-auto max-w-[1260px] px-4 py-6 sm:px-6 sm:py-7">
@@ -393,6 +419,14 @@ export function App() {
           </p>
         </div>
       </footer>
+
+      {showVisitorPrompt && (
+        <VisitorPrompt
+          visitor={visitor}
+          onSave={handleSaveVisitor}
+          onClose={handleDismissVisitorPrompt}
+        />
+      )}
     </div>
   );
 }

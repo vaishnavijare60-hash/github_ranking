@@ -1,20 +1,20 @@
 import { useEffect, useRef } from 'react';
 
 interface NaviCursorProps {
-  label?: string;
-  color?: string;
+  label: string;
+  color: string;
+  textColor?: string;
 }
 
 const INPUT_SELECTOR = 'input, textarea, select, [contenteditable="true"]';
 
 /**
- * Original, zero-dependency spring-animated custom cursor for MERITX.
- * Uses direct DOM transforms inside requestAnimationFrame for zero React
- * re-renders per frame, direction-aware tilt, a subtle trailing dot, and
- * edge-aware pill flipping. Automatically disabled on touch devices and
- * restores native text cursor inside form controls.
+ * Dynamic spring-animated custom cursor for MERITX.
+ * Displays the current visitor's actual name (or "Guest") in their assigned
+ * distinct cursor color using direct DOM transforms inside requestAnimationFrame
+ * for zero React re-renders per frame.
  */
-export function NaviCursor({ label = 'Navi', color = '#FF2E7E' }: NaviCursorProps) {
+export function NaviCursor({ label, color, textColor = '#FFFFFF' }: NaviCursorProps) {
   const arrowRef = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLDivElement>(null);
   const trailRef = useRef<HTMLDivElement>(null);
@@ -35,23 +35,19 @@ export function NaviCursor({ label = 'Navi', color = '#FF2E7E' }: NaviCursorProp
     let overInput = false;
     let isPressed = false;
 
-    // Target pointer coordinates
     let targetX = -100;
     let targetY = -100;
 
-    // Primary spring state (arrow tip)
     let x = -100;
     let y = -100;
     let vx = 0;
     let vy = 0;
 
-    // Secondary softer spring (subtle trailing dot)
     let tx = -100;
     let ty = -100;
     let tvx = 0;
     let tvy = 0;
 
-    // Smoothed tilt state (degrees)
     let tilt = 0;
     let labelTilt = 0;
 
@@ -104,7 +100,7 @@ export function NaviCursor({ label = 'Navi', color = '#FF2E7E' }: NaviCursorProp
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
 
-      // Primary damped spring (snappy yet silky)
+      // Primary spring
       const stiffness = 420;
       const damping = 32;
       const ax = (targetX - x) * stiffness - vx * damping;
@@ -114,7 +110,7 @@ export function NaviCursor({ label = 'Navi', color = '#FF2E7E' }: NaviCursorProp
       x += vx * dt;
       y += vy * dt;
 
-      // Secondary trailing spring (softer echo)
+      // Secondary trailing spring
       const tStiff = 165;
       const tDamp = 22;
       const tax = (targetX - tx) * tStiff - tvx * tDamp;
@@ -124,7 +120,7 @@ export function NaviCursor({ label = 'Navi', color = '#FF2E7E' }: NaviCursorProp
       tx += tvx * dt;
       ty += tvy * dt;
 
-      // Subtle direction-aware tilt derived from horizontal velocity
+      // Direction-aware tilt
       const targetTilt = Math.max(-18, Math.min(18, vx * 0.022));
       tilt += (targetTilt - tilt) * Math.min(1, dt * 14);
 
@@ -142,9 +138,10 @@ export function NaviCursor({ label = 'Navi', color = '#FF2E7E' }: NaviCursorProp
       }
 
       if (labelRef.current) {
-        const flipLeft = x + 92 > window.innerWidth;
+        const labelWidth = labelRef.current.offsetWidth || 64;
+        const flipLeft = x + labelWidth + 24 > window.innerWidth;
         const flipUp = y + 48 > window.innerHeight;
-        const offsetX = flipLeft ? -62 : 16;
+        const offsetX = flipLeft ? -(labelWidth + 6) : 16;
         const offsetY = flipUp ? -30 : 18;
         labelRef.current.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0) rotate(${labelTilt.toFixed(2)}deg)`;
       }
@@ -190,7 +187,7 @@ export function NaviCursor({ label = 'Navi', color = '#FF2E7E' }: NaviCursorProp
         }}
       />
 
-      {/* Primary pointer + floating pill name tag */}
+      {/* Primary pointer + dynamic floating visitor name pill */}
       <div
         ref={arrowRef}
         className="absolute left-0 top-0 opacity-0 transition-opacity duration-150 will-change-transform"
@@ -214,12 +211,13 @@ export function NaviCursor({ label = 'Navi', color = '#FF2E7E' }: NaviCursorProp
           </svg>
         </div>
 
-        {/* Floating pill-shaped "Navi" label */}
         <div
           ref={labelRef}
-          className="absolute left-0 top-0 select-none whitespace-nowrap rounded-full border border-white/25 px-2.5 py-[3px] text-[11px] font-bold tracking-[0.02em] text-white shadow-[0_4px_14px_rgba(255,46,126,0.38)] will-change-transform"
+          className="absolute left-0 top-0 select-none whitespace-nowrap rounded-full border border-white/25 px-2.5 py-[3px] text-[11px] font-bold tracking-[0.02em] will-change-transform"
           style={{
             backgroundColor: color,
+            color: textColor,
+            boxShadow: `0 4px 14px ${color}66`,
             transformOrigin: 'top left',
           }}
         >

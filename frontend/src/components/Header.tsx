@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Github, Moon, RefreshCw, Search, Sun } from 'lucide-react';
 import { Logo } from './Logo';
 import type { DeveloperRecord, NavTab } from '../types';
+import type { VisitorIdentity } from '../visitor';
 import { formatRelativeTime, formatTimestamp } from '../utils';
 
 interface HeaderProps {
@@ -14,6 +15,8 @@ interface HeaderProps {
   onSync: () => void;
   developers?: DeveloperRecord[];
   onSelectDeveloper?: (username: string) => void;
+  visitor?: VisitorIdentity;
+  onEditVisitor?: () => void;
 }
 
 const NAV_ITEMS: Array<{ id: NavTab; label: string }> = [
@@ -35,6 +38,8 @@ export function Header({
   onSync,
   developers = [],
   onSelectDeveloper,
+  visitor,
+  onEditVisitor,
 }: HeaderProps) {
   const [query, setQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
@@ -138,6 +143,21 @@ export function Header({
             >
               Synced {formatRelativeTime(lastSynced)}
             </span>
+          )}
+
+          {visitor && onEditVisitor && (
+            <button
+              type="button"
+              onClick={onEditVisitor}
+              title="Change your cursor name and color"
+              className="hidden h-9 items-center gap-1.5 whitespace-nowrap rounded-md border border-merit-border bg-merit-surface px-2.5 text-[12px] font-medium text-merit-text transition-colors hover:border-merit-accent/60 hover:bg-merit-hover sm:inline-flex"
+            >
+              <span
+                className="h-2.5 w-2.5 shrink-0 rounded-full"
+                style={{ backgroundColor: visitor.color }}
+              />
+              <span className="max-w-[90px] truncate">{visitor.name}</span>
+            </button>
           )}
 
           <button
