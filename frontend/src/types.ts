@@ -54,6 +54,26 @@ export interface MonthlySeriesPoint {
   activeDays: number;
 }
 
+export interface CommitPeriodStat {
+  commits: number;
+  contributions: number;
+  activeDays: number;
+  startDate: string;
+  endDate: string;
+  yearBreakdown?: Record<string, number>;
+}
+
+export interface CommitPeriods {
+  lifetime: CommitPeriodStat;
+  last12Months: CommitPeriodStat;
+  last90Days: CommitPeriodStat;
+  last30Days: CommitPeriodStat;
+  last7Days: CommitPeriodStat;
+  timezone: string;
+  dataSource: string;
+  lastSynced: string | null;
+}
+
 export interface DeveloperRecord {
   id: string;
   displayName: string;
@@ -113,6 +133,7 @@ export interface DeveloperRecord {
   dailyActivity: DailyActivityPoint[];
   yearlyCalendar?: DailyActivityPoint[];
   monthlyActivity?: MonthlySeriesPoint[];
+  commitPeriods?: CommitPeriods;
   recentEventsCount: number;
   fetchedAt: string;
   warnings: string[];

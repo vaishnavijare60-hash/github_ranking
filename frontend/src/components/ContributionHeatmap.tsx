@@ -80,7 +80,7 @@ export const ContributionHeatmap = memo(function ContributionHeatmap({
       <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-merit-subtle">
         <span className="tabular-nums">
           <strong className="font-semibold text-merit-text">{total.toLocaleString('en-US')}</strong>{' '}
-          contributions in the last 12 months
+          contributions in GitHub&apos;s trailing 52-week grid
         </span>
         <span className="min-h-[18px] text-[12px] text-merit-muted tabular-nums">
           {hovered ? (

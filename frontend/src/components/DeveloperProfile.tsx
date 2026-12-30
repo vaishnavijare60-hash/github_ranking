@@ -30,6 +30,7 @@ import {
   formatMonthYear,
   formatNumber,
   formatRelativeTime,
+  formatTimestamp,
   getLanguageColor,
   getRankStyle,
   pluralize,
@@ -329,6 +330,63 @@ export function DeveloperProfile({
           </div>
         ))}
       </section>
+
+      {/* Commit Statistics Breakdown — all 5 clearly labelled periods */}
+      {developer.commitPeriods && (
+        <section className="rounded-lg border border-merit-border bg-merit-surface p-5 shadow-soft">
+          <div className="mb-3.5 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-merit-text">
+                Commit statistics by period
+              </h2>
+              <p className="mt-0.5 text-[12px] text-merit-subtle">
+                Contributions authored by @{developer.username} across GitHub ({developer.commitPeriods.timezone}) — deduplicated by date across calendar years.
+              </p>
+            </div>
+            <span className="shrink-0 text-[11.5px] text-merit-subtle tabular-nums">
+              Synced {formatTimestamp(developer.commitPeriods.lastSynced || developer.fetchedAt)}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            {[
+              { label: 'Lifetime Commits', data: developer.commitPeriods.lifetime, windowVal: null },
+              { label: 'Last 12 Months', data: developer.commitPeriods.last12Months, windowVal: 365 as TimeWindow },
+              { label: 'Last 90 Days', data: developer.commitPeriods.last90Days, windowVal: 90 as TimeWindow },
+              { label: 'Last 30 Days', data: developer.commitPeriods.last30Days, windowVal: 30 as TimeWindow },
+              { label: 'Last 7 Days', data: developer.commitPeriods.last7Days, windowVal: 7 as TimeWindow },
+            ].map((item) => {
+              const isSelected = item.windowVal !== null && windowDays === item.windowVal;
+              return (
+                <div
+                  key={item.label}
+                  className={`rounded-lg border p-3.5 transition-colors ${
+                    isSelected
+                      ? 'border-merit-accent/50 bg-merit-accent-soft/40'
+                      : 'border-merit-border bg-merit-bg/50'
+                  }`}
+                >
+                  <p className="text-[11.5px] font-medium text-merit-muted">{item.label}</p>
+                  <p className="mt-1.5 text-[22px] font-semibold leading-none tracking-[-0.02em] text-merit-text tabular-nums">
+                    {formatNumber(item.data.commits)}
+                  </p>
+                  <p className="mt-2 text-[11px] text-merit-subtle tabular-nums">
+                    {formatNumber(item.data.contributions)} total · {pluralize(item.data.activeDays, 'active day')}
+                  </p>
+                  <p className="mt-0.5 font-mono text-[10px] text-merit-subtle tabular-nums">
+                    {item.data.startDate} → {item.data.endDate}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+
+          <p className="mt-3 text-[11.5px] text-merit-subtle">
+            Data source: <span className="font-medium text-merit-muted">{developer.commitPeriods.dataSource}</span>.
+            {' '}Includes public and opted-in private contributions across GitHub; PRs/issues in the 90-day window are subtracted to avoid double counting.
+          </p>
+        </section>
+      )}
 
       {/* Contribution Heatmap */}
       <section className="rounded-lg border border-merit-border bg-merit-surface p-5 shadow-soft">

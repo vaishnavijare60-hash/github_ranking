@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2026-12-30T11:07:41.415Z",
+  "lastSynced": "2026-12-30T11:19:07.867Z",
   "dataMode": "rest",
   "dataModeLabel": "GitHub Contribution Calendar + REST API",
   "windowDays": 90,
@@ -8,7 +8,7 @@
   "partialFailure": false,
   "errors": [],
   "rateLimit": {
-    "remaining": 24,
+    "remaining": 0,
     "limit": 60,
     "resetAt": "2026-12-30T12:04:40.000Z"
   },
@@ -566,8 +566,8 @@
       {
         "date": "2026-12-06",
         "total": 16,
-        "commits": 15,
-        "pullRequests": 1,
+        "commits": 16,
+        "pullRequests": 0,
         "issues": 0,
         "activeDevelopers": 2
       },
@@ -718,16 +718,16 @@
       {
         "date": "2026-12-25",
         "total": 56,
-        "commits": 55,
-        "pullRequests": 1,
+        "commits": 56,
+        "pullRequests": 0,
         "issues": 0,
         "activeDevelopers": 2
       },
       {
         "date": "2026-12-26",
         "total": 96,
-        "commits": 92,
-        "pullRequests": 4,
+        "commits": 96,
+        "pullRequests": 0,
         "issues": 0,
         "activeDevelopers": 4
       },
@@ -850,8 +850,8 @@
         "weekStart": "2026-12-04",
         "weekEnd": "2026-12-10",
         "total": 69,
-        "commits": 68,
-        "pullRequests": 1,
+        "commits": 69,
+        "pullRequests": 0,
         "issues": 0,
         "activeDays": 7
       },
@@ -877,8 +877,8 @@
         "weekStart": "2026-12-25",
         "weekEnd": "2026-12-30",
         "total": 200,
-        "commits": 195,
-        "pullRequests": 5,
+        "commits": 200,
+        "pullRequests": 0,
         "issues": 0,
         "activeDays": 6
       }
@@ -983,8 +983,8 @@
       {
         "month": "2026-12",
         "total": 484,
-        "commits": 475,
-        "pullRequests": 7,
+        "commits": 481,
+        "pullRequests": 1,
         "issues": 2,
         "activeDays": 47
       }
@@ -4671,11 +4671,21 @@
           "issues": 0
         }
       ],
+      "lifetimeCalendar": {
+        "totalContributions": 2499,
+        "activeDays": 273,
+        "startDate": "2025-06-04",
+        "endDate": "2026-12-30",
+        "yearBreakdown": {
+          "2025": 37,
+          "2026": 2462
+        }
+      },
       "baseWindowDays": 90,
       "windowStart": "2026-10-02",
       "windowEnd": "2026-12-30",
       "recentEventsCount": 36,
-      "fetchedAt": "2026-12-30T11:07:40.667Z",
+      "fetchedAt": "2026-12-30T11:18:57.550Z",
       "warnings": [
         "GitHub REST Events omitted commit counts on 7 PushEvent(s); using exact profile contribution calendar instead."
       ],
@@ -4789,6 +4799,50 @@
           "activeDays": 18
         }
       ],
+      "commitPeriods": {
+        "lifetime": {
+          "commits": 2490,
+          "contributions": 2499,
+          "activeDays": 273,
+          "startDate": "2025-06-04",
+          "endDate": "2026-12-30",
+          "yearBreakdown": {
+            "2025": 37,
+            "2026": 2462
+          }
+        },
+        "last12Months": {
+          "commits": 2453,
+          "contributions": 2462,
+          "activeDays": 257,
+          "startDate": "2025-12-31",
+          "endDate": "2026-12-30"
+        },
+        "last90Days": {
+          "commits": 1067,
+          "contributions": 1076,
+          "activeDays": 75,
+          "startDate": "2026-10-02",
+          "endDate": "2026-12-30"
+        },
+        "last30Days": {
+          "commits": 219,
+          "contributions": 222,
+          "activeDays": 18,
+          "startDate": "2026-12-01",
+          "endDate": "2026-12-30"
+        },
+        "last7Days": {
+          "commits": 52,
+          "contributions": 52,
+          "activeDays": 3,
+          "startDate": "2026-12-24",
+          "endDate": "2026-12-30"
+        },
+        "timezone": "UTC",
+        "dataSource": "GitHub Contribution Calendar + REST API",
+        "lastSynced": "2026-12-30T11:18:57.550Z"
+      },
       "score": 98.1,
       "breakdown": [
         {
@@ -5608,15 +5662,15 @@
         {
           "date": "2026-12-25",
           "count": 40,
-          "commits": 39,
-          "pullRequests": 1,
+          "commits": 40,
+          "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-12-26",
           "count": 17,
-          "commits": 13,
-          "pullRequests": 4,
+          "commits": 17,
+          "pullRequests": 0,
           "issues": 0
         },
         {
@@ -8186,15 +8240,15 @@
         {
           "date": "2026-12-25",
           "count": 40,
-          "commits": 39,
-          "pullRequests": 1,
+          "commits": 40,
+          "pullRequests": 0,
           "issues": 0
         },
         {
           "date": "2026-12-26",
           "count": 17,
-          "commits": 13,
-          "pullRequests": 4,
+          "commits": 17,
+          "pullRequests": 0,
           "issues": 0
         },
         {
@@ -8226,13 +8280,23 @@
           "issues": 0
         }
       ],
+      "lifetimeCalendar": {
+        "totalContributions": 1761,
+        "activeDays": 178,
+        "startDate": "2025-09-16",
+        "endDate": "2026-12-30",
+        "yearBreakdown": {
+          "2025": 114,
+          "2026": 1647
+        }
+      },
       "baseWindowDays": 90,
       "windowStart": "2026-10-02",
       "windowEnd": "2026-12-30",
       "recentEventsCount": 73,
-      "fetchedAt": "2026-12-30T11:07:40.855Z",
+      "fetchedAt": "2026-12-30T11:19:00.159Z",
       "warnings": [
-        "GitHub REST Events omitted commit counts on 58 PushEvent(s); using exact profile contribution calendar instead."
+        "GitHub REST API rate limit reached; refreshed contribution calendar with cached profile/repo metadata."
       ],
       "streaks": {
         "longest": 5,
@@ -8338,12 +8402,56 @@
         {
           "month": "2026-12",
           "total": 169,
-          "commits": 164,
-          "pullRequests": 5,
+          "commits": 169,
+          "pullRequests": 0,
           "issues": 0,
           "activeDays": 16
         }
       ],
+      "commitPeriods": {
+        "lifetime": {
+          "commits": 1756,
+          "contributions": 1761,
+          "activeDays": 178,
+          "startDate": "2025-09-16",
+          "endDate": "2026-12-30",
+          "yearBreakdown": {
+            "2025": 114,
+            "2026": 1647
+          }
+        },
+        "last12Months": {
+          "commits": 1647,
+          "contributions": 1652,
+          "activeDays": 162,
+          "startDate": "2025-12-31",
+          "endDate": "2026-12-30"
+        },
+        "last90Days": {
+          "commits": 489,
+          "contributions": 494,
+          "activeDays": 46,
+          "startDate": "2026-10-02",
+          "endDate": "2026-12-30"
+        },
+        "last30Days": {
+          "commits": 169,
+          "contributions": 169,
+          "activeDays": 16,
+          "startDate": "2026-12-01",
+          "endDate": "2026-12-30"
+        },
+        "last7Days": {
+          "commits": 63,
+          "contributions": 63,
+          "activeDays": 4,
+          "startDate": "2026-12-24",
+          "endDate": "2026-12-30"
+        },
+        "timezone": "UTC",
+        "dataSource": "GitHub Contribution Calendar + REST API",
+        "lastSynced": "2026-12-30T11:19:00.159Z"
+      },
       "score": 52.3,
       "breakdown": [
         {
@@ -9331,8 +9439,8 @@
         {
           "date": "2026-12-06",
           "count": 3,
-          "commits": 2,
-          "pullRequests": 1,
+          "commits": 3,
+          "pullRequests": 0,
           "issues": 0
         },
         {
@@ -11909,8 +12017,8 @@
         {
           "date": "2026-12-06",
           "count": 3,
-          "commits": 2,
-          "pullRequests": 1,
+          "commits": 3,
+          "pullRequests": 0,
           "issues": 0
         },
         {
@@ -12082,13 +12190,23 @@
           "issues": 0
         }
       ],
+      "lifetimeCalendar": {
+        "totalContributions": 2135,
+        "activeDays": 156,
+        "startDate": "2025-09-23",
+        "endDate": "2026-12-30",
+        "yearBreakdown": {
+          "2025": 125,
+          "2026": 2010
+        }
+      },
       "baseWindowDays": 90,
       "windowStart": "2026-10-02",
       "windowEnd": "2026-12-30",
       "recentEventsCount": 5,
-      "fetchedAt": "2026-12-30T11:07:41.098Z",
+      "fetchedAt": "2026-12-30T11:19:03.074Z",
       "warnings": [
-        "GitHub REST Events omitted commit counts on 1 PushEvent(s); using exact profile contribution calendar instead."
+        "GitHub REST API rate limit reached; refreshed contribution calendar with cached profile/repo metadata."
       ],
       "streaks": {
         "longest": 6,
@@ -12194,12 +12312,56 @@
         {
           "month": "2026-12",
           "total": 72,
-          "commits": 71,
-          "pullRequests": 1,
+          "commits": 72,
+          "pullRequests": 0,
           "issues": 0,
           "activeDays": 7
         }
       ],
+      "commitPeriods": {
+        "lifetime": {
+          "commits": 2133,
+          "contributions": 2135,
+          "activeDays": 156,
+          "startDate": "2025-09-23",
+          "endDate": "2026-12-30",
+          "yearBreakdown": {
+            "2025": 125,
+            "2026": 2010
+          }
+        },
+        "last12Months": {
+          "commits": 2008,
+          "contributions": 2010,
+          "activeDays": 133,
+          "startDate": "2025-12-31",
+          "endDate": "2026-12-30"
+        },
+        "last90Days": {
+          "commits": 161,
+          "contributions": 163,
+          "activeDays": 26,
+          "startDate": "2026-10-02",
+          "endDate": "2026-12-30"
+        },
+        "last30Days": {
+          "commits": 72,
+          "contributions": 72,
+          "activeDays": 7,
+          "startDate": "2026-12-01",
+          "endDate": "2026-12-30"
+        },
+        "last7Days": {
+          "commits": 66,
+          "contributions": 66,
+          "activeDays": 5,
+          "startDate": "2026-12-24",
+          "endDate": "2026-12-30"
+        },
+        "timezone": "UTC",
+        "dataSource": "GitHub Contribution Calendar + REST API",
+        "lastSynced": "2026-12-30T11:19:03.074Z"
+      },
       "score": 36.4,
       "breakdown": [
         {
@@ -15772,11 +15934,21 @@
           "issues": 0
         }
       ],
+      "lifetimeCalendar": {
+        "totalContributions": 461,
+        "activeDays": 61,
+        "startDate": "2025-11-15",
+        "endDate": "2026-12-30",
+        "yearBreakdown": {
+          "2025": 5,
+          "2026": 456
+        }
+      },
       "baseWindowDays": 90,
       "windowStart": "2026-10-02",
       "windowEnd": "2026-12-30",
       "recentEventsCount": 0,
-      "fetchedAt": "2026-12-30T11:07:38.669Z",
+      "fetchedAt": "2026-12-30T11:18:51.844Z",
       "warnings": [],
       "streaks": {
         "longest": 2,
@@ -15888,6 +16060,50 @@
           "activeDays": 3
         }
       ],
+      "commitPeriods": {
+        "lifetime": {
+          "commits": 461,
+          "contributions": 461,
+          "activeDays": 61,
+          "startDate": "2025-11-15",
+          "endDate": "2026-12-30",
+          "yearBreakdown": {
+            "2025": 5,
+            "2026": 456
+          }
+        },
+        "last12Months": {
+          "commits": 456,
+          "contributions": 456,
+          "activeDays": 58,
+          "startDate": "2025-12-31",
+          "endDate": "2026-12-30"
+        },
+        "last90Days": {
+          "commits": 52,
+          "contributions": 52,
+          "activeDays": 13,
+          "startDate": "2026-10-02",
+          "endDate": "2026-12-30"
+        },
+        "last30Days": {
+          "commits": 13,
+          "contributions": 13,
+          "activeDays": 3,
+          "startDate": "2026-12-01",
+          "endDate": "2026-12-30"
+        },
+        "last7Days": {
+          "commits": 13,
+          "contributions": 13,
+          "activeDays": 3,
+          "startDate": "2026-12-24",
+          "endDate": "2026-12-30"
+        },
+        "timezone": "UTC",
+        "dataSource": "GitHub Contribution Calendar + REST API",
+        "lastSynced": "2026-12-30T11:18:51.844Z"
+      },
       "score": 21.4,
       "breakdown": [
         {
@@ -19382,13 +19598,23 @@
           "issues": 0
         }
       ],
+      "lifetimeCalendar": {
+        "totalContributions": 37,
+        "activeDays": 20,
+        "startDate": "2025-01-31",
+        "endDate": "2026-12-30",
+        "yearBreakdown": {
+          "2025": 3,
+          "2026": 34
+        }
+      },
       "baseWindowDays": 90,
       "windowStart": "2026-10-02",
       "windowEnd": "2026-12-30",
       "recentEventsCount": 3,
-      "fetchedAt": "2026-12-30T11:07:41.268Z",
+      "fetchedAt": "2026-12-30T11:19:05.955Z",
       "warnings": [
-        "GitHub REST Events omitted commit counts on 3 PushEvent(s); using exact profile contribution calendar instead."
+        "GitHub REST API rate limit reached; refreshed contribution calendar with cached profile/repo metadata."
       ],
       "streaks": {
         "longest": 3,
@@ -19500,6 +19726,50 @@
           "activeDays": 3
         }
       ],
+      "commitPeriods": {
+        "lifetime": {
+          "commits": 37,
+          "contributions": 37,
+          "activeDays": 20,
+          "startDate": "2025-01-31",
+          "endDate": "2026-12-30",
+          "yearBreakdown": {
+            "2025": 3,
+            "2026": 34
+          }
+        },
+        "last12Months": {
+          "commits": 34,
+          "contributions": 34,
+          "activeDays": 18,
+          "startDate": "2025-12-31",
+          "endDate": "2026-12-30"
+        },
+        "last90Days": {
+          "commits": 17,
+          "contributions": 17,
+          "activeDays": 8,
+          "startDate": "2026-10-02",
+          "endDate": "2026-12-30"
+        },
+        "last30Days": {
+          "commits": 8,
+          "contributions": 8,
+          "activeDays": 3,
+          "startDate": "2026-12-01",
+          "endDate": "2026-12-30"
+        },
+        "last7Days": {
+          "commits": 8,
+          "contributions": 8,
+          "activeDays": 3,
+          "startDate": "2026-12-24",
+          "endDate": "2026-12-30"
+        },
+        "timezone": "UTC",
+        "dataSource": "GitHub Contribution Calendar + REST API",
+        "lastSynced": "2026-12-30T11:19:05.955Z"
+      },
       "score": 15.3,
       "breakdown": [
         {
@@ -22970,12 +23240,23 @@
           "issues": 0
         }
       ],
+      "lifetimeCalendar": {
+        "totalContributions": 8,
+        "activeDays": 6,
+        "startDate": "2026-04-02",
+        "endDate": "2026-12-30",
+        "yearBreakdown": {
+          "2026": 8
+        }
+      },
       "baseWindowDays": 90,
       "windowStart": "2026-10-02",
       "windowEnd": "2026-12-30",
       "recentEventsCount": 0,
-      "fetchedAt": "2026-12-30T11:07:41.415Z",
-      "warnings": [],
+      "fetchedAt": "2026-12-30T11:19:07.867Z",
+      "warnings": [
+        "GitHub REST API rate limit reached; refreshed contribution calendar with cached profile/repo metadata."
+      ],
       "streaks": {
         "longest": 0,
         "current": 0
@@ -23086,6 +23367,49 @@
           "activeDays": 0
         }
       ],
+      "commitPeriods": {
+        "lifetime": {
+          "commits": 8,
+          "contributions": 8,
+          "activeDays": 6,
+          "startDate": "2026-04-02",
+          "endDate": "2026-12-30",
+          "yearBreakdown": {
+            "2026": 8
+          }
+        },
+        "last12Months": {
+          "commits": 8,
+          "contributions": 8,
+          "activeDays": 6,
+          "startDate": "2025-12-31",
+          "endDate": "2026-12-30"
+        },
+        "last90Days": {
+          "commits": 0,
+          "contributions": 0,
+          "activeDays": 0,
+          "startDate": "2026-10-02",
+          "endDate": "2026-12-30"
+        },
+        "last30Days": {
+          "commits": 0,
+          "contributions": 0,
+          "activeDays": 0,
+          "startDate": "2026-12-01",
+          "endDate": "2026-12-30"
+        },
+        "last7Days": {
+          "commits": 0,
+          "contributions": 0,
+          "activeDays": 0,
+          "startDate": "2026-12-24",
+          "endDate": "2026-12-30"
+        },
+        "timezone": "UTC",
+        "dataSource": "GitHub Contribution Calendar + REST API",
+        "lastSynced": "2026-12-30T11:19:07.867Z"
+      },
       "score": 0,
       "breakdown": [
         {

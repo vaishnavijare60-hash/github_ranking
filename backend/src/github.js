@@ -64,6 +64,92 @@ async function fetchJson(url, options = {}) {
 }
 
 /**
+ * Parses a single GitHub contribution calendar HTML snippet into date -> count entries.
+ */
+function parseContributionCalendarHtml(html) {
+  const countsById = new Map();
+  const tooltipRegex = /<tool-tip[^>]*for="([^"]+)"[^>]*>([^<]+)<\/tool-tip>/g;
+  let tm;
+  while ((tm = tooltipRegex.exec(html)) !== null) {
+    const match = tm[2].match(/([\d,]+)\s+contribution/i);
+    countsById.set(tm[1], match ? Number(match[1].replace(/,/g, '')) : 0);
+  }
+
+  const cellRegex = /data-date="(\d{4}-\d{2}-\d{2})"[^>]*id="([^"]+)"[^>]*data-level="(\d+)"/g;
+  const byDate = new Map();
+  let parsedCells = 0;
+
+  let cm;
+  while ((cm = cellRegex.exec(html)) !== null) {
+    parsedCells += 1;
+    const date = cm[1];
+    const id = cm[2];
+    const count = countsById.get(id) ?? 0;
+    byDate.set(date, count);
+  }
+
+  return { byDate, parsedCells };
+}
+
+/**
+ * Fetches lifetime contribution calendar totals by iterating every UTC calendar year
+ * from the developer's GitHub `created_at` year through the current UTC year,
+ * deduplicating strictly by ISO date key (YYYY-MM-DD). Zero REST API rate-limit cost.
+ */
+export async function fetchLifetimeCalendar(username, createdAt) {
+  const currentYear = new Date().getUTCFullYear();
+  const startYear = createdAt ? Math.max(2008, new Date(createdAt).getUTCFullYear()) : currentYear;
+  const mergedByDate = new Map();
+  const yearBreakdown = {};
+
+  for (let year = startYear; year <= currentYear; year += 1) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const res = await fetch(
+        `https://github.com/users/${encodeURIComponent(username)}/contributions?from=${year}-01-01&to=${year}-12-31`,
+        {
+          headers: {
+            'User-Agent': 'MERITX-Developer-Analytics/1.0',
+            Accept: 'text/html',
+          },
+          signal: controller.signal,
+        },
+      );
+      if (!res.ok) continue;
+      const html = await res.text();
+      const { byDate, parsedCells } = parseContributionCalendarHtml(html);
+      if (parsedCells === 0) continue;
+
+      let yearSum = 0;
+      for (const [date, count] of byDate.entries()) {
+        // Keep exact year date only to prevent cross-year Sunday/Saturday overlap double-counting
+        if (!date.startsWith(`${year}-`)) continue;
+        yearSum += count;
+        mergedByDate.set(date, Math.max(mergedByDate.get(date) || 0, count));
+      }
+      yearBreakdown[year] = yearSum;
+    } catch {
+      // Skip failing year gracefully
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  const days = Array.from(mergedByDate.entries())
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([date, count]) => ({ date, count }));
+
+  return {
+    totalContributions: days.reduce((s, d) => s + d.count, 0),
+    activeDays: days.filter((d) => d.count > 0).length,
+    startDate: createdAt ? createdAt.slice(0, 10) : days[0]?.date || null,
+    endDate: new Date().toISOString().slice(0, 10),
+    yearBreakdown,
+  };
+}
+
+/**
  * Fetches GitHub's actual public profile contribution calendar HTML
  * (https://github.com/users/<username>/contributions).
  * This matches the exact green contribution graph shown on every developer's GitHub profile,
@@ -91,27 +177,11 @@ export async function fetchContributionCalendar(username, windowDays = 90) {
     }
 
     const html = await res.text();
-    const countsById = new Map();
-    const tooltipRegex = /<tool-tip[^>]*for="([^"]+)"[^>]*>([^<]+)<\/tool-tip>/g;
-    let tm;
-    while ((tm = tooltipRegex.exec(html)) !== null) {
-      const match = tm[2].match(/([\d,]+)\s+contribution/i);
-      countsById.set(tm[1], match ? Number(match[1].replace(/,/g, '')) : 0);
-    }
+    const { byDate, parsedCells } = parseContributionCalendarHtml(html);
 
-    const cellRegex = /data-date="(\d{4}-\d{2}-\d{2})"[^>]*id="([^"]+)"[^>]*data-level="(\d+)"/g;
-    const byDate = new Map();
     let yearlyContributions = 0;
     let yearlyActiveDays = 0;
-    let parsedCells = 0;
-
-    let cm;
-    while ((cm = cellRegex.exec(html)) !== null) {
-      parsedCells += 1;
-      const date = cm[1];
-      const id = cm[2];
-      const count = countsById.get(id) ?? 0;
-      byDate.set(date, count);
+    for (const count of byDate.values()) {
       yearlyContributions += count;
       if (count > 0) yearlyActiveDays += 1;
     }
@@ -692,6 +762,14 @@ async function fetchDeveloperREST(dev, { token, windowDays, cachedRecord = null,
       }
     : cachedRecord?.profile;
 
+  // Step 3: Fetch lifetime contribution calendar (deduplicated per UTC date, zero REST quota!)
+  let lifetimeCalendar = cachedRecord?.lifetimeCalendar || null;
+  try {
+    lifetimeCalendar = await fetchLifetimeCalendar(dev.username, profile?.createdAt);
+  } catch {
+    // Keep previously cached lifetime calendar if unavailable
+  }
+
   return {
     record: {
       id: dev.id,
@@ -729,6 +807,7 @@ async function fetchDeveloperREST(dev, { token, windowDays, cachedRecord = null,
             };
           })
         : dailyActivity,
+      lifetimeCalendar,
       baseWindowDays: windowDays,
       windowStart: windowDates[0],
       windowEnd: windowDates[windowDates.length - 1],

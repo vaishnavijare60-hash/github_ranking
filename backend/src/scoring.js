@@ -233,6 +233,83 @@ export function sliceDeveloperToWindow(dev, windowDays) {
 }
 
 /**
+ * Computes clearly labelled commit & contribution period totals for a single developer:
+ * Lifetime, Last 12 Months (365d), Last 90 Days, Last 30 Days, and Last 7 Days.
+ */
+export function buildCommitPeriods(dev) {
+  const calendar =
+    Array.isArray(dev.yearlyCalendar) && dev.yearlyCalendar.length > 0
+      ? dev.yearlyCalendar
+      : Array.isArray(dev.dailyActivity)
+        ? dev.dailyActivity
+        : [];
+
+  const endDateStr = calendar.length > 0
+    ? calendar[calendar.length - 1].date
+    : new Date().toISOString().slice(0, 10);
+  const endDate = new Date(`${endDateStr}T00:00:00.000Z`);
+
+  const summarizeWindow = (days) => {
+    const windowDates = getWindowDates(days, endDate);
+    const byDate = new Map(calendar.map((d) => [d.date, d]));
+    const slice = windowDates.map((date) => byDate.get(date) || { date, count: 0, commits: 0, pullRequests: 0, issues: 0 });
+    const contributions = slice.reduce((s, d) => s + (Number(d.count) || 0), 0);
+    const activeDays = slice.filter((d) => (Number(d.count) || 0) > 0).length;
+
+    const eventPRs = slice.reduce((s, d) => s + (Number(d.pullRequests) || 0), 0);
+    const eventIssues = slice.reduce((s, d) => s + (Number(d.issues) || 0), 0);
+    const basePRs = Number(dev.metrics?.pullRequests) || 0;
+    const baseIssues = Number(dev.metrics?.issues) || 0;
+
+    const commits =
+      days === (dev.baseWindowDays || 90)
+        ? Math.max(0, contributions - basePRs - baseIssues)
+        : days < (dev.baseWindowDays || 90)
+          ? Math.max(0, contributions - Math.min(basePRs, eventPRs) - Math.min(baseIssues, eventIssues))
+          : Math.max(0, contributions - basePRs - baseIssues);
+
+    return {
+      commits,
+      contributions,
+      activeDays,
+      startDate: windowDates[0],
+      endDate: windowDates[windowDates.length - 1],
+    };
+  };
+
+  const basePRs = Number(dev.metrics?.pullRequests) || 0;
+  const baseIssues = Number(dev.metrics?.issues) || 0;
+  const lc = dev.lifetimeCalendar;
+  const last12m = summarizeWindow(365);
+
+  const lifetimeContributions = lc?.totalContributions
+    ? Math.max(lc.totalContributions, last12m.contributions)
+    : Number(dev.metrics?.yearlyContributions) || last12m.contributions;
+
+  const lifetimeActiveDays = lc?.activeDays
+    ? Math.max(lc.activeDays, last12m.activeDays)
+    : Number(dev.metrics?.yearlyActiveDays) || last12m.activeDays;
+
+  return {
+    lifetime: {
+      commits: Math.max(0, lifetimeContributions - basePRs - baseIssues),
+      contributions: lifetimeContributions,
+      activeDays: lifetimeActiveDays,
+      startDate: lc?.startDate || dev.profile?.createdAt?.slice(0, 10) || last12m.startDate,
+      endDate: lc?.endDate || endDateStr,
+      yearBreakdown: lc?.yearBreakdown || {},
+    },
+    last12Months: last12m,
+    last90Days: summarizeWindow(90),
+    last30Days: summarizeWindow(30),
+    last7Days: summarizeWindow(7),
+    timezone: 'UTC',
+    dataSource: dev.sourceLabel || 'GitHub Contribution Calendar + REST API',
+    lastSynced: dev.fetchedAt || null,
+  };
+}
+
+/**
  * Scores, ranks, and compares a list of raw developer records.
  * Exact MERITX weights:
  * Commits 30%, Consistency 25%, Active days 15%, Repository contributions 15%, PRs 10%, Issues 5%.
@@ -268,11 +345,14 @@ export function rankDevelopers(rawDevelopers, previousRanksByUsername = {}) {
         : daily,
     );
 
+    const commitPeriods = buildCommitPeriods({ ...dev, metrics });
+
     return {
       ...dev,
       metrics,
       streaks,
       monthlyActivity,
+      commitPeriods,
     };
   });
 
