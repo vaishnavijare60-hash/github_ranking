@@ -1,9 +1,17 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import { CONFIG, REGISTERED_DEVELOPERS, SCORING_METADATA, SCORING_WEIGHTS } from './config.js';
 import { getLeaderboardPayload, syncAll } from './sync.js';
 import { loadHistory } from './store.js';
 import { buildDashboardAggregates, rankDevelopers, sliceDeveloperToWindow } from './scoring.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const FRONTEND_DIST_DIR = path.resolve(__dirname, '../../frontend/dist');
+const HAS_FRONTEND_DIST = fs.existsSync(path.join(FRONTEND_DIST_DIR, 'index.html'));
 
 const app = express();
 
@@ -16,7 +24,8 @@ app.use(
         !origin ||
         CONFIG.corsOrigins.includes(origin) ||
         CONFIG.corsOrigins.includes('*') ||
-        origin.endsWith('.vercel.app')
+        origin.endsWith('.vercel.app') ||
+        origin.endsWith('.code-host.online')
       ) {
         return callback(null, true);
       }
@@ -408,6 +417,16 @@ app.post('/api/sync', async (req, res, next) => {
     next(err);
   }
 });
+
+if (HAS_FRONTEND_DIST) {
+  app.use(express.static(FRONTEND_DIST_DIR));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api/')) {
+      return next();
+    }
+    return res.sendFile(path.join(FRONTEND_DIST_DIR, 'index.html'));
+  });
+}
 
 app.use((_req, res) => {
   res.status(404).json({ error: 'Endpoint not found.' });
